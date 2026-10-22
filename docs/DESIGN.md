@@ -106,8 +106,6 @@ understood by reading it directly.
 ```
 sripad-streams-catalog/
 ├── README.md                  what this is and how to run it
-├── DESIGN.md                  this file — every decision and why
-├── REFRESH.md                  runbook for re-scanning the channel, and the checks that matter
 ├── LICENSE                     MIT, covering the code
 ├── Makefile                    the development commands, and what CI runs
 ├── pyproject.toml              lint and type-checker configuration (not an installable package)
@@ -117,6 +115,10 @@ sripad-streams-catalog/
 ├── .gitignore
 ├── search.html                 the search page — this is what a person actually opens
 ├── search.js                   the page's matching logic, separated so it can be tested
+├── docs/
+│   ├── DESIGN.md                this file — every decision and why
+│   ├── REFRESH.md               runbook for re-scanning the channel, and the checks that matter
+│   └── to_review.md             running, dated log of questions needing a human decision
 ├── tests/                      the test suite (see section 7)
 ├── src/
 │   ├── fetch.py                 STEP 1 — downloads the raw video list
@@ -542,7 +544,7 @@ of its input, which is what allows CI to rebuild the catalogue and assert the co
 match — a `datetime.now()` anywhere in the output would make that check fail on every run and it
 would have to be abandoned.
 
-**The refresh has a runbook.** [REFRESH.md](REFRESH.md) lists the steps and, more usefully, the five
+**The refresh has a runbook.** [REFRESH.md](REFRESH.md) (in `docs/`) lists the steps and, more usefully, the five
 things to check afterwards that no test can judge: whether a new video failed to match any series
 rule, whether a new title defeated the date parser, whether the scan date actually moved, whether a
 sequence lost its order, and whether the diff is the size it should be. It also records the

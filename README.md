@@ -98,7 +98,7 @@ make serve                         # then open http://localhost:8000/search.html
 ```
 
 Steps 2–5 need no network: they read the saved `data/raw_playlist.json`. To refresh the catalogue
-with new videos, follow **[REFRESH.md](REFRESH.md)**.
+with new videos, follow **[docs/REFRESH.md](docs/REFRESH.md)**.
 
 ## Development
 
@@ -121,8 +121,11 @@ that fails WCAG AA breaks the build.
 CI also rebuilds the whole catalogue from the saved input and fails if the committed output differs,
 which keeps the published data honest about the code that produced it.
 
-**[DESIGN.md](DESIGN.md)** explains every decision and why, including the ones that turned out wrong
-first. It's the interesting read if you want the reasoning rather than the summary.
+**[docs/DESIGN.md](docs/DESIGN.md)** explains every decision and why, including the ones that turned
+out wrong first. It's the interesting read if you want the reasoning rather than the summary.
+
+Data-quality or design questions that need a human decision rather than an autonomous one are
+logged in **[docs/to_review.md](docs/to_review.md)** as they come up.
 
 ## What it gets wrong
 
