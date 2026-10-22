@@ -130,3 +130,36 @@ counts as a hit if it covers at least 40% of that word's length. Verified with `
 the exact before/after numbers. Committed in `40f17d3`.
 
 **Status:** decided: fixed
+
+
+---
+
+## 2026-11-05 — First-ever `data/known_video_ids.json` snapshot was reconstructed from git history, not fetch.py
+
+**Finding:** Feature 2 ("New since last refresh" badge, see DESIGN.md section 4.1) needs
+`data/known_video_ids.json` — the set of video IDs known as of the *previous* scan — to exist
+before `categorize.py` can mark anything meaningfully "new." Normally only `fetch.py` ever writes
+this file, at the start of a real refresh. This task's instructions explicitly said not to re-run
+`fetch.py` against YouTube (no new scan was requested), so there was no live fetch run available to
+produce that first snapshot honestly.
+
+Rather than leave `data/known_video_ids.json` absent (which would mark all 488 currently-committed
+videos "new" — technically correct per the design's own "no previous scan exists" rule, but not a
+useful demonstration of the feature, and not representative of what a real refresh would show),
+the snapshot was reconstructed by reading the *previous* commit's `data/raw_playlist.json`
+(485 videos, commit `1b8fd92`) through the exact same `snapshot_known_video_ids()` function
+`fetch.py` uses, writing its 485 IDs to `data/known_video_ids.json` before regenerating `output/`.
+This produces exactly the 3 videos that were genuinely added between that commit and the currently
+committed 488-video `raw_playlist.json`, which is what `fetch.py` would have captured had this
+feature existed at the time of that refresh.
+
+**Open question:** is reconstructing the snapshot from git history, for this one introductory
+commit only, the right call — or should the first-ever commit of this feature instead have shipped
+with no `known_video_ids.json` (and thus everything marked "new", per the design's own documented
+convention for a from-scratch comparison), leaving the badge to only start being meaningful from
+the *next* real `fetch.py`-driven refresh onward? The reconstruction gives a more useful and
+realistic first demonstration of the feature, but it is a one-time, hand-built input that no future
+refresh will repeat — every refresh after this one goes through the real `fetch.py` mechanism and
+never needs this kind of reconstruction again.
+
+**Status:** open

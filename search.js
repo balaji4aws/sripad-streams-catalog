@@ -170,8 +170,23 @@
   function searchGroups(groups, query) {
     const queryWords = tokenize(query);
     if (queryWords.length === 0) return [];
-    return groups.filter(function (group) {
+    const matches = groups.filter(function (group) {
       return queryWords.every(function (word) { return wordHit(word, group.search_words); });
+    });
+    // Raw total views, descending - see DESIGN.md section 4.3 for why this is
+    // a plain sum with no recency weighting, and why it runs as a second,
+    // separate step after filter() rather than inside it: sorting an
+    // already-decided match set can only ever reorder it, never change which
+    // sequences are in it, which is also why a single-match search is
+    // unaffected (sorting one element is a no-op). `|| 0` covers a group
+    // built before this field existed, or a hand-built test fixture that
+    // omits it. Ties are left to Array.prototype.sort's stability, which
+    // keeps groups.filter()'s own order - itself build_groups()'s
+    // largest-count-first, then alphabetical, order - so a tie in views
+    // falls back to a sensible, already-existing order rather than a new
+    // tiebreaker invented for this.
+    return matches.sort(function (a, b) {
+      return (b.total_views || 0) - (a.total_views || 0);
     });
   }
 

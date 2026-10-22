@@ -326,6 +326,27 @@ def load_known_upload_dates(path: Path) -> dict[str, str]:
     return {str(k): str(v) for k, v in loaded.items()}
 
 
+def load_known_video_ids(path: Path) -> set[str]:
+    """Load the video IDs the catalogue already knew about before this scan.
+
+    Written by fetch.py at the START of the run it is about to replace, so
+    this file is a fixed snapshot of "what was known before" - an ordinary
+    input, not a reference to a moving commit. See DESIGN.md for why that
+    distinction is what keeps this pipeline reproducible.
+    """
+    if not path.exists():
+        return set()
+    try:
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as err:
+        print(f"warning: ignoring unreadable {path}: {err}", file=sys.stderr)
+        return set()
+    if not isinstance(loaded, list):
+        print(f"warning: ignoring {path}: expected a JSON array", file=sys.stderr)
+        return set()
+    return {str(item) for item in loaded}
+
+
 def _carry_years_backward(parsed: list[TitleDate]) -> list[TitleDate]:
     """Fill in missing years by walking the channel's own newest-first order.
 
@@ -460,14 +481,23 @@ def merge_sources(entries: list[dict[str, Any]], dates: list[str]) -> list[int]:
     return order
 
 
-def build_rows(entries: list[dict[str, Any]], dates: list[str]) -> list[dict[str, Any]]:
+def build_rows(
+    entries: list[dict[str, Any]], dates: list[str], known_ids: set[str] | None = None,
+) -> list[dict[str, Any]]:
     """Flatten raw yt-dlp entries plus resolved dates into the master table.
 
     Rows come out in merged newest-first order across every source tab (see
     merge_sources), and `list_position` numbers them in that order. Downstream,
     build_sequences.py sorts by `list_position` descending to get watch order,
     so that single number carries the whole ordering decision.
+
+    `known_ids` is the set of video IDs the PREVIOUS scan already knew about
+    (see load_known_video_ids) - a video absent from it is "new" since that
+    scan. Defaults to an empty set, which marks every row new; this is the
+    correct behaviour on a first run with no previous scan to compare against,
+    not a degenerate case needing a special flag.
     """
+    known_ids = known_ids if known_ids is not None else set()
     rows = []
     for position, index in enumerate(merge_sources(entries, dates), start=1):
         entry = entries[index]
@@ -482,6 +512,7 @@ def build_rows(entries: list[dict[str, Any]], dates: list[str]) -> list[dict[str
             "url": f"https://www.youtube.com/watch?v={video_id}",
             "duration_min": round((entry.get("duration") or 0) / 60, 1),
             "view_count": entry.get("view_count") or 0,
+            "is_new": video_id not in known_ids,
             # Which channel tab this came from, and where it sat in that tab's
             # own list. Kept so the merge above can be checked by hand.
             "source": str(entry.get("_source", DEFAULT_SOURCE)),
@@ -611,6 +642,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="Directory to write the catalog files into")
     parser.add_argument("--known-dates", dest="known_dates", default=str(catalog_paths.KNOWN_UPLOAD_DATES),
                         help="Fallback {video_id: date} lookup from fill_unknown_dates.py")
+    parser.add_argument("--known-video-ids", dest="known_video_ids",
+                        default=str(catalog_paths.KNOWN_VIDEO_IDS),
+                        help="Video IDs already known as of the previous scan, written by fetch.py")
     return parser.parse_args(argv)
 
 
@@ -633,7 +667,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     dates = resolve_dates(entries, load_known_upload_dates(catalog_paths.resolve(args.known_dates)))
-    rows = build_rows(entries, dates)
+    known_ids = load_known_video_ids(catalog_paths.resolve(args.known_video_ids))
+    rows = build_rows(entries, dates, known_ids)
 
     outdir = catalog_paths.resolve(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)

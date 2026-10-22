@@ -223,6 +223,57 @@ test('topicTotals breaks ties on the category name, so order is stable', () => {
   assert.deepEqual(topicTotals(groups).map((t) => t.category), ['Alpha', 'Zebra']);
 });
 
+// --- Feature 1: ranking multi-sequence results by total views --------------
+
+/** A fixture sequence carrying a `total_views` field, so order is easy to control. */
+function sequenceWithViews(label, category, words, totalViews) {
+  return { label, category, count: 1, total_views: totalViews, search_words: words.slice().sort() };
+}
+
+test('matching sequences come back sorted by total_views, descending', () => {
+  const groups = [
+    sequenceWithViews('Low', 'Sandhya', ['sandhya'], 10),
+    sequenceWithViews('High', 'Sandhya', ['sandhya'], 1000),
+    sequenceWithViews('Mid', 'Sandhya', ['sandhya'], 100)
+  ];
+  assert.deepEqual(searchGroups(groups, 'sandhya').map((g) => g.label), ['High', 'Mid', 'Low']);
+});
+
+test('a tie in total_views preserves the input (filter) order', () => {
+  const groups = [
+    sequenceWithViews('First', 'Sandhya', ['sandhya'], 50),
+    sequenceWithViews('Second', 'Sandhya', ['sandhya'], 50)
+  ];
+  assert.deepEqual(searchGroups(groups, 'sandhya').map((g) => g.label), ['First', 'Second']);
+});
+
+test('a single-match query is unaffected by the views sort', () => {
+  // Sorting a one-element array is a no-op: this is a direct requirement from
+  // the maintainer ("must not change single-result search behaviour"), kept
+  // here as its own named test rather than only implied by the others.
+  const groups = [sequenceWithViews('Only', 'Alpha', ['alpha'], 7)];
+  assert.deepEqual(searchGroups(groups, 'alpha').map((g) => g.label), ['Only']);
+});
+
+test('the AND-across-words filter still excludes a non-match regardless of its total_views', () => {
+  // Guards against a future refactor letting a high view count leak a
+  // non-match through sorting: the filter and the sort are separate steps,
+  // and this proves the sort never substitutes for the filter.
+  const groups = [
+    sequenceWithViews('Huge but unrelated', 'Other', ['other'], 1000000),
+    sequenceWithViews('Small but matching', 'Sandhya', ['sandhya', 'kannada'], 1)
+  ];
+  assert.deepEqual(searchGroups(groups, 'sandhya kannada').map((g) => g.label), ['Small but matching']);
+});
+
+test('a missing total_views field is treated as zero, not a crash', () => {
+  const groups = [
+    { label: 'No field', category: 'A', count: 1, search_words: ['a'] },
+    sequenceWithViews('Has views', 'A', ['a'], 5)
+  ];
+  assert.deepEqual(searchGroups(groups, 'a').map((g) => g.label), ['Has views', 'No field']);
+});
+
 // --- against the committed catalog ------------------------------------------
 
 const sequencesPath = join(repoRoot, 'output', 'sequences.json');
@@ -277,6 +328,20 @@ test('real searches over the committed catalog', { skip: !existsSync(sequencesPa
     const summed = totals.reduce((sum, topic) => sum + topic.count, 0);
     const allVideos = groups.reduce((sum, group) => sum + group.count, 0);
     assert.equal(summed, allVideos);
+  });
+
+  await t.test('a real multi-sequence query returns results ranked by total_views', () => {
+    // "sandhya" matches several real sequences in the committed catalogue. If
+    // this ever drops to one match (or zero) as the catalogue changes, that
+    // is itself worth noticing, so it is asserted rather than silently
+    // skipped.
+    const results = searchGroups(groups, 'sandhya');
+    assert.ok(results.length > 1, 'expected more than one matching sequence for "sandhya"');
+    const totalViews = results.map((g) => g.total_views || 0);
+    for (let i = 1; i < totalViews.length; i += 1) {
+      assert.ok(totalViews[i - 1] >= totalViews[i],
+        `results are not in non-increasing total_views order: ${JSON.stringify(totalViews)}`);
+    }
   });
 
   // --- ISSUE 1 / ISSUE 2 fixes, verified against the real catalog ----------

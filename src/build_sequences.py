@@ -415,9 +415,16 @@ def build_groups(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "url": row["url"],
                 "duration_min": row.get("duration_min", 0),
                 "view_count": row.get("view_count", 0),
+                "is_new": row.get("is_new", False),
             }
             for index, row in enumerate(ordered, start=1)
         ]
+
+        # Same per-category summation pattern topicTotals() in search.js already
+        # uses for video counts - summed from `ordered`, the same list `videos`
+        # mirrors, so the two can never drift apart. Used by search.js to rank
+        # multi-sequence results; see DESIGN.md section 4.3.
+        total_views = sum(row.get("view_count", 0) for row in ordered)
 
         groups.append({
             "category": category,
@@ -425,6 +432,7 @@ def build_groups(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "language_assumed": assumed,
             "label": sequence_label(category, language, assumed=assumed),
             "count": len(videos),
+            "total_views": total_views,
             "assumed_count": assumed_here,
             "notes": sequence_notes(videos) + language_notes(
                 language, assumed_count=assumed_here, total=len(videos),

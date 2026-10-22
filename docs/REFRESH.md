@@ -32,6 +32,14 @@ short list silently deletes videos from the catalogue.
 If it fails, in this order: update `yt-dlp`; confirm Chrome is logged in; try
 `--browser firefox`; raise `--timeout`.
 
+Before fetching anything new, this step also reads whatever `data/raw_playlist.json` is
+*currently* on disk — the previous scan's output, still sitting there — and writes its video IDs
+to `data/known_video_ids.json`. That snapshot is what lets the search page's "New" badge mark
+exactly the videos this scan found that the last one hadn't, in a way that stays reproducible (see
+DESIGN.md section 4.1). **This means `data/known_video_ids.json` must be committed in step 4 along
+with everything else** — skipping it does not break anything today, but it would make the *next*
+refresh's "New" badges compare against the wrong snapshot (or none at all).
+
 ## 2. Build the catalogue
 
 ```bash
@@ -89,6 +97,11 @@ Then look at what actually changed, and check these five things:
       `scanned_on`, and `next_scan_due` two weeks out. If `scanned_on` didn't move, step 1 didn't
       actually re-fetch.
 
+      View counts (and the "New" badge) refresh on exactly this same cadence as everything else
+      in the catalogue — there is no separate freshness guarantee for either one. If you're
+      checking "is this view count current," the scan-date banner on the page is the thing to
+      look at, not something specific to the Views column.
+
 - [ ] **Did any sequence lose its order?** Watch order comes from position in the channel listing,
       not from dates, so it is normally robust. Spot-check one series you know in the browser and
       confirm video 1 really is the first session.
@@ -106,7 +119,10 @@ git push
 
 Commit the data and the generated output together, in one commit, with the new stream count in the
 message. CI rebuilds `output/` from `data/raw_playlist.json` and fails if the committed files don't
-match, so they must be regenerated and committed together or the build breaks.
+match, so they must be regenerated and committed together or the build breaks. `git add data/`
+picks up `data/known_video_ids.json` along with `raw_playlist.json` and `known_upload_dates.json` —
+make sure it's actually staged (`git status`) before committing, since it is what the *next*
+refresh's "New" badges will compare against.
 
 The live page is served by GitHub Pages from `main`, so pushing publishes it. Give Pages a minute,
 then run the same browser checks against the deployed copy — this catches a path that works locally
@@ -149,6 +165,15 @@ rules; `search.html` holds only rendering. `DESIGN.md` explains why each of them
 does — read the relevant section before changing behaviour, because most of the odd-looking rules
 exist to handle a specific real title.
 
+**`data/known_video_ids.json` is a snapshot, not stale cruft.** It is written by `fetch.py` at the
+very start of a refresh, from whatever `raw_playlist.json` was on disk *before* that refresh's own
+fetch overwrote it — i.e. it is deliberately one scan behind. That timing is what the search page's
+"New" badges are measured against, and it is also what keeps the badge reproducible: re-running
+`categorize.py`/`build_sequences.py` without a new `fetch.py` run reads the same fixed file and
+marks the same videos "new" every time. Don't delete it between refreshes, and don't regenerate it
+from some other source (like the currently-committed `raw_playlist.json`) — only `fetch.py` is
+supposed to write it, and only once per refresh.
+
 **Known-good numbers**, as of the 2026-10-22 scan of both tabs. The same counts are
 asserted by `BASELINE` at the top of `tests/test_pipeline.py` — when the channel gains
 videos those tests will fail on purpose, and both places should be updated together — useful as a baseline for "did this change more
@@ -168,3 +193,8 @@ than I expected":
 | Sequences ordered by session number | 6 |
 | Sequences carrying a note | 16 |
 | Date/order disagreements | 20, all from typos in the source titles |
+| Videos marked "new" this scan | 3 (against `data/known_video_ids.json`'s 485-ID snapshot) |
+
+"Videos marked new" is a property of *this refresh's* snapshot, not the catalogue itself — it
+will be a different number (and a different set of videos) every time, unlike the rows above it.
+It's listed here only as an example of what to expect, not a baseline to assert against.

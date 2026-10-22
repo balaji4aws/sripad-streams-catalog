@@ -20,7 +20,9 @@ from categorize import (
     TitleDate,
     _carry_years_backward,
     _format_date,
+    build_rows,
     load_known_upload_dates,
+    load_known_video_ids,
     parse_title_date,
     resolve_dates,
 )
@@ -333,6 +335,67 @@ class LoadKnownUploadDatesTests(unittest.TestCase):
         with contextlib.redirect_stderr(stderr):
             self.assertEqual(load_known_upload_dates(path), {})
         self.assertIn("warning", stderr.getvalue())
+
+
+class LoadKnownVideoIdsTests(unittest.TestCase):
+    """Mirrors LoadKnownUploadDatesTests exactly - same degrade-gracefully shape."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp_path = Path(self._tmp.name)
+        self.addCleanup(self._tmp.cleanup)
+
+    def test_missing_file_returns_empty_set(self):
+        self.assertEqual(load_known_video_ids(self.tmp_path / "absent.json"), set())
+
+    def test_valid_file_is_loaded_as_a_set(self):
+        path = self.tmp_path / "ids.json"
+        path.write_text(json.dumps(["abc", "def"]), encoding="utf-8")
+        self.assertEqual(load_known_video_ids(path), {"abc", "def"})
+
+    def test_malformed_json_returns_empty_set_and_warns(self):
+        path = self.tmp_path / "ids.json"
+        path.write_text("{not json", encoding="utf-8")
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            self.assertEqual(load_known_video_ids(path), set())
+        self.assertIn("warning", stderr.getvalue())
+
+    def test_wrong_json_shape_returns_empty_set_and_warns(self):
+        path = self.tmp_path / "ids.json"
+        path.write_text(json.dumps({"not": "an array"}), encoding="utf-8")
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            self.assertEqual(load_known_video_ids(path), set())
+        self.assertIn("warning", stderr.getvalue())
+
+
+class BuildRowsIsNewTests(unittest.TestCase):
+    """is_new: present in this scan, absent from the previous one - not wall-clock time."""
+
+    def test_a_video_absent_from_known_ids_is_new(self):
+        entries = [{"id": "fresh", "title": "Something 1st Jan 2026"}]
+        rows = build_rows(entries, ["2026-01-01"], known_ids={"old"})
+        self.assertTrue(rows[0]["is_new"])
+
+    def test_a_video_present_in_known_ids_is_not_new(self):
+        entries = [{"id": "old", "title": "Something 1st Jan 2026"}]
+        rows = build_rows(entries, ["2026-01-01"], known_ids={"old"})
+        self.assertFalse(rows[0]["is_new"])
+
+    def test_with_no_known_ids_every_video_is_new(self):
+        """The honest answer on a from-scratch catalogue: nothing to compare against."""
+        entries = [{"id": "a", "title": "A"}, {"id": "b", "title": "B"}]
+        rows = build_rows(entries, [UNKNOWN_DATE, UNKNOWN_DATE])
+        self.assertTrue(all(row["is_new"] for row in rows))
+
+    def test_rerunning_with_the_same_known_ids_is_reproducible(self):
+        """Re-running categorize.py on the same inputs must mark the same videos new."""
+        entries = [{"id": "a", "title": "A"}, {"id": "b", "title": "B"}]
+        known_ids = {"a"}
+        first = build_rows(entries, [UNKNOWN_DATE, UNKNOWN_DATE], known_ids)
+        second = build_rows(entries, [UNKNOWN_DATE, UNKNOWN_DATE], known_ids)
+        self.assertEqual([r["is_new"] for r in first], [r["is_new"] for r in second])
 
 
 class MonthPatternTests(unittest.TestCase):

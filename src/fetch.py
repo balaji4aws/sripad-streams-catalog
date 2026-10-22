@@ -93,6 +93,35 @@ def fetch_tab(channel: str, tab: str, browser: str, timeout: int) -> dict[str, A
     return parsed
 
 
+def snapshot_known_video_ids(current_playlist_path: Path, out_path: Path) -> int:
+    """Write the set of video IDs the PREVIOUS scan already knew about.
+
+    Read before `current_playlist_path` (the previous scan's raw_playlist.json,
+    still on disk at this point) is overwritten by this run's fetch. The file
+    this writes is what later lets categorize.py mark a video "new" - present
+    in the scan this fetch is about to produce, absent here - in a way that
+    stays a pure function of committed input rather than a moving git
+    reference (see DESIGN.md's "new since last refresh" section for why that
+    distinction matters).
+
+    Returns the number of IDs written, for the fetch summary printed to stderr.
+    """
+    if not current_playlist_path.exists():
+        out_path.write_text("[]", encoding="utf-8")
+        return 0
+    try:
+        previous = json.loads(current_playlist_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        # A corrupt previous file is not this step's problem to fix; treat it
+        # as "nothing known" rather than failing the fetch outright.
+        out_path.write_text("[]", encoding="utf-8")
+        return 0
+    ids = sorted({str(entry.get("id", "")) for entry in (previous.get("entries") or [])
+                  if entry.get("id")})
+    out_path.write_text(json.dumps(ids, indent=2), encoding="utf-8")
+    return len(ids)
+
+
 def merge_tabs(tabs: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """Combine per-tab results into one payload.
 
@@ -188,6 +217,17 @@ def main(argv: list[str] | None = None) -> int:
     breakdown = ", ".join(f"{count} from /{tab}" for tab, count in data["tabs"].items())
     print(f"Fetched {total} videos from '{data.get('channel', 'unknown channel')}' ({breakdown}).",
           file=sys.stderr)
+
+    # Snapshot "what was known before" BEFORE overwriting it with this run's
+    # result, so categorize.py can later mark a video "new" against a fixed,
+    # committed file rather than a moving git reference. Must happen after the
+    # fetch above has already succeeded (so a failed fetch never clobbers the
+    # snapshot with nothing) but before the write below replaces the file this
+    # reads from.
+    known_ids_path = catalog_paths.resolve(str(catalog_paths.KNOWN_VIDEO_IDS))
+    known_count = snapshot_known_video_ids(out_path, known_ids_path)
+    print(f"Recorded {known_count} previously-known video IDs -> {known_ids_path}", file=sys.stderr)
+
     out_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Saved raw playlist JSON -> {out_path}", file=sys.stderr)
     return 0

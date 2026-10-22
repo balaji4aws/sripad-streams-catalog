@@ -94,7 +94,10 @@
       font-size: 13px;
       border: 1px solid #767676;
       border-radius: 6px;
-      padding: 6px 10px;
+      padding: 12px 14px;   /* raises the tap height past the 44px minimum */
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
       background: #f7f7f7;
       cursor: pointer;
       color: var(--ink);
@@ -170,6 +173,25 @@
       text-align: right;
     }
 
+    td.views {
+      width: 70px;
+      white-space: nowrap;
+      color: var(--ink-subtle);
+      text-align: right;
+    }
+
+    .new-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #14539a;
+      border: 1px solid #14539a;
+      border-radius: 3px;
+      padding: 1px 5px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
     a.watch {
       text-decoration: none;
       color: var(--link);
@@ -201,6 +223,49 @@
       white-space: nowrap;
       border: 0;
     }
+
+    #copy-link {
+      margin: 10px 0;
+    }
+
+    #copy-link[hidden] {
+      display: none;
+    }
+
+    /* Phones in general, not any one of the three widths this is tested
+       against (375/390/414px) - 480px is a conventional, slightly-generous
+       cutoff that covers all three with margin, leaving the table layout
+       above completely untouched at tablet width and up. */
+    @media (max-width: 480px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead {
+        /* Column headers are redundant once rows are stacked; the table's
+           visually-hidden <caption> still names the sequence for a screen
+           reader, so nothing describing the table is lost - only the
+           already-decorative on-screen header row is. */
+        display: none;
+      }
+
+      tbody tr {
+        border-bottom: 1px solid var(--line);
+        padding: 6px 0;
+      }
+
+      td {
+        border-bottom: none;
+        padding: 2px 0;
+      }
+
+      td.date::before,
+      td.dur::before,
+      td.views::before {
+        content: attr(data-label) ': ';
+        color: var(--ink-subtle);
+      }
+    }
   </style>
 </head>
 
@@ -222,6 +287,9 @@
   <input id="q" type="search" placeholder="e.g. sandhyavandana kannada" autocomplete="off"
     aria-describedby="status" autofocus />
   <div id="status" role="status" aria-live="polite">Loading the catalog…</div>
+
+  <button id="copy-link" type="button" class="topic-box" hidden>Copy link to this search</button>
+  <div id="copy-link-status" role="status" aria-live="polite" class="visually-hidden"></div>
 
   <fieldset id="topics-group">
     <legend id="topics-label">Browse by topic (choose one to load it into the search box, then edit as needed):</legend>
@@ -246,6 +314,29 @@
       const qEl = document.getElementById('q');
       const topicsEl = document.getElementById('topics');
       const freshnessEl = document.getElementById('freshness');
+      const copyLinkEl = document.getElementById('copy-link');
+      const copyLinkStatusEl = document.getElementById('copy-link-status');
+
+      // A shareable link: search.html?q=<term> pre-fills the search box with
+      // that term, so opening a shared link shows the same results
+      // immediately, in the same full page (search box, topics, results) a
+      // person would see if they'd typed it themselves - not a stripped-down
+      // view. Reads the box's initial value only; the existing
+      // load-then-render() flow below runs unchanged once the catalogue
+      // arrives. URLSearchParams already URL-decodes the value (handling
+      // %20 and +-as-space), so no manual decodeURIComponent call is needed.
+      const sharedQuery = new URLSearchParams(window.location.search).get('q');
+      if (sharedQuery !== null) {
+        qEl.value = sharedQuery;
+      }
+
+      // Number of topics shown by default on a narrow screen before the
+      // "Show all" toggle appears. Roughly what fits in 2-3 rows of the
+      // 44px-tall topic buttons before a phone screen's fold; not otherwise
+      // significant, which is why it is a single named, trivially-tunable
+      // constant.
+      const TOPIC_PREVIEW_COUNT = 8;
+      let topicsExpanded = false;
 
       let groups = [];
 
@@ -292,7 +383,8 @@
           { text: '#', className: 'seq' },
           { text: 'Title', className: '' },
           { text: 'Date', className: 'date' },
-          { text: 'Min', className: 'dur' }
+          { text: 'Min', className: 'dur' },
+          { text: 'Views', className: 'views' }
         ].forEach(function (column) {
           const th = document.createElement('th');
           th.scope = 'col';
@@ -320,17 +412,33 @@
           link.rel = 'noopener noreferrer';
           link.textContent = video.title;
           titleCell.appendChild(link);
+          if (video.is_new) {
+            const badge = document.createElement('span');
+            badge.className = 'new-badge';
+            badge.textContent = 'New';
+            badge.setAttribute('aria-label', 'New since the last refresh');
+            titleCell.appendChild(document.createTextNode(' '));
+            titleCell.appendChild(badge);
+          }
           row.appendChild(titleCell);
 
           const dateCell = document.createElement('td');
           dateCell.className = 'date';
+          dateCell.setAttribute('data-label', 'Date');
           dateCell.textContent = video.date;
           row.appendChild(dateCell);
 
           const durationCell = document.createElement('td');
           durationCell.className = 'dur';
+          durationCell.setAttribute('data-label', 'Min');
           durationCell.textContent = video.duration_min;
           row.appendChild(durationCell);
+
+          const viewsCell = document.createElement('td');
+          viewsCell.className = 'views';
+          viewsCell.setAttribute('data-label', 'Views');
+          viewsCell.textContent = (video.view_count || 0).toLocaleString('en-US');
+          row.appendChild(viewsCell);
 
           tbody.appendChild(row);
         });
@@ -350,6 +458,7 @@
         // matching videos rather than the category's full total.
         const hasQuery = query.trim() !== '';
         renderTopics(hasQuery ? matches : groups);
+        copyLinkEl.hidden = !hasQuery || matches.length === 0;
 
         if (!hasQuery) {
           statusEl.textContent = 'Type a search term above, or choose a topic below.';
@@ -402,7 +511,17 @@
       // matches once something has been typed.
       function renderTopics(sourceGroups) {
         topicsEl.replaceChildren();
-        catalogSearch.topicTotals(sourceGroups).forEach(function (topic) {
+        const totals = catalogSearch.topicTotals(sourceGroups);
+        // topicTotals() already sorts largest-first, so slicing it is already
+        // "top N by video count descending" with no new sorting logic needed.
+        // Read fresh on every call (rather than cached once) so resizing the
+        // window is picked up on the next render with no separate resize
+        // listener - renderTopics() already re-runs on every search anyway.
+        const isNarrow = window.matchMedia('(max-width: 480px)').matches;
+        const showAll = !isNarrow || topicsExpanded || totals.length <= TOPIC_PREVIEW_COUNT;
+        const visible = showAll ? totals : totals.slice(0, TOPIC_PREVIEW_COUNT);
+
+        visible.forEach(function (topic) {
           // A real <button> rather than a clickable <div>, so the topics are
           // reachable and operable by keyboard and announced as controls.
           const button = document.createElement('button');
@@ -430,7 +549,40 @@
 
           topicsEl.appendChild(button);
         });
+
+        if (!showAll) {
+          const toggle = document.createElement('button');
+          toggle.type = 'button';
+          toggle.className = 'topic-box';
+          toggle.textContent = 'Show all ' + totals.length + ' topics';
+          toggle.addEventListener('click', function () {
+            topicsExpanded = true;
+            renderTopics(sourceGroups);
+          });
+          topicsEl.appendChild(toggle);
+        }
       }
+
+      // Builds a link that reproduces the current search when opened. Reads
+      // qEl.value exactly as the box currently holds it, independent of how
+      // searchGroups orders or filters results - the link captures WHAT was
+      // searched, so a recipient opening it later sees current, correctly
+      // ranked results even if the catalogue has changed since.
+      function shareableUrl(query) {
+        const url = new URL(window.location.href);
+        url.search = query.trim() === '' ? '' : ('?q=' + encodeURIComponent(query));
+        url.hash = '';
+        return url.toString();
+      }
+
+      copyLinkEl.addEventListener('click', function () {
+        const url = shareableUrl(qEl.value);
+        navigator.clipboard.writeText(url).then(function () {
+          copyLinkStatusEl.textContent = 'Link copied: ' + url;
+        }, function () {
+          copyLinkStatusEl.textContent = 'Could not copy automatically. The link is: ' + url;
+        });
+      });
 
       qEl.addEventListener('input', function () { render(qEl.value); });
 

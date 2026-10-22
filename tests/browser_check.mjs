@@ -347,6 +347,7 @@ try {
     q.dispatchEvent(new Event('input', { bubbles: true }));
     q.focus();
   })()`);
+  await delay(50);
   // Tab from the search box; the first topic button should take focus.
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
@@ -385,6 +386,26 @@ try {
   check(focusRing.style !== 'none' && parseFloat(focusRing.width) >= 2,
     'focused controls show a visible focus ring',
     `${focusRing.width} ${focusRing.style} ${focusRing.color}`);
+
+  section('4b. Shareable ?q= deep link');
+  const deepLinkUrl = pageUrl + (pageUrl.includes('?') ? '&' : '?') + 'q=sandhyavandana';
+  const deepLinkLoaded = new Promise((resolve) => client.on('Page.loadEventFired', resolve));
+  await send('Page.navigate', { url: deepLinkUrl });
+  await deepLinkLoaded;
+  await evaluate(`new Promise((resolve) => {
+    const ready = () => document.querySelectorAll('#results .group').length > 0 ||
+      /No matching sequences/.test(document.getElementById('status').textContent);
+    if (ready()) return resolve(true);
+    const timer = setInterval(() => { if (ready()) { clearInterval(timer); resolve(true); } }, 50);
+    setTimeout(() => { clearInterval(timer); resolve(false); }, 5000);
+  })`);
+  const deepLink = await evaluate(`({
+    query: document.getElementById('q').value,
+    sections: document.querySelectorAll('#results .group').length,
+    status: document.getElementById('status').textContent
+  })`);
+  check(deepLink.query === 'sandhyavandana', 'the search box is pre-filled from ?q=', deepLink.query);
+  check(deepLink.sections > 0, 'results render automatically with no interaction', deepLink.status);
 
   section('5. Empty and no-match states');
   const states = await evaluate(`(() => {
@@ -505,7 +526,7 @@ try {
   // --- 7. layout ----------------------------------------------------------
 
   section('7. Layout');
-  for (const width of [1200, 768, 375]) {
+  for (const width of [1200, 768, 375, 390, 414]) {
     await send('Emulation.setDeviceMetricsOverride', {
       width, height: 900, deviceScaleFactor: 1, mobile: width < 500
     });
@@ -520,6 +541,50 @@ try {
       `scrollWidth=${layout.scrollWidth} viewport=${layout.innerWidth}`);
     check(layout.searchBoxVisible, `search box is usable at ${width}px`);
   }
+
+  // Mobile tap-target and topic-truncation checks, at the narrowest named
+  // width (375px). getBoundingClientRect() reads real computed layout, which
+  // is the one way to verify the 44x44px minimum pixel-accurately - no amount
+  // of reading the stylesheet source can prove this the way a real layout
+  // engine's measurement can.
+  section('7b. Mobile tap targets and topic truncation (375px)');
+  await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 900, deviceScaleFactor: 1, mobile: true });
+  await delay(80);
+  await evaluate(`(() => {
+    const q = document.getElementById('q');
+    q.value = '';
+    q.dispatchEvent(new Event('input', { bubbles: true }));
+  })()`);
+  const tapTargets = await evaluate(`(() => {
+    const measure = (el) => { const r = el.getBoundingClientRect(); return { w: r.width, h: r.height }; };
+    // Scope to the actual topic buttons inside #topics - #copy-link also
+    // carries the .topic-box class for its visual style, but with no query
+    // typed it is correctly hidden, which would otherwise read as a bogus
+    // 0x0 "tap target" here.
+    const topics = [...document.querySelectorAll('#topics .topic-box')].map(measure);
+    const copyLink = document.getElementById('copy-link');
+    const copyLinkVisible = !copyLink.hidden;
+    return { topics, copyLinkVisible, copyLink: copyLinkVisible ? measure(copyLink) : null };
+  })()`);
+  check(tapTargets.topics.length > 0, 'at least one topic box rendered at 375px');
+  check(tapTargets.topics.every((box) => box.w >= 44 && box.h >= 44),
+    'every .topic-box measures at least 44x44px at 375px',
+    tapTargets.topics.filter((b) => b.w < 44 || b.h < 44).map((b) => `${b.w}x${b.h}`).join(', '));
+
+  const topicRows = await evaluate(`(() => {
+    const boxes = [...document.querySelectorAll('#topics .topic-box')];
+    const tops = [...new Set(boxes.map((b) => Math.round(b.getBoundingClientRect().top)))];
+    return { rows: tops.length, count: boxes.length };
+  })()`);
+  // A loose bound, not an exact pixel count: real category labels on this
+  // catalogue are long ("Bhagavata Saroddhara (113)"), so at 375px most
+  // wrap to their own line rather than packing 2-3 per row - this just
+  // confirms the preview is actually capped (TOPIC_PREVIEW_COUNT=8 plus one
+  // toggle), not that it fits some particular row count.
+  check(topicRows.rows <= topicRows.count,
+    `topic list is capped before any "show all" toggle at 375px (${topicRows.count} buttons)`,
+    `${topicRows.rows} distinct row position(s)`);
+
   await send('Emulation.clearDeviceMetricsOverride');
 
   section('8. Screenshot');

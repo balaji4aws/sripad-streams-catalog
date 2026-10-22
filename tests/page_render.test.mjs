@@ -106,9 +106,12 @@ class StubTextNode {
  * Load the page's inline script against a stub DOM.
  *
  * `fetchResult` is what the script's fetch() should resolve to; pass a
- * rejecting value to simulate a failed load.
+ * rejecting value to simulate a failed load. `locationSearch` stubs the
+ * `?q=...` the page reads at load time. `narrow` stubs the
+ * `window.matchMedia('(max-width: 480px)').matches` check Feature 4's topic
+ * truncation reads.
  */
-function loadPage({ fetchResult, initialQuery = '' } = {}) {
+function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow = false } = {}) {
   const html = readFileSync(join(repoRoot, 'search.html'), 'utf8');
   const inline = html.split('<script>')[1].split('</script>')[0];
 
@@ -117,9 +120,12 @@ function loadPage({ fetchResult, initialQuery = '' } = {}) {
     status: new StubElement('div'),
     q: new StubElement('input'),
     topics: new StubElement('div'),
-    freshness: new StubElement('p')
+    freshness: new StubElement('p'),
+    'copy-link': new StubElement('button'),
+    'copy-link-status': new StubElement('div')
   };
   elements.q.value = initialQuery;
+  elements['copy-link'].hidden = true;
 
   const document = {
     getElementById: (id) => {
@@ -139,7 +145,21 @@ function loadPage({ fetchResult, initialQuery = '' } = {}) {
     json: () => Promise.resolve(settled.body)
   });
 
-  const window = { CatalogSearch: require(join(repoRoot, 'search.js')) };
+  const window = {
+    CatalogSearch: require(join(repoRoot, 'search.js')),
+    location: {
+      search: locationSearch,
+      href: 'http://localhost/search.html' + locationSearch
+    },
+    matchMedia: () => ({ matches: narrow })
+  };
+
+  // `navigator` is never passed into the inline script as a parameter (only
+  // document/window/fetch are), so the copy-link handler's
+  // `navigator.clipboard.writeText(...)` call resolves `navigator` from the
+  // real Node global scope, independent of the `window` stub above. Callers
+  // that need to exercise that handler stub `globalThis.navigator.clipboard`
+  // themselves and restore it afterwards.
 
   // eslint-disable-next-line no-new-func -- running the shipped script is the point
   new Function('document', 'window', 'fetch', inline)(document, window, fetch);
@@ -163,16 +183,19 @@ const catalog = {
   groups: [
     {
       label: 'Satyatma Sandhya (Kannada)', category: 'Satyatma Sandhya', language: 'kannada', count: 2,
+      total_views: 12530,
       search_words: ['kannada', 'sandhya', 'satyatma'],
       videos: [
         { seq: 1, total: 2, date: '2023-06-01', title: 'Satyatma Sandhya Kannada Day1',
           video_id: 'a1', url: 'https://www.youtube.com/watch?v=a1', duration_min: 61.5, view_count: 10 },
         { seq: 2, total: 2, date: '2023-06-24', title: 'Satyatma Sandhya Kannada Final Day',
-          video_id: 'a2', url: 'https://www.youtube.com/watch?v=a2', duration_min: 45, view_count: 20 }
+          video_id: 'a2', url: 'https://www.youtube.com/watch?v=a2', duration_min: 45, view_count: 12500,
+          is_new: true }
       ]
     },
     {
       label: 'Satyatma Sandhya (English)', category: 'Satyatma Sandhya', language: 'english', count: 1,
+      total_views: 5,
       search_words: ['english', 'sandhya', 'satyatma'],
       videos: [
         { seq: 1, total: 1, date: '2023-05-02', title: 'Satyatma Sandhya English Day1',
@@ -181,6 +204,7 @@ const catalog = {
     },
     {
       label: 'Manimanjari (Kannada)', category: 'Manimanjari (Kannada)', language: 'kannada', count: 3,
+      total_views: 3,
       search_words: ['kannada', 'manimanjari'],
       videos: [1, 2, 3].map((n) => ({
         seq: n, total: 3, date: `2026-05-0${n}`, title: `Manimanjari Kannada Day${n}`,
@@ -275,7 +299,7 @@ test('each result table is described and its headers are marked as headers', asy
   assert.equal(caption.className, 'visually-hidden', 'the caption is for screen readers only');
 
   const headers = section.findAll('th');
-  assert.deepEqual(headers.map((th) => th.textContent), ['#', 'Title', 'Date', 'Min']);
+  assert.deepEqual(headers.map((th) => th.textContent), ['#', 'Title', 'Date', 'Min', 'Views']);
   assert.ok(headers.every((th) => th.scope === 'col'));
 });
 
@@ -399,4 +423,221 @@ test('a catalogue with no scan date simply omits the line', async () => {
   assert.equal(page.elements.freshness.textContent, '');
   // and the rest of the page still works
   assert.equal(page.elements.topics.children.length, 2);
+});
+
+// --- Feature 1: view counts -------------------------------------------------
+
+test('the views cell shows a comma-grouped view count', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  page.elements.q.value = 'satyatma kannada';
+  page.elements.q.dispatch('input');
+
+  const viewsCells = page.elements.results.children[0].findAll('td')
+    .filter((td) => td.className === 'views');
+  // a1 has view_count 10, a2 has view_count 12500 -> '12,500'.
+  assert.deepEqual(viewsCells.map((td) => td.textContent), ['10', '12,500']);
+});
+
+test('a multi-sequence search renders sections in total_views order', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  page.elements.q.value = 'sandhya';
+  page.elements.q.dispatch('input');
+
+  const sections = page.elements.results.children;
+  const labels = sections.map((s) => s.findAll('h2')[0].textContent);
+  // Satyatma Sandhya (Kannada) has total_views 12530, (English) has 5.
+  assert.ok(labels[0].includes('Satyatma Sandhya (Kannada)'));
+  assert.ok(labels[1].includes('Satyatma Sandhya (English)'));
+});
+
+// --- Feature 2: "New" badge -------------------------------------------------
+
+test('a video marked is_new renders a New badge on its own row only', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  page.elements.q.value = 'satyatma kannada';
+  page.elements.q.dispatch('input');
+
+  const rows = page.elements.results.children[0].findAll('tr').slice(1); // skip header-less tbody? rows includes thead's tr too
+  const dataRows = rows.filter((tr) => tr.findAll('a').length > 0);
+  // a1 (Day1) is not new; a2 (Final Day) is_new: true.
+  const badgesPerRow = dataRows.map((tr) => tr.findAll('span').filter((s) => s.className === 'new-badge'));
+  assert.equal(badgesPerRow[0].length, 0, 'the non-new video must not carry a badge');
+  assert.equal(badgesPerRow[1].length, 1, 'the new video must carry exactly one badge');
+  assert.equal(badgesPerRow[1][0].textContent, 'New');
+  assert.equal(badgesPerRow[1][0].getAttribute('aria-label'), 'New since the last refresh');
+});
+
+test('a video with is_new false, or the field absent, renders no badge', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  page.elements.q.value = 'manimanjari';
+  page.elements.q.dispatch('input');
+
+  // None of the Manimanjari fixture videos set is_new, so the field is
+  // absent - proving the badge defaults to not rendering, not just that it
+  // can be turned off explicitly.
+  const badges = page.elements.results.children[0].findAll('span').filter((s) => s.className === 'new-badge');
+  assert.equal(badges.length, 0);
+});
+
+// --- Feature 3: shareable ?q= deep link -------------------------------------
+
+test('a ?q= parameter pre-fills the search box and runs that search on load', async () => {
+  const page = loadPage({ fetchResult: { body: catalog }, locationSearch: '?q=manimanjari' });
+  await page.settle();
+
+  assert.equal(page.elements.q.value, 'manimanjari');
+  assert.equal(page.elements.results.children.length, 1);
+  assert.match(page.elements.status.textContent, /1 sequence\(s\) found/);
+});
+
+test('no ?q= parameter leaves the default empty-box behaviour untouched', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+
+  assert.equal(page.elements.q.value, '');
+  assert.equal(page.elements.results.children.length, 0);
+  assert.match(page.elements.status.textContent, /Type a search term above/);
+  assert.equal(page.elements.topics.children.length, 2, 'topic buttons still show with no query');
+});
+
+test('a ?q= value needing decoding (+ as space) is decoded via URLSearchParams', async () => {
+  const page = loadPage({ fetchResult: { body: catalog }, locationSearch: '?q=satyatma+kannada' });
+  await page.settle();
+
+  assert.equal(page.elements.q.value, 'satyatma kannada');
+  assert.equal(page.elements.results.children.length, 1);
+});
+
+test('the copy-link button is hidden with no query, and shown once there are results', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  assert.equal(page.elements['copy-link'].hidden, true);
+
+  page.elements.q.value = 'manimanjari';
+  page.elements.q.dispatch('input');
+  assert.equal(page.elements['copy-link'].hidden, false);
+
+  page.elements.q.value = 'zzzqqq';
+  page.elements.q.dispatch('input');
+  assert.equal(page.elements['copy-link'].hidden, true, 'no matches means nothing to link to');
+});
+
+test('clicking copy-link copies a shareable URL and announces success', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  page.elements.q.value = 'manimanjari';
+  page.elements.q.dispatch('input');
+
+  const previousClipboard = globalThis.navigator.clipboard;
+  let written = null;
+  globalThis.navigator.clipboard = { writeText: (text) => { written = text; return Promise.resolve(); } };
+  try {
+    page.elements['copy-link'].dispatch('click');
+    await page.settle();
+    assert.match(written, /\?q=manimanjari/);
+    assert.match(page.elements['copy-link-status'].textContent, /Link copied:/);
+  } finally {
+    globalThis.navigator.clipboard = previousClipboard;
+  }
+});
+
+test('a clipboard failure falls back to showing the plain-text link', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  page.elements.q.value = 'manimanjari';
+  page.elements.q.dispatch('input');
+
+  const previousClipboard = globalThis.navigator.clipboard;
+  globalThis.navigator.clipboard = { writeText: () => Promise.reject(new Error('denied')) };
+  try {
+    page.elements['copy-link'].dispatch('click');
+    await page.settle();
+    assert.match(page.elements['copy-link-status'].textContent, /Could not copy automatically/);
+    assert.match(page.elements['copy-link-status'].textContent, /\?q=manimanjari/);
+  } finally {
+    globalThis.navigator.clipboard = previousClipboard;
+  }
+});
+
+// --- Feature 4: narrow-viewport topic truncation ----------------------------
+
+test('on a narrow screen, only the top N topics show plus a "show all" toggle', async () => {
+  // A fixture with more categories than TOPIC_PREVIEW_COUNT (8), built with
+  // distinct counts so the expected top-8 order is unambiguous.
+  const manyTopics = structuredClone(catalog);
+  manyTopics.groups = Array.from({ length: 10 }, (_, i) => ({
+    label: `Topic ${i}`, category: `Topic ${i}`, language: 'kannada', count: 10 - i,
+    total_views: 0, search_words: ['x'],
+    videos: [{ seq: 1, total: 1, date: '2024-01-01', title: `Topic ${i} Day1`,
+      video_id: `t${i}`, url: `https://www.youtube.com/watch?v=t${i}`, duration_min: 10, view_count: 0 }]
+  }));
+
+  const page = loadPage({ fetchResult: { body: manyTopics }, narrow: true });
+  await page.settle();
+
+  const buttons = page.elements.topics.children;
+  assert.equal(buttons.length, 9, '8 topic buttons plus one toggle');
+  assert.equal(buttons[8].textContent, 'Show all 10 topics');
+});
+
+test('clicking "show all" reveals every topic and removes the toggle', async () => {
+  const manyTopics = structuredClone(catalog);
+  manyTopics.groups = Array.from({ length: 10 }, (_, i) => ({
+    label: `Topic ${i}`, category: `Topic ${i}`, language: 'kannada', count: 10 - i,
+    total_views: 0, search_words: ['x'],
+    videos: [{ seq: 1, total: 1, date: '2024-01-01', title: `Topic ${i} Day1`,
+      video_id: `t${i}`, url: `https://www.youtube.com/watch?v=t${i}`, duration_min: 10, view_count: 0 }]
+  }));
+
+  const page = loadPage({ fetchResult: { body: manyTopics }, narrow: true });
+  await page.settle();
+
+  const toggle = page.elements.topics.children[page.elements.topics.children.length - 1];
+  toggle.dispatch('click');
+
+  assert.equal(page.elements.topics.children.length, 10, 'every topic now renders, no toggle left');
+});
+
+test('on a wide (non-narrow) screen, every topic renders directly with no toggle', async () => {
+  const manyTopics = structuredClone(catalog);
+  manyTopics.groups = Array.from({ length: 10 }, (_, i) => ({
+    label: `Topic ${i}`, category: `Topic ${i}`, language: 'kannada', count: 10 - i,
+    total_views: 0, search_words: ['x'],
+    videos: [{ seq: 1, total: 1, date: '2024-01-01', title: `Topic ${i} Day1`,
+      video_id: `t${i}`, url: `https://www.youtube.com/watch?v=t${i}`, duration_min: 10, view_count: 0 }]
+  }));
+
+  // narrow defaults to false: this is the regression guard that matters
+  // most, since desktop-width behaviour must stay exactly as it was.
+  const page = loadPage({ fetchResult: { body: manyTopics } });
+  await page.settle();
+
+  assert.equal(page.elements.topics.children.length, 10);
+});
+
+test('a topic count at or below the preview count renders no toggle even when narrow', async () => {
+  const page = loadPage({ fetchResult: { body: catalog }, narrow: true });
+  await page.settle();
+
+  // The fixture catalog has only 2 categories, well under TOPIC_PREVIEW_COUNT.
+  assert.equal(page.elements.topics.children.length, 2);
+});
+
+test('date and duration cells carry a data-label for the narrow stacked-table CSS', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  page.elements.q.value = 'manimanjari';
+  page.elements.q.dispatch('input');
+
+  const section = page.elements.results.children[0];
+  const dateCell = section.findAll('td').find((td) => td.className === 'date');
+  const durCell = section.findAll('td').find((td) => td.className === 'dur');
+  const viewsCell = section.findAll('td').find((td) => td.className === 'views');
+  assert.equal(dateCell.getAttribute('data-label'), 'Date');
+  assert.equal(durCell.getAttribute('data-label'), 'Min');
+  assert.equal(viewsCell.getAttribute('data-label'), 'Views');
 });

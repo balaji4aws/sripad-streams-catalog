@@ -26,7 +26,10 @@ from build_sequences import (
 )
 
 
-def row(position: int, category: str, title: str, date: str = "2024-01-01") -> dict[str, Any]:
+def row(
+    position: int, category: str, title: str, date: str = "2024-01-01",
+    view_count: int = 10, is_new: bool = False,
+) -> dict[str, Any]:
     """A minimal master-table row, so each test only states what it cares about."""
     return {
         "list_position": position,
@@ -36,7 +39,8 @@ def row(position: int, category: str, title: str, date: str = "2024-01-01") -> d
         "video_id": f"vid{position}",
         "url": f"https://www.youtube.com/watch?v=vid{position}",
         "duration_min": 60.0,
-        "view_count": 10,
+        "view_count": view_count,
+        "is_new": is_new,
     }
 
 
@@ -225,6 +229,33 @@ class BuildGroupsTests(unittest.TestCase):
 
     def test_empty_input_produces_no_groups(self):
         self.assertEqual(build_groups([]), [])
+
+    def test_total_views_is_the_sum_of_the_sequences_own_videos(self):
+        """Same per-category summation pattern topicTotals() uses for video counts."""
+        rows = [
+            row(1, "Series", "Series Day1", view_count=100),
+            row(2, "Series", "Series Day2", view_count=250),
+        ]
+        self.assertEqual(build_groups(rows)[0]["total_views"], 350)
+
+    def test_total_views_defaults_a_missing_view_count_to_zero(self):
+        rows = [row(1, "Series", "Series Day1", view_count=5)]
+        del rows[0]["view_count"]
+        self.assertEqual(build_groups(rows)[0]["total_views"], 0)
+
+    def test_is_new_flows_unchanged_from_the_row_into_its_video(self):
+        rows = [
+            row(1, "Series", "Series Day1", is_new=True),
+            row(2, "Series", "Series Day2", is_new=False),
+        ]
+        videos = build_groups(rows)[0]["videos"]
+        by_title = {video["title"]: video["is_new"] for video in videos}
+        self.assertEqual(by_title, {"Series Day1": True, "Series Day2": False})
+
+    def test_is_new_defaults_to_false_when_absent_from_the_row(self):
+        rows = [row(1, "Series", "Series Day1")]
+        del rows[0]["is_new"]
+        self.assertEqual(build_groups(rows)[0]["videos"][0]["is_new"], False)
 
 
 class SessionNumberTests(unittest.TestCase):

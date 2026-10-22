@@ -8,6 +8,7 @@
     "url": "https://www.youtube.com/watch?v=jEZuiXIxnZI",
     "duration_min": 76.9,
     "view_count": 128,
+    "is_new": true,
     "source": "streams",
     "source_position": 1
   },
@@ -20,6 +21,7 @@
     "url": "https://www.youtube.com/watch?v=1bza0f00wMc",
     "duration_min": 0.4,
     "view_count": 12,
+    "is_new": true,
     "source": "streams",
     "source_position": 2
   },
@@ -32,6 +34,7 @@
     "url": "https://www.youtube.com/watch?v=bEP5xLsKYfI",
     "duration_min": 42.8,
     "view_count": 229,
+    "is_new": true,
     "source": "streams",
     "source_position": 3
   },
@@ -44,6 +47,7 @@
     "url": "https://www.youtube.com/watch?v=AHi1jQ4H6DM",
     "duration_min": 107.2,
     "view_count": 589,
+    "is_new": false,
     "source": "streams",
     "source_position": 4
   },
@@ -56,6 +60,7 @@
     "url": "https://www.youtube.com/watch?v=UejeqMNPPZs",
     "duration_min": 34.4,
     "view_count": 179,
+    "is_new": false,
     "source": "streams",
     "source_position": 5
   },
@@ -68,6 +73,7 @@
     "url": "https://www.youtube.com/watch?v=kyLSIq3jAPY",
     "duration_min": 41.0,
     "view_count": 221,
+    "is_new": false,
     "source": "streams",
     "source_position": 6
   },
@@ -80,6 +86,7 @@
     "url": "https://www.youtube.com/watch?v=QBGIIcs1fZ8",
     "duration_min": 104.1,
     "view_count": 626,
+    "is_new": false,
     "source": "streams",
     "source_position": 7
   },
@@ -92,6 +99,7 @@
     "url": "https://www.youtube.com/watch?v=vCcmKLGVgJI",
     "duration_min": 23.4,
     "view_count": 170,
+    "is_new": false,
     "source": "streams",
     "source_position": 8
   },
@@ -104,6 +112,7 @@
     "url": "https://www.youtube.com/watch?v=q3tvGeWoYqU",
     "duration_min": 25.4,
     "view_count": 201,
+    "is_new": false,
     "source": "streams",
     "source_position": 9
   },
@@ -116,6 +125,7 @@
     "url": "https://www.youtube.com/watch?v=DQRZ7BJ3sI0",
     "duration_min": 35.5,
     "view_count": 219,
+    "is_new": false,
     "source": "streams",
     "source_position": 10
   },
@@ -128,6 +138,7 @@
     "url": "https://www.youtube.com/watch?v=3fiARgK7kTY",
     "duration_min": 103.2,
     "view_count": 5100,
+    "is_new": false,
     "source": "streams",
     "source_position": 11
   },
@@ -140,6 +151,7 @@
     "url": "https://www.youtube.com/watch?v=HaEL0W_hSyc",
     "duration_min": 31.6,
     "view_count": 245,
+    "is_new": false,
     "source": "streams",
     "source_position": 12
   },
@@ -152,6 +164,7 @@
     "url": "https://www.youtube.com/watch?v=hs8K4Qs674w",
     "duration_min": 34.3,
     "view_count": 278,
+    "is_new": false,
     "source": "streams",
     "source_position": 13
   },
@@ -164,6 +177,7 @@
     "url": "https://www.youtube.com/watch?v=jvHyCly45F4",
     "duration_min": 31.9,
     "view_count": 647,
+    "is_new": false,
     "source": "streams",
     "source_position": 14
   },
@@ -176,6 +190,7 @@
     "url": "https://www.youtube.com/watch?v=BJdRN0FubC8",
     "duration_min": 35.3,
     "view_count": 207,
+    "is_new": false,
     "source": "streams",
     "source_position": 15
   },
@@ -188,6 +203,7 @@
     "url": "https://www.youtube.com/watch?v=fxOblHhXu1U",
     "duration_min": 41.5,
     "view_count": 21,
+    "is_new": false,
     "source": "videos",
     "source_position": 1
   },
@@ -200,6 +216,7 @@
     "url": "https://www.youtube.com/watch?v=mh9ksJ1Lzog",
     "duration_min": 91.7,
     "view_count": 2800,
+    "is_new": false,
     "source": "streams",
     "source_position": 16
   },
@@ -212,6 +229,7 @@
     "url": "https://www.youtube.com/watch?v=1juuw_fcacw",
     "duration_min": 54.9,
     "view_count": 10,
+    "is_new": false,
     "source": "videos",
     "source_position": 2
   },
@@ -224,6 +242,7 @@
     "url": "https://www.youtube.com/watch?v=wyubixFnl-s",
     "duration_min": 26.3,
     "view_count": 229,
+    "is_new": false,
     "source": "streams",
     "source_position": 17
   },
@@ -236,6 +255,7 @@
     "url": "https://www.youtube.com/watch?v=44P9enPaz7I",
     "duration_min": 38.8,
     "view_count": 232,
+    "is_new": false,
     "source": "streams",
     "source_position": 18
   },
@@ -248,6 +268,7 @@
     "url": "https://www.youtube.com/watch?v=XTIJCZUX13A",
     "duration_min": 59.9,
     "view_count": 10,
+    "is_new": false,
     "source": "videos",
     "source_position": 3
   },
@@ -260,6 +281,7 @@
     "url": "https://www.youtube.com/watch?v=6810aNatEy0",
     "duration_min": 100.6,
     "view_count": 1600,
+    "is_new": false,
     "source": "streams",
     "source_position": 19
   },
@@ -272,6 +294,7 @@
     "url": "https://www.youtube.com/watch?v=dhK4_Svjy0U",
     "duration_min": 97.3,
     "view_count": 2500,
+    "is_new": false,
     "source": "streams",
     "source_position": 20
   },
@@ -284,6 +307,7 @@
     "url": "https://www.youtube.com/watch?v=CUIrNKGnVNY",
     "duration_min": 37.0,
     "view_count": 289,
+    "is_new": false,
     "source": "streams",
     "source_position": 21
   },
@@ -296,6 +320,7 @@
     "url": "https://www.youtube.com/watch?v=zbOVSea4q8M",
     "duration_min": 100.7,
     "view_count": 1600,
+    "is_new": false,
     "source": "streams",
     "source_position": 22
   },
@@ -308,6 +333,7 @@
     "url": "https://www.youtube.com/watch?v=Ud8W8NBAlAM",
     "duration_min": 109.3,
     "view_count": 7200,
+    "is_new": false,
     "source": "streams",
     "source_position": 23
   },
@@ -320,6 +346,7 @@
     "url": "https://www.youtube.com/watch?v=06iNO-yjt68",
     "duration_min": 26.5,
     "view_count": 115,
+    "is_new": false,
     "source": "streams",
     "source_position": 24
   },
@@ -332,6 +359,7 @@
     "url": "https://www.youtube.com/watch?v=dzhnKEGZFwI",
     "duration_min": 38.6,
     "view_count": 194,
+    "is_new": false,
     "source": "streams",
     "source_position": 25
   },
@@ -344,6 +372,7 @@
     "url": "https://www.youtube.com/watch?v=tapFhXLaAUA",
     "duration_min": 63.6,
     "view_count": 11,
+    "is_new": false,
     "source": "videos",
     "source_position": 4
   },
@@ -356,6 +385,7 @@
     "url": "https://www.youtube.com/watch?v=0_xuEqMte4U",
     "duration_min": 58.4,
     "view_count": 6,
+    "is_new": false,
     "source": "videos",
     "source_position": 5
   },
@@ -368,6 +398,7 @@
     "url": "https://www.youtube.com/watch?v=kDJDS2RZZqU",
     "duration_min": 107.5,
     "view_count": 1800,
+    "is_new": false,
     "source": "streams",
     "source_position": 26
   },
@@ -380,6 +411,7 @@
     "url": "https://www.youtube.com/watch?v=eofsHe6Vuxk",
     "duration_min": 108.4,
     "view_count": 2100,
+    "is_new": false,
     "source": "streams",
     "source_position": 27
   },
@@ -392,6 +424,7 @@
     "url": "https://www.youtube.com/watch?v=XI1p-C4kUhw",
     "duration_min": 33.8,
     "view_count": 435,
+    "is_new": false,
     "source": "streams",
     "source_position": 28
   },
@@ -404,6 +437,7 @@
     "url": "https://www.youtube.com/watch?v=2RNaoaaP2Xo",
     "duration_min": 32.7,
     "view_count": 76,
+    "is_new": false,
     "source": "streams",
     "source_position": 29
   },
@@ -416,6 +450,7 @@
     "url": "https://www.youtube.com/watch?v=hkvFD-GdwBQ",
     "duration_min": 38.1,
     "view_count": 59,
+    "is_new": false,
     "source": "streams",
     "source_position": 30
   },
@@ -428,6 +463,7 @@
     "url": "https://www.youtube.com/watch?v=CetDxo9qS1U",
     "duration_min": 41.4,
     "view_count": 115,
+    "is_new": false,
     "source": "streams",
     "source_position": 31
   },
@@ -440,6 +476,7 @@
     "url": "https://www.youtube.com/watch?v=1d5ZCFUGiT8",
     "duration_min": 59.5,
     "view_count": 372,
+    "is_new": false,
     "source": "streams",
     "source_position": 32
   },
@@ -452,6 +489,7 @@
     "url": "https://www.youtube.com/watch?v=cQvHGTAp-qE",
     "duration_min": 70.1,
     "view_count": 980,
+    "is_new": false,
     "source": "streams",
     "source_position": 33
   },
@@ -464,6 +502,7 @@
     "url": "https://www.youtube.com/watch?v=6xBnpW-lf2g",
     "duration_min": 46.9,
     "view_count": 78,
+    "is_new": false,
     "source": "streams",
     "source_position": 34
   },
@@ -476,6 +515,7 @@
     "url": "https://www.youtube.com/watch?v=OLEOCYxZz2g",
     "duration_min": 53.1,
     "view_count": 1500,
+    "is_new": false,
     "source": "streams",
     "source_position": 35
   },
@@ -488,6 +528,7 @@
     "url": "https://www.youtube.com/watch?v=INd_l3fSnW4",
     "duration_min": 36.9,
     "view_count": 55,
+    "is_new": false,
     "source": "streams",
     "source_position": 36
   },
@@ -500,6 +541,7 @@
     "url": "https://www.youtube.com/watch?v=4IUwdijserk",
     "duration_min": 31.6,
     "view_count": 42,
+    "is_new": false,
     "source": "streams",
     "source_position": 37
   },
@@ -512,6 +554,7 @@
     "url": "https://www.youtube.com/watch?v=_YJHrZjWQhQ",
     "duration_min": 30.0,
     "view_count": 62,
+    "is_new": false,
     "source": "streams",
     "source_position": 38
   },
@@ -524,6 +567,7 @@
     "url": "https://www.youtube.com/watch?v=JAjc8g3pdMw",
     "duration_min": 36.9,
     "view_count": 71,
+    "is_new": false,
     "source": "streams",
     "source_position": 39
   },
@@ -536,6 +580,7 @@
     "url": "https://www.youtube.com/watch?v=Pb6oDcMeLVE",
     "duration_min": 33.8,
     "view_count": 45,
+    "is_new": false,
     "source": "streams",
     "source_position": 40
   },
@@ -548,6 +593,7 @@
     "url": "https://www.youtube.com/watch?v=k9hCOznEcQg",
     "duration_min": 37.9,
     "view_count": 35,
+    "is_new": false,
     "source": "streams",
     "source_position": 41
   },
@@ -560,6 +606,7 @@
     "url": "https://www.youtube.com/watch?v=5On2RYgO1AA",
     "duration_min": 98.1,
     "view_count": 278,
+    "is_new": false,
     "source": "streams",
     "source_position": 42
   },
@@ -572,6 +619,7 @@
     "url": "https://www.youtube.com/watch?v=ewyYTS-yvww",
     "duration_min": 86.0,
     "view_count": 202,
+    "is_new": false,
     "source": "streams",
     "source_position": 43
   },
@@ -584,6 +632,7 @@
     "url": "https://www.youtube.com/watch?v=cvMff2O_BNw",
     "duration_min": 38.0,
     "view_count": 48,
+    "is_new": false,
     "source": "streams",
     "source_position": 44
   },
@@ -596,6 +645,7 @@
     "url": "https://www.youtube.com/watch?v=gD1jpvc9bGg",
     "duration_min": 39.6,
     "view_count": 42,
+    "is_new": false,
     "source": "streams",
     "source_position": 45
   },
@@ -608,6 +658,7 @@
     "url": "https://www.youtube.com/watch?v=EqclQ17Hlzs",
     "duration_min": 61.0,
     "view_count": 43,
+    "is_new": false,
     "source": "videos",
     "source_position": 6
   },
@@ -620,6 +671,7 @@
     "url": "https://www.youtube.com/watch?v=RDSoJySPqe8",
     "duration_min": 39.6,
     "view_count": 30,
+    "is_new": false,
     "source": "streams",
     "source_position": 46
   },
@@ -632,6 +684,7 @@
     "url": "https://www.youtube.com/watch?v=2FXTqqT2lTQ",
     "duration_min": 55.2,
     "view_count": 16,
+    "is_new": false,
     "source": "videos",
     "source_position": 7
   },
@@ -644,6 +697,7 @@
     "url": "https://www.youtube.com/watch?v=a6d-RkFLjbg",
     "duration_min": 38.6,
     "view_count": 41,
+    "is_new": false,
     "source": "streams",
     "source_position": 47
   },
@@ -656,6 +710,7 @@
     "url": "https://www.youtube.com/watch?v=iJq8wBTmVzE",
     "duration_min": 36.5,
     "view_count": 59,
+    "is_new": false,
     "source": "streams",
     "source_position": 48
   },
@@ -668,6 +723,7 @@
     "url": "https://www.youtube.com/watch?v=2Um60BwIq8A",
     "duration_min": 39.6,
     "view_count": 58,
+    "is_new": false,
     "source": "streams",
     "source_position": 49
   },
@@ -680,6 +736,7 @@
     "url": "https://www.youtube.com/watch?v=CRh8sA-po3s",
     "duration_min": 43.1,
     "view_count": 50,
+    "is_new": false,
     "source": "streams",
     "source_position": 50
   },
@@ -692,6 +749,7 @@
     "url": "https://www.youtube.com/watch?v=lIWAaeiykd4",
     "duration_min": 38.5,
     "view_count": 36,
+    "is_new": false,
     "source": "streams",
     "source_position": 51
   },
@@ -704,6 +762,7 @@
     "url": "https://www.youtube.com/watch?v=6T-eZ3O-7Nc",
     "duration_min": 51.5,
     "view_count": 23,
+    "is_new": false,
     "source": "videos",
     "source_position": 8
   },
@@ -716,6 +775,7 @@
     "url": "https://www.youtube.com/watch?v=mzbO_5OwalQ",
     "duration_min": 35.2,
     "view_count": 71,
+    "is_new": false,
     "source": "streams",
     "source_position": 52
   },
@@ -728,6 +788,7 @@
     "url": "https://www.youtube.com/watch?v=K2XROp9nfcI",
     "duration_min": 31.4,
     "view_count": 109,
+    "is_new": false,
     "source": "streams",
     "source_position": 53
   },
@@ -740,6 +801,7 @@
     "url": "https://www.youtube.com/watch?v=vXTyn3tf_dA",
     "duration_min": 0.4,
     "view_count": 16,
+    "is_new": false,
     "source": "streams",
     "source_position": 54
   },
@@ -752,6 +814,7 @@
     "url": "https://www.youtube.com/watch?v=pixBidHgYFQ",
     "duration_min": 28.8,
     "view_count": 62,
+    "is_new": false,
     "source": "streams",
     "source_position": 55
   },
@@ -764,6 +827,7 @@
     "url": "https://www.youtube.com/watch?v=jXJ4sur30kc",
     "duration_min": 39.5,
     "view_count": 89,
+    "is_new": false,
     "source": "streams",
     "source_position": 56
   },
@@ -776,6 +840,7 @@
     "url": "https://www.youtube.com/watch?v=gRN8WvSlEBg",
     "duration_min": 31.9,
     "view_count": 48,
+    "is_new": false,
     "source": "streams",
     "source_position": 57
   },
@@ -788,6 +853,7 @@
     "url": "https://www.youtube.com/watch?v=a4ZzyaK8HZk",
     "duration_min": 53.5,
     "view_count": 35,
+    "is_new": false,
     "source": "streams",
     "source_position": 58
   },
@@ -800,6 +866,7 @@
     "url": "https://www.youtube.com/watch?v=GbPhQG37bjg",
     "duration_min": 43.8,
     "view_count": 28,
+    "is_new": false,
     "source": "videos",
     "source_position": 9
   },
@@ -812,6 +879,7 @@
     "url": "https://www.youtube.com/watch?v=ujVc2BpN2YM",
     "duration_min": 65.5,
     "view_count": 18,
+    "is_new": false,
     "source": "videos",
     "source_position": 10
   },
@@ -824,6 +892,7 @@
     "url": "https://www.youtube.com/watch?v=-SBeOJ0dZvY",
     "duration_min": 57.3,
     "view_count": 7,
+    "is_new": false,
     "source": "videos",
     "source_position": 11
   },
@@ -836,6 +905,7 @@
     "url": "https://www.youtube.com/watch?v=vwGJyDWD6s4",
     "duration_min": 57.7,
     "view_count": 9,
+    "is_new": false,
     "source": "videos",
     "source_position": 12
   },
@@ -848,6 +918,7 @@
     "url": "https://www.youtube.com/watch?v=8HNlaG9xgSg",
     "duration_min": 57.7,
     "view_count": 7,
+    "is_new": false,
     "source": "videos",
     "source_position": 13
   },
@@ -860,6 +931,7 @@
     "url": "https://www.youtube.com/watch?v=p9dC7xehuIw",
     "duration_min": 35.6,
     "view_count": 48,
+    "is_new": false,
     "source": "streams",
     "source_position": 59
   },
@@ -872,6 +944,7 @@
     "url": "https://www.youtube.com/watch?v=x24uEoCIyd4",
     "duration_min": 35.7,
     "view_count": 52,
+    "is_new": false,
     "source": "streams",
     "source_position": 60
   },
@@ -884,6 +957,7 @@
     "url": "https://www.youtube.com/watch?v=ahoU6cp3kR0",
     "duration_min": 40.7,
     "view_count": 169,
+    "is_new": false,
     "source": "streams",
     "source_position": 61
   },
@@ -896,6 +970,7 @@
     "url": "https://www.youtube.com/watch?v=PjF-3EbSTwI",
     "duration_min": 38.6,
     "view_count": 51,
+    "is_new": false,
     "source": "streams",
     "source_position": 62
   },
@@ -908,6 +983,7 @@
     "url": "https://www.youtube.com/watch?v=0GAkY8XYdDg",
     "duration_min": 39.8,
     "view_count": 146,
+    "is_new": false,
     "source": "streams",
     "source_position": 63
   },
@@ -920,6 +996,7 @@
     "url": "https://www.youtube.com/watch?v=kRtB8hIev4U",
     "duration_min": 88.1,
     "view_count": 166,
+    "is_new": false,
     "source": "streams",
     "source_position": 64
   },
@@ -932,6 +1009,7 @@
     "url": "https://www.youtube.com/watch?v=vPnlwgsKPac",
     "duration_min": 41.8,
     "view_count": 30,
+    "is_new": false,
     "source": "streams",
     "source_position": 65
   },
@@ -944,6 +1022,7 @@
     "url": "https://www.youtube.com/watch?v=L5zlOOCe7lQ",
     "duration_min": 34.5,
     "view_count": 99,
+    "is_new": false,
     "source": "streams",
     "source_position": 66
   },
@@ -956,6 +1035,7 @@
     "url": "https://www.youtube.com/watch?v=EAwdujcfMLg",
     "duration_min": 40.0,
     "view_count": 27,
+    "is_new": false,
     "source": "streams",
     "source_position": 67
   },
@@ -968,6 +1048,7 @@
     "url": "https://www.youtube.com/watch?v=EdbYS0IPZk8",
     "duration_min": 38.5,
     "view_count": 233,
+    "is_new": false,
     "source": "streams",
     "source_position": 68
   },
@@ -980,6 +1061,7 @@
     "url": "https://www.youtube.com/watch?v=s_J_fbSbGaY",
     "duration_min": 38.8,
     "view_count": 146,
+    "is_new": false,
     "source": "streams",
     "source_position": 69
   },
@@ -992,6 +1074,7 @@
     "url": "https://www.youtube.com/watch?v=6E8G_Utjs8w",
     "duration_min": 25.6,
     "view_count": 38,
+    "is_new": false,
     "source": "streams",
     "source_position": 70
   },
@@ -1004,6 +1087,7 @@
     "url": "https://www.youtube.com/watch?v=65PV5kaMZTQ",
     "duration_min": 40.4,
     "view_count": 65,
+    "is_new": false,
     "source": "streams",
     "source_position": 71
   },
@@ -1016,6 +1100,7 @@
     "url": "https://www.youtube.com/watch?v=G4hE7Z4UMCk",
     "duration_min": 36.9,
     "view_count": 78,
+    "is_new": false,
     "source": "streams",
     "source_position": 72
   },
@@ -1028,6 +1113,7 @@
     "url": "https://www.youtube.com/watch?v=W0I6bA_eWX8",
     "duration_min": 31.7,
     "view_count": 109,
+    "is_new": false,
     "source": "streams",
     "source_position": 73
   },
@@ -1040,6 +1126,7 @@
     "url": "https://www.youtube.com/watch?v=CLMIKfnetp4",
     "duration_min": 32.9,
     "view_count": 85,
+    "is_new": false,
     "source": "streams",
     "source_position": 74
   },
@@ -1052,6 +1139,7 @@
     "url": "https://www.youtube.com/watch?v=YCD3x5tg7hc",
     "duration_min": 34.0,
     "view_count": 166,
+    "is_new": false,
     "source": "streams",
     "source_position": 75
   },
@@ -1064,6 +1152,7 @@
     "url": "https://www.youtube.com/watch?v=KFOMIgqsj7Q",
     "duration_min": 38.5,
     "view_count": 193,
+    "is_new": false,
     "source": "streams",
     "source_position": 76
   },
@@ -1076,6 +1165,7 @@
     "url": "https://www.youtube.com/watch?v=sNepLgLpJYo",
     "duration_min": 24.6,
     "view_count": 16,
+    "is_new": false,
     "source": "streams",
     "source_position": 77
   },
@@ -1088,6 +1178,7 @@
     "url": "https://www.youtube.com/watch?v=0w2WgLVyHtc",
     "duration_min": 23.7,
     "view_count": 25,
+    "is_new": false,
     "source": "streams",
     "source_position": 78
   },
@@ -1100,6 +1191,7 @@
     "url": "https://www.youtube.com/watch?v=XTBk0wjF740",
     "duration_min": 27.2,
     "view_count": 61,
+    "is_new": false,
     "source": "streams",
     "source_position": 79
   },
@@ -1112,6 +1204,7 @@
     "url": "https://www.youtube.com/watch?v=64iSquskqWs",
     "duration_min": 33.1,
     "view_count": 85,
+    "is_new": false,
     "source": "streams",
     "source_position": 80
   },
@@ -1124,6 +1217,7 @@
     "url": "https://www.youtube.com/watch?v=pMmYdPtBWPo",
     "duration_min": 30.7,
     "view_count": 67,
+    "is_new": false,
     "source": "streams",
     "source_position": 81
   },
@@ -1136,6 +1230,7 @@
     "url": "https://www.youtube.com/watch?v=rdlM7R582Rk",
     "duration_min": 20.0,
     "view_count": 27,
+    "is_new": false,
     "source": "streams",
     "source_position": 82
   },
@@ -1148,6 +1243,7 @@
     "url": "https://www.youtube.com/watch?v=yJJaATuKaoI",
     "duration_min": 38.0,
     "view_count": 25,
+    "is_new": false,
     "source": "streams",
     "source_position": 83
   },
@@ -1160,6 +1256,7 @@
     "url": "https://www.youtube.com/watch?v=dB5UzyLVDfM",
     "duration_min": 36.1,
     "view_count": 114,
+    "is_new": false,
     "source": "streams",
     "source_position": 84
   },
@@ -1172,6 +1269,7 @@
     "url": "https://www.youtube.com/watch?v=JO5h6XrwrEo",
     "duration_min": 27.7,
     "view_count": 51,
+    "is_new": false,
     "source": "streams",
     "source_position": 85
   },
@@ -1184,6 +1282,7 @@
     "url": "https://www.youtube.com/watch?v=mGqBuSw7PBw",
     "duration_min": 36.2,
     "view_count": 36,
+    "is_new": false,
     "source": "streams",
     "source_position": 86
   },
@@ -1196,6 +1295,7 @@
     "url": "https://www.youtube.com/watch?v=db_r2gjxfqc",
     "duration_min": 34.9,
     "view_count": 26,
+    "is_new": false,
     "source": "streams",
     "source_position": 87
   },
@@ -1208,6 +1308,7 @@
     "url": "https://www.youtube.com/watch?v=LLu_mfsahpE",
     "duration_min": 35.1,
     "view_count": 113,
+    "is_new": false,
     "source": "streams",
     "source_position": 88
   },
@@ -1220,6 +1321,7 @@
     "url": "https://www.youtube.com/watch?v=ubSWIGudwxA",
     "duration_min": 33.7,
     "view_count": 36,
+    "is_new": false,
     "source": "streams",
     "source_position": 89
   },
@@ -1232,6 +1334,7 @@
     "url": "https://www.youtube.com/watch?v=kXzNg7jP53A",
     "duration_min": 31.1,
     "view_count": 144,
+    "is_new": false,
     "source": "streams",
     "source_position": 90
   },
@@ -1244,6 +1347,7 @@
     "url": "https://www.youtube.com/watch?v=UJtZ5ivSG0A",
     "duration_min": 36.7,
     "view_count": 86,
+    "is_new": false,
     "source": "streams",
     "source_position": 91
   },
@@ -1256,6 +1360,7 @@
     "url": "https://www.youtube.com/watch?v=XKxw1zmQvck",
     "duration_min": 56.5,
     "view_count": 38,
+    "is_new": false,
     "source": "videos",
     "source_position": 14
   },
@@ -1268,6 +1373,7 @@
     "url": "https://www.youtube.com/watch?v=BwNHv5MNxTI",
     "duration_min": 61.5,
     "view_count": 20,
+    "is_new": false,
     "source": "videos",
     "source_position": 15
   },
@@ -1280,6 +1386,7 @@
     "url": "https://www.youtube.com/watch?v=V7vb6ja5MIk",
     "duration_min": 60.4,
     "view_count": 16,
+    "is_new": false,
     "source": "videos",
     "source_position": 16
   },
@@ -1292,6 +1399,7 @@
     "url": "https://www.youtube.com/watch?v=k5i2GIR8TOI",
     "duration_min": 41.5,
     "view_count": 34,
+    "is_new": false,
     "source": "streams",
     "source_position": 92
   },
@@ -1304,6 +1412,7 @@
     "url": "https://www.youtube.com/watch?v=oj53rw9ZXnU",
     "duration_min": 36.0,
     "view_count": 41,
+    "is_new": false,
     "source": "streams",
     "source_position": 93
   },
@@ -1316,6 +1425,7 @@
     "url": "https://www.youtube.com/watch?v=7PBzucxbrp8",
     "duration_min": 27.3,
     "view_count": 82,
+    "is_new": false,
     "source": "streams",
     "source_position": 94
   },
@@ -1328,6 +1438,7 @@
     "url": "https://www.youtube.com/watch?v=QXRpcQ2pnI8",
     "duration_min": 34.6,
     "view_count": 42,
+    "is_new": false,
     "source": "streams",
     "source_position": 95
   },
@@ -1340,6 +1451,7 @@
     "url": "https://www.youtube.com/watch?v=maBE8ieOFx4",
     "duration_min": 33.4,
     "view_count": 192,
+    "is_new": false,
     "source": "streams",
     "source_position": 96
   },
@@ -1352,6 +1464,7 @@
     "url": "https://www.youtube.com/watch?v=KQdRv6OB0O8",
     "duration_min": 34.2,
     "view_count": 62,
+    "is_new": false,
     "source": "streams",
     "source_position": 97
   },
@@ -1364,6 +1477,7 @@
     "url": "https://www.youtube.com/watch?v=qpVwA3rD70I",
     "duration_min": 37.6,
     "view_count": 131,
+    "is_new": false,
     "source": "streams",
     "source_position": 98
   },
@@ -1376,6 +1490,7 @@
     "url": "https://www.youtube.com/watch?v=0DQWgLUzVno",
     "duration_min": 34.6,
     "view_count": 62,
+    "is_new": false,
     "source": "streams",
     "source_position": 99
   },
@@ -1388,6 +1503,7 @@
     "url": "https://www.youtube.com/watch?v=IdESzpzXaFc",
     "duration_min": 32.8,
     "view_count": 53,
+    "is_new": false,
     "source": "streams",
     "source_position": 100
   },
@@ -1400,6 +1516,7 @@
     "url": "https://www.youtube.com/watch?v=DR2iJ5YryVc",
     "duration_min": 46.8,
     "view_count": 55,
+    "is_new": false,
     "source": "streams",
     "source_position": 101
   },
@@ -1412,6 +1529,7 @@
     "url": "https://www.youtube.com/watch?v=i1qin5cZL_w",
     "duration_min": 27.7,
     "view_count": 108,
+    "is_new": false,
     "source": "streams",
     "source_position": 102
   },
@@ -1424,6 +1542,7 @@
     "url": "https://www.youtube.com/watch?v=f7bDXeC7v0I",
     "duration_min": 44.2,
     "view_count": 56,
+    "is_new": false,
     "source": "streams",
     "source_position": 103
   },
@@ -1436,6 +1555,7 @@
     "url": "https://www.youtube.com/watch?v=6xq3w2O0vWg",
     "duration_min": 30.7,
     "view_count": 96,
+    "is_new": false,
     "source": "streams",
     "source_position": 104
   },
@@ -1448,6 +1568,7 @@
     "url": "https://www.youtube.com/watch?v=kiAgKVjVeyo",
     "duration_min": 38.6,
     "view_count": 59,
+    "is_new": false,
     "source": "streams",
     "source_position": 105
   },
@@ -1460,6 +1581,7 @@
     "url": "https://www.youtube.com/watch?v=8isrt9ldeQo",
     "duration_min": 32.8,
     "view_count": 72,
+    "is_new": false,
     "source": "streams",
     "source_position": 106
   },
@@ -1472,6 +1594,7 @@
     "url": "https://www.youtube.com/watch?v=vL_jFUP5gBg",
     "duration_min": 40.3,
     "view_count": 41,
+    "is_new": false,
     "source": "streams",
     "source_position": 107
   },
@@ -1484,6 +1607,7 @@
     "url": "https://www.youtube.com/watch?v=Au1VPWNlbIE",
     "duration_min": 31.5,
     "view_count": 128,
+    "is_new": false,
     "source": "streams",
     "source_position": 108
   },
@@ -1496,6 +1620,7 @@
     "url": "https://www.youtube.com/watch?v=MIYTKmEVcSI",
     "duration_min": 35.0,
     "view_count": 40,
+    "is_new": false,
     "source": "streams",
     "source_position": 109
   },
@@ -1508,6 +1633,7 @@
     "url": "https://www.youtube.com/watch?v=ymqPqSX25lQ",
     "duration_min": 32.9,
     "view_count": 160,
+    "is_new": false,
     "source": "streams",
     "source_position": 110
   },
@@ -1520,6 +1646,7 @@
     "url": "https://www.youtube.com/watch?v=IiedKe97GC4",
     "duration_min": 36.5,
     "view_count": 57,
+    "is_new": false,
     "source": "streams",
     "source_position": 111
   },
@@ -1532,6 +1659,7 @@
     "url": "https://www.youtube.com/watch?v=S8cSAvPApHI",
     "duration_min": 35.3,
     "view_count": 122,
+    "is_new": false,
     "source": "streams",
     "source_position": 112
   },
@@ -1544,6 +1672,7 @@
     "url": "https://www.youtube.com/watch?v=6AJTYdISC80",
     "duration_min": 48.5,
     "view_count": 13,
+    "is_new": false,
     "source": "videos",
     "source_position": 17
   },
@@ -1556,6 +1685,7 @@
     "url": "https://www.youtube.com/watch?v=EU5sh0Pij3c",
     "duration_min": 34.0,
     "view_count": 258,
+    "is_new": false,
     "source": "streams",
     "source_position": 113
   },
@@ -1568,6 +1698,7 @@
     "url": "https://www.youtube.com/watch?v=zHuxBF-HqKg",
     "duration_min": 47.0,
     "view_count": 53,
+    "is_new": false,
     "source": "streams",
     "source_position": 114
   },
@@ -1580,6 +1711,7 @@
     "url": "https://www.youtube.com/watch?v=WjPUJVYJOSc",
     "duration_min": 49.9,
     "view_count": 49,
+    "is_new": false,
     "source": "streams",
     "source_position": 115
   },
@@ -1592,6 +1724,7 @@
     "url": "https://www.youtube.com/watch?v=2pgCytAh2EM",
     "duration_min": 61.0,
     "view_count": 86,
+    "is_new": false,
     "source": "streams",
     "source_position": 116
   },
@@ -1604,6 +1737,7 @@
     "url": "https://www.youtube.com/watch?v=1dhfiOAAKFo",
     "duration_min": 42.9,
     "view_count": 35,
+    "is_new": false,
     "source": "streams",
     "source_position": 117
   },
@@ -1616,6 +1750,7 @@
     "url": "https://www.youtube.com/watch?v=PQmiLLyTPWY",
     "duration_min": 43.0,
     "view_count": 46,
+    "is_new": false,
     "source": "streams",
     "source_position": 118
   },
@@ -1628,6 +1763,7 @@
     "url": "https://www.youtube.com/watch?v=B90eM1suC0k",
     "duration_min": 64.2,
     "view_count": 112,
+    "is_new": false,
     "source": "streams",
     "source_position": 119
   },
@@ -1640,6 +1776,7 @@
     "url": "https://www.youtube.com/watch?v=3hd-ev3xj78",
     "duration_min": 49.6,
     "view_count": 29,
+    "is_new": false,
     "source": "streams",
     "source_position": 120
   },
@@ -1652,6 +1789,7 @@
     "url": "https://www.youtube.com/watch?v=dFlWoBARqMc",
     "duration_min": 38.7,
     "view_count": 45,
+    "is_new": false,
     "source": "streams",
     "source_position": 121
   },
@@ -1664,6 +1802,7 @@
     "url": "https://www.youtube.com/watch?v=jMYvVTZvoG0",
     "duration_min": 37.8,
     "view_count": 27,
+    "is_new": false,
     "source": "streams",
     "source_position": 122
   },
@@ -1676,6 +1815,7 @@
     "url": "https://www.youtube.com/watch?v=r4YTKQT4qHQ",
     "duration_min": 56.3,
     "view_count": 21,
+    "is_new": false,
     "source": "videos",
     "source_position": 18
   },
@@ -1688,6 +1828,7 @@
     "url": "https://www.youtube.com/watch?v=VaPhnntvDcY",
     "duration_min": 72.3,
     "view_count": 467,
+    "is_new": false,
     "source": "streams",
     "source_position": 123
   },
@@ -1700,6 +1841,7 @@
     "url": "https://www.youtube.com/watch?v=HHIN6p1jkXo",
     "duration_min": 47.9,
     "view_count": 40,
+    "is_new": false,
     "source": "streams",
     "source_position": 124
   },
@@ -1712,6 +1854,7 @@
     "url": "https://www.youtube.com/watch?v=nNFaNi1uGsQ",
     "duration_min": 44.6,
     "view_count": 61,
+    "is_new": false,
     "source": "streams",
     "source_position": 125
   },
@@ -1724,6 +1867,7 @@
     "url": "https://www.youtube.com/watch?v=Q79MOVLL1Yw",
     "duration_min": 49.4,
     "view_count": 179,
+    "is_new": false,
     "source": "streams",
     "source_position": 126
   },
@@ -1736,6 +1880,7 @@
     "url": "https://www.youtube.com/watch?v=Mp0ACSJMa8E",
     "duration_min": 47.2,
     "view_count": 87,
+    "is_new": false,
     "source": "streams",
     "source_position": 127
   },
@@ -1748,6 +1893,7 @@
     "url": "https://www.youtube.com/watch?v=MLfnmtfdkPk",
     "duration_min": 32.0,
     "view_count": 72,
+    "is_new": false,
     "source": "streams",
     "source_position": 128
   },
@@ -1760,6 +1906,7 @@
     "url": "https://www.youtube.com/watch?v=HDMGNTxcM-0",
     "duration_min": 1.2,
     "view_count": 17,
+    "is_new": false,
     "source": "streams",
     "source_position": 129
   },
@@ -1772,6 +1919,7 @@
     "url": "https://www.youtube.com/watch?v=uylBRtKr8Iw",
     "duration_min": 43.1,
     "view_count": 38,
+    "is_new": false,
     "source": "streams",
     "source_position": 130
   },
@@ -1784,6 +1932,7 @@
     "url": "https://www.youtube.com/watch?v=IVxD2IQk9mM",
     "duration_min": 41.9,
     "view_count": 40,
+    "is_new": false,
     "source": "streams",
     "source_position": 131
   },
@@ -1796,6 +1945,7 @@
     "url": "https://www.youtube.com/watch?v=6rMUX6KJs3A",
     "duration_min": 42.2,
     "view_count": 40,
+    "is_new": false,
     "source": "streams",
     "source_position": 132
   },
@@ -1808,6 +1958,7 @@
     "url": "https://www.youtube.com/watch?v=myl5uD4urNc",
     "duration_min": 0.8,
     "view_count": 10,
+    "is_new": false,
     "source": "streams",
     "source_position": 133
   },
@@ -1820,6 +1971,7 @@
     "url": "https://www.youtube.com/watch?v=Z2T1TnZs2_k",
     "duration_min": 48.2,
     "view_count": 38,
+    "is_new": false,
     "source": "streams",
     "source_position": 134
   },
@@ -1832,6 +1984,7 @@
     "url": "https://www.youtube.com/watch?v=ijDQnbqGIhY",
     "duration_min": 41.3,
     "view_count": 29,
+    "is_new": false,
     "source": "streams",
     "source_position": 135
   },
@@ -1844,6 +1997,7 @@
     "url": "https://www.youtube.com/watch?v=oS2i-l6IOLc",
     "duration_min": 41.6,
     "view_count": 82,
+    "is_new": false,
     "source": "streams",
     "source_position": 136
   },
@@ -1856,6 +2010,7 @@
     "url": "https://www.youtube.com/watch?v=ZzV4Xm-Sf-o",
     "duration_min": 67.6,
     "view_count": 71,
+    "is_new": false,
     "source": "streams",
     "source_position": 137
   },
@@ -1868,6 +2023,7 @@
     "url": "https://www.youtube.com/watch?v=YoOzsbo5QHY",
     "duration_min": 58.3,
     "view_count": 58,
+    "is_new": false,
     "source": "streams",
     "source_position": 138
   },
@@ -1880,6 +2036,7 @@
     "url": "https://www.youtube.com/watch?v=07bG8qC_9Z8",
     "duration_min": 64.3,
     "view_count": 18,
+    "is_new": false,
     "source": "videos",
     "source_position": 19
   },
@@ -1892,6 +2049,7 @@
     "url": "https://www.youtube.com/watch?v=Vc88VIufL0E",
     "duration_min": 30.6,
     "view_count": 79,
+    "is_new": false,
     "source": "streams",
     "source_position": 139
   },
@@ -1904,6 +2062,7 @@
     "url": "https://www.youtube.com/watch?v=yMU-MljIpdw",
     "duration_min": 46.2,
     "view_count": 72,
+    "is_new": false,
     "source": "streams",
     "source_position": 140
   },
@@ -1916,6 +2075,7 @@
     "url": "https://www.youtube.com/watch?v=gjYGAw1RIKI",
     "duration_min": 62.3,
     "view_count": 110,
+    "is_new": false,
     "source": "streams",
     "source_position": 141
   },
@@ -1928,6 +2088,7 @@
     "url": "https://www.youtube.com/watch?v=ii0QjNPGLVE",
     "duration_min": 62.5,
     "view_count": 31,
+    "is_new": false,
     "source": "videos",
     "source_position": 20
   },
@@ -1940,6 +2101,7 @@
     "url": "https://www.youtube.com/watch?v=8o37Mxf-62U",
     "duration_min": 51.6,
     "view_count": 45,
+    "is_new": false,
     "source": "streams",
     "source_position": 142
   },
@@ -1952,6 +2114,7 @@
     "url": "https://www.youtube.com/watch?v=RzUsRaUba-A",
     "duration_min": 59.5,
     "view_count": 20,
+    "is_new": false,
     "source": "videos",
     "source_position": 21
   },
@@ -1964,6 +2127,7 @@
     "url": "https://www.youtube.com/watch?v=zlsWTr-q1d8",
     "duration_min": 45.1,
     "view_count": 84,
+    "is_new": false,
     "source": "streams",
     "source_position": 143
   },
@@ -1976,6 +2140,7 @@
     "url": "https://www.youtube.com/watch?v=9wbA_9jwC9I",
     "duration_min": 46.6,
     "view_count": 66,
+    "is_new": false,
     "source": "streams",
     "source_position": 144
   },
@@ -1988,6 +2153,7 @@
     "url": "https://www.youtube.com/watch?v=b4EYQfg3Vgs",
     "duration_min": 50.4,
     "view_count": 89,
+    "is_new": false,
     "source": "streams",
     "source_position": 145
   },
@@ -2000,6 +2166,7 @@
     "url": "https://www.youtube.com/watch?v=1ccV6LR12Fs",
     "duration_min": 49.5,
     "view_count": 71,
+    "is_new": false,
     "source": "streams",
     "source_position": 146
   },
@@ -2012,6 +2179,7 @@
     "url": "https://www.youtube.com/watch?v=5UpotJxmYdg",
     "duration_min": 45.9,
     "view_count": 57,
+    "is_new": false,
     "source": "streams",
     "source_position": 147
   },
@@ -2024,6 +2192,7 @@
     "url": "https://www.youtube.com/watch?v=9Sc1eqf9kjM",
     "duration_min": 41.0,
     "view_count": 62,
+    "is_new": false,
     "source": "streams",
     "source_position": 148
   },
@@ -2036,6 +2205,7 @@
     "url": "https://www.youtube.com/watch?v=sV21hTytu0w",
     "duration_min": 86.2,
     "view_count": 191,
+    "is_new": false,
     "source": "streams",
     "source_position": 149
   },
@@ -2048,6 +2218,7 @@
     "url": "https://www.youtube.com/watch?v=UnFM6QRh7Hc",
     "duration_min": 81.4,
     "view_count": 215,
+    "is_new": false,
     "source": "streams",
     "source_position": 150
   },
@@ -2060,6 +2231,7 @@
     "url": "https://www.youtube.com/watch?v=O9KOVBKgQjE",
     "duration_min": 49.9,
     "view_count": 41,
+    "is_new": false,
     "source": "streams",
     "source_position": 151
   },
@@ -2072,6 +2244,7 @@
     "url": "https://www.youtube.com/watch?v=TOum1wbnRq0",
     "duration_min": 56.9,
     "view_count": 78,
+    "is_new": false,
     "source": "streams",
     "source_position": 152
   },
@@ -2084,6 +2257,7 @@
     "url": "https://www.youtube.com/watch?v=-PNbzm29ARY",
     "duration_min": 51.2,
     "view_count": 55,
+    "is_new": false,
     "source": "streams",
     "source_position": 153
   },
@@ -2096,6 +2270,7 @@
     "url": "https://www.youtube.com/watch?v=qxpwM-idOVA",
     "duration_min": 67.3,
     "view_count": 97,
+    "is_new": false,
     "source": "streams",
     "source_position": 154
   },
@@ -2108,6 +2283,7 @@
     "url": "https://www.youtube.com/watch?v=_i6bGauW4HE",
     "duration_min": 57.2,
     "view_count": 12,
+    "is_new": false,
     "source": "videos",
     "source_position": 22
   },
@@ -2120,6 +2296,7 @@
     "url": "https://www.youtube.com/watch?v=HoN97YzfSUc",
     "duration_min": 68.1,
     "view_count": 60,
+    "is_new": false,
     "source": "streams",
     "source_position": 155
   },
@@ -2132,6 +2309,7 @@
     "url": "https://www.youtube.com/watch?v=6Untz9cCGvM",
     "duration_min": 43.6,
     "view_count": 117,
+    "is_new": false,
     "source": "streams",
     "source_position": 156
   },
@@ -2144,6 +2322,7 @@
     "url": "https://www.youtube.com/watch?v=hn0-Np6atXE",
     "duration_min": 41.9,
     "view_count": 64,
+    "is_new": false,
     "source": "streams",
     "source_position": 157
   },
@@ -2156,6 +2335,7 @@
     "url": "https://www.youtube.com/watch?v=ecvvjW09iPA",
     "duration_min": 55.1,
     "view_count": 3,
+    "is_new": false,
     "source": "videos",
     "source_position": 23
   },
@@ -2168,6 +2348,7 @@
     "url": "https://www.youtube.com/watch?v=pf_M-AEN99E",
     "duration_min": 42.6,
     "view_count": 151,
+    "is_new": false,
     "source": "streams",
     "source_position": 158
   },
@@ -2180,6 +2361,7 @@
     "url": "https://www.youtube.com/watch?v=555zFWs6GGA",
     "duration_min": 39.5,
     "view_count": 68,
+    "is_new": false,
     "source": "streams",
     "source_position": 159
   },
@@ -2192,6 +2374,7 @@
     "url": "https://www.youtube.com/watch?v=zUgmj0vKSw8",
     "duration_min": 46.2,
     "view_count": 82,
+    "is_new": false,
     "source": "streams",
     "source_position": 160
   },
@@ -2204,6 +2387,7 @@
     "url": "https://www.youtube.com/watch?v=O0Ghctl1VMA",
     "duration_min": 46.4,
     "view_count": 194,
+    "is_new": false,
     "source": "streams",
     "source_position": 161
   },
@@ -2216,6 +2400,7 @@
     "url": "https://www.youtube.com/watch?v=dPThhZyeH2I",
     "duration_min": 64.8,
     "view_count": 361,
+    "is_new": false,
     "source": "streams",
     "source_position": 162
   },
@@ -2228,6 +2413,7 @@
     "url": "https://www.youtube.com/watch?v=yGPK9cD0DGk",
     "duration_min": 58.4,
     "view_count": 8,
+    "is_new": false,
     "source": "videos",
     "source_position": 24
   },
@@ -2240,6 +2426,7 @@
     "url": "https://www.youtube.com/watch?v=7KBJQnEDNIM",
     "duration_min": 71.8,
     "view_count": 73,
+    "is_new": false,
     "source": "streams",
     "source_position": 163
   },
@@ -2252,6 +2439,7 @@
     "url": "https://www.youtube.com/watch?v=mqry44WMhlk",
     "duration_min": 48.5,
     "view_count": 26,
+    "is_new": false,
     "source": "videos",
     "source_position": 25
   },
@@ -2264,6 +2452,7 @@
     "url": "https://www.youtube.com/watch?v=mtu4HmP-xfw",
     "duration_min": 47.9,
     "view_count": 16,
+    "is_new": false,
     "source": "videos",
     "source_position": 26
   },
@@ -2276,6 +2465,7 @@
     "url": "https://www.youtube.com/watch?v=S5H6cQt21GE",
     "duration_min": 60.2,
     "view_count": 18,
+    "is_new": false,
     "source": "videos",
     "source_position": 27
   },
@@ -2288,6 +2478,7 @@
     "url": "https://www.youtube.com/watch?v=YbVqXX7ywJk",
     "duration_min": 44.2,
     "view_count": 132,
+    "is_new": false,
     "source": "streams",
     "source_position": 164
   },
@@ -2300,6 +2491,7 @@
     "url": "https://www.youtube.com/watch?v=DqaUXSSdLKY",
     "duration_min": 61.2,
     "view_count": 23,
+    "is_new": false,
     "source": "videos",
     "source_position": 28
   },
@@ -2312,6 +2504,7 @@
     "url": "https://www.youtube.com/watch?v=kmWF1GX3sKE",
     "duration_min": 50.2,
     "view_count": 23,
+    "is_new": false,
     "source": "videos",
     "source_position": 29
   },
@@ -2324,6 +2517,7 @@
     "url": "https://www.youtube.com/watch?v=S_AlMTCHjlI",
     "duration_min": 69.6,
     "view_count": 230,
+    "is_new": false,
     "source": "streams",
     "source_position": 165
   },
@@ -2336,6 +2530,7 @@
     "url": "https://www.youtube.com/watch?v=ZIEGQiINJcw",
     "duration_min": 100.1,
     "view_count": 514,
+    "is_new": false,
     "source": "streams",
     "source_position": 166
   },
@@ -2348,6 +2543,7 @@
     "url": "https://www.youtube.com/watch?v=ZolOn6Jrp-w",
     "duration_min": 111.4,
     "view_count": 273,
+    "is_new": false,
     "source": "streams",
     "source_position": 167
   },
@@ -2360,6 +2556,7 @@
     "url": "https://www.youtube.com/watch?v=yUnSVjNTGlE",
     "duration_min": 110.0,
     "view_count": 513,
+    "is_new": false,
     "source": "streams",
     "source_position": 168
   },
@@ -2372,6 +2569,7 @@
     "url": "https://www.youtube.com/watch?v=hkjCmiopE7M",
     "duration_min": 92.8,
     "view_count": 452,
+    "is_new": false,
     "source": "streams",
     "source_position": 169
   },
@@ -2384,6 +2582,7 @@
     "url": "https://www.youtube.com/watch?v=aIYoPXEipc4",
     "duration_min": 61.0,
     "view_count": 83,
+    "is_new": false,
     "source": "streams",
     "source_position": 170
   },
@@ -2396,6 +2595,7 @@
     "url": "https://www.youtube.com/watch?v=2Sdb_IhQypo",
     "duration_min": 40.2,
     "view_count": 95,
+    "is_new": false,
     "source": "streams",
     "source_position": 171
   },
@@ -2408,6 +2608,7 @@
     "url": "https://www.youtube.com/watch?v=Ls6b2jkkbe0",
     "duration_min": 43.7,
     "view_count": 78,
+    "is_new": false,
     "source": "streams",
     "source_position": 172
   },
@@ -2420,6 +2621,7 @@
     "url": "https://www.youtube.com/watch?v=DU6AMmICpTk",
     "duration_min": 46.8,
     "view_count": 75,
+    "is_new": false,
     "source": "streams",
     "source_position": 173
   },
@@ -2432,6 +2634,7 @@
     "url": "https://www.youtube.com/watch?v=cDMyqRXOn8s",
     "duration_min": 42.5,
     "view_count": 109,
+    "is_new": false,
     "source": "streams",
     "source_position": 174
   },
@@ -2444,6 +2647,7 @@
     "url": "https://www.youtube.com/watch?v=s3E0tqWAKT0",
     "duration_min": 51.7,
     "view_count": 135,
+    "is_new": false,
     "source": "streams",
     "source_position": 175
   },
@@ -2456,6 +2660,7 @@
     "url": "https://www.youtube.com/watch?v=dA0jeaxVFkw",
     "duration_min": 104.9,
     "view_count": 1600,
+    "is_new": false,
     "source": "streams",
     "source_position": 176
   },
@@ -2468,6 +2673,7 @@
     "url": "https://www.youtube.com/watch?v=ICoS_Xb7Er0",
     "duration_min": 16.2,
     "view_count": 85,
+    "is_new": false,
     "source": "streams",
     "source_position": 177
   },
@@ -2480,6 +2686,7 @@
     "url": "https://www.youtube.com/watch?v=nKuu16YNE-g",
     "duration_min": 21.0,
     "view_count": 146,
+    "is_new": false,
     "source": "streams",
     "source_position": 178
   },
@@ -2492,6 +2699,7 @@
     "url": "https://www.youtube.com/watch?v=mQt31SV3Ytw",
     "duration_min": 18.5,
     "view_count": 282,
+    "is_new": false,
     "source": "streams",
     "source_position": 179
   },
@@ -2504,6 +2712,7 @@
     "url": "https://www.youtube.com/watch?v=imRci11Ezpg",
     "duration_min": 71.0,
     "view_count": 411,
+    "is_new": false,
     "source": "streams",
     "source_position": 180
   },
@@ -2516,6 +2725,7 @@
     "url": "https://www.youtube.com/watch?v=H3WvfkcdeYA",
     "duration_min": 98.2,
     "view_count": 1400,
+    "is_new": false,
     "source": "streams",
     "source_position": 181
   },
@@ -2528,6 +2738,7 @@
     "url": "https://www.youtube.com/watch?v=JGUmLHow8QQ",
     "duration_min": 79.9,
     "view_count": 609,
+    "is_new": false,
     "source": "streams",
     "source_position": 182
   },
@@ -2540,6 +2751,7 @@
     "url": "https://www.youtube.com/watch?v=bWwpkOd-Ulk",
     "duration_min": 48.9,
     "view_count": 50,
+    "is_new": false,
     "source": "videos",
     "source_position": 30
   },
@@ -2552,6 +2764,7 @@
     "url": "https://www.youtube.com/watch?v=PQAqZE-Ppxc",
     "duration_min": 60.0,
     "view_count": 34,
+    "is_new": false,
     "source": "videos",
     "source_position": 31
   },
@@ -2564,6 +2777,7 @@
     "url": "https://www.youtube.com/watch?v=1ZizrKd1PKM",
     "duration_min": 63.0,
     "view_count": 49,
+    "is_new": false,
     "source": "videos",
     "source_position": 32
   },
@@ -2576,6 +2790,7 @@
     "url": "https://www.youtube.com/watch?v=lm4ls5bOl08",
     "duration_min": 54.5,
     "view_count": 61,
+    "is_new": false,
     "source": "videos",
     "source_position": 33
   },
@@ -2588,6 +2803,7 @@
     "url": "https://www.youtube.com/watch?v=EL31KXsNUVE",
     "duration_min": 41.7,
     "view_count": 39,
+    "is_new": false,
     "source": "videos",
     "source_position": 34
   },
@@ -2600,6 +2816,7 @@
     "url": "https://www.youtube.com/watch?v=MERqr3CjqRY",
     "duration_min": 59.2,
     "view_count": 35,
+    "is_new": false,
     "source": "videos",
     "source_position": 35
   },
@@ -2612,6 +2829,7 @@
     "url": "https://www.youtube.com/watch?v=Y2bSnmLPsgk",
     "duration_min": 64.1,
     "view_count": 22,
+    "is_new": false,
     "source": "videos",
     "source_position": 36
   },
@@ -2624,6 +2842,7 @@
     "url": "https://www.youtube.com/watch?v=D5hQ2vN7z_M",
     "duration_min": 69.0,
     "view_count": 52,
+    "is_new": false,
     "source": "streams",
     "source_position": 183
   },
@@ -2636,6 +2855,7 @@
     "url": "https://www.youtube.com/watch?v=EbTF5i57ELM",
     "duration_min": 73.0,
     "view_count": 59,
+    "is_new": false,
     "source": "streams",
     "source_position": 184
   },
@@ -2648,6 +2868,7 @@
     "url": "https://www.youtube.com/watch?v=cXmcxtMgWY4",
     "duration_min": 57.0,
     "view_count": 34,
+    "is_new": false,
     "source": "videos",
     "source_position": 37
   },
@@ -2660,6 +2881,7 @@
     "url": "https://www.youtube.com/watch?v=ZDO9qYNXYAk",
     "duration_min": 51.7,
     "view_count": 94,
+    "is_new": false,
     "source": "streams",
     "source_position": 185
   },
@@ -2672,6 +2894,7 @@
     "url": "https://www.youtube.com/watch?v=hb96QtUfoGI",
     "duration_min": 61.1,
     "view_count": 70,
+    "is_new": false,
     "source": "streams",
     "source_position": 186
   },
@@ -2684,6 +2907,7 @@
     "url": "https://www.youtube.com/watch?v=CVajxnNdm2M",
     "duration_min": 70.3,
     "view_count": 158,
+    "is_new": false,
     "source": "streams",
     "source_position": 187
   },
@@ -2696,6 +2920,7 @@
     "url": "https://www.youtube.com/watch?v=IgmO1zIXzjs",
     "duration_min": 59.2,
     "view_count": 17,
+    "is_new": false,
     "source": "videos",
     "source_position": 38
   },
@@ -2708,6 +2933,7 @@
     "url": "https://www.youtube.com/watch?v=7oe12NjhZMo",
     "duration_min": 47.7,
     "view_count": 164,
+    "is_new": false,
     "source": "streams",
     "source_position": 188
   },
@@ -2720,6 +2946,7 @@
     "url": "https://www.youtube.com/watch?v=8m2z2uzIpWg",
     "duration_min": 54.9,
     "view_count": 23,
+    "is_new": false,
     "source": "videos",
     "source_position": 39
   },
@@ -2732,6 +2959,7 @@
     "url": "https://www.youtube.com/watch?v=GaLjhN-Vj2w",
     "duration_min": 48.1,
     "view_count": 21,
+    "is_new": false,
     "source": "videos",
     "source_position": 40
   },
@@ -2744,6 +2972,7 @@
     "url": "https://www.youtube.com/watch?v=LQsUQBsp8EI",
     "duration_min": 47.2,
     "view_count": 196,
+    "is_new": false,
     "source": "streams",
     "source_position": 189
   },
@@ -2756,6 +2985,7 @@
     "url": "https://www.youtube.com/watch?v=yD2g0eaGojI",
     "duration_min": 105.5,
     "view_count": 230,
+    "is_new": false,
     "source": "streams",
     "source_position": 190
   },
@@ -2768,6 +2998,7 @@
     "url": "https://www.youtube.com/watch?v=OO4_u5cyB9s",
     "duration_min": 84.0,
     "view_count": 158,
+    "is_new": false,
     "source": "streams",
     "source_position": 191
   },
@@ -2780,6 +3011,7 @@
     "url": "https://www.youtube.com/watch?v=pDOsgnL1sqc",
     "duration_min": 104.5,
     "view_count": 104,
+    "is_new": false,
     "source": "streams",
     "source_position": 192
   },
@@ -2792,6 +3024,7 @@
     "url": "https://www.youtube.com/watch?v=2rqWFPNo3o4",
     "duration_min": 78.6,
     "view_count": 138,
+    "is_new": false,
     "source": "streams",
     "source_position": 193
   },
@@ -2804,6 +3037,7 @@
     "url": "https://www.youtube.com/watch?v=UyOb9D1ubIY",
     "duration_min": 77.1,
     "view_count": 917,
+    "is_new": false,
     "source": "streams",
     "source_position": 194
   },
@@ -2816,6 +3050,7 @@
     "url": "https://www.youtube.com/watch?v=dzBqdBf-dEY",
     "duration_min": 73.7,
     "view_count": 113,
+    "is_new": false,
     "source": "streams",
     "source_position": 195
   },
@@ -2828,6 +3063,7 @@
     "url": "https://www.youtube.com/watch?v=ZArZUFSNhaU",
     "duration_min": 78.9,
     "view_count": 101,
+    "is_new": false,
     "source": "streams",
     "source_position": 196
   },
@@ -2840,6 +3076,7 @@
     "url": "https://www.youtube.com/watch?v=4DMautED52c",
     "duration_min": 80.5,
     "view_count": 104,
+    "is_new": false,
     "source": "streams",
     "source_position": 197
   },
@@ -2852,6 +3089,7 @@
     "url": "https://www.youtube.com/watch?v=UKSWDE-dpSE",
     "duration_min": 87.7,
     "view_count": 268,
+    "is_new": false,
     "source": "streams",
     "source_position": 198
   },
@@ -2864,6 +3102,7 @@
     "url": "https://www.youtube.com/watch?v=BLF9TaukiFs",
     "duration_min": 1.4,
     "view_count": 64,
+    "is_new": false,
     "source": "streams",
     "source_position": 199
   },
@@ -2876,6 +3115,7 @@
     "url": "https://www.youtube.com/watch?v=WeHc82KzM_c",
     "duration_min": 54.3,
     "view_count": 23,
+    "is_new": false,
     "source": "videos",
     "source_position": 41
   },
@@ -2888,6 +3128,7 @@
     "url": "https://www.youtube.com/watch?v=YFjnKVnS2oE",
     "duration_min": 56.7,
     "view_count": 30,
+    "is_new": false,
     "source": "videos",
     "source_position": 42
   },
@@ -2900,6 +3141,7 @@
     "url": "https://www.youtube.com/watch?v=sjRSFcOZANg",
     "duration_min": 59.5,
     "view_count": 14,
+    "is_new": false,
     "source": "videos",
     "source_position": 43
   },
@@ -2912,6 +3154,7 @@
     "url": "https://www.youtube.com/watch?v=Rx9O7kUOE1s",
     "duration_min": 47.9,
     "view_count": 66,
+    "is_new": false,
     "source": "videos",
     "source_position": 44
   },
@@ -2924,6 +3167,7 @@
     "url": "https://www.youtube.com/watch?v=LC4tkuF3Ioo",
     "duration_min": 56.3,
     "view_count": 38,
+    "is_new": false,
     "source": "videos",
     "source_position": 45
   },
@@ -2936,6 +3180,7 @@
     "url": "https://www.youtube.com/watch?v=77VSTz4yAc0",
     "duration_min": 59.1,
     "view_count": 41,
+    "is_new": false,
     "source": "videos",
     "source_position": 46
   },
@@ -2948,6 +3193,7 @@
     "url": "https://www.youtube.com/watch?v=d5ETcVaLR64",
     "duration_min": 55.7,
     "view_count": 37,
+    "is_new": false,
     "source": "videos",
     "source_position": 47
   },
@@ -2960,6 +3206,7 @@
     "url": "https://www.youtube.com/watch?v=prE-MOVPLG8",
     "duration_min": 52.9,
     "view_count": 36,
+    "is_new": false,
     "source": "videos",
     "source_position": 48
   },
@@ -2972,6 +3219,7 @@
     "url": "https://www.youtube.com/watch?v=-J_ISVtwFXk",
     "duration_min": 53.7,
     "view_count": 22,
+    "is_new": false,
     "source": "videos",
     "source_position": 49
   },
@@ -2984,6 +3232,7 @@
     "url": "https://www.youtube.com/watch?v=eEN46PfWtpE",
     "duration_min": 53.4,
     "view_count": 60,
+    "is_new": false,
     "source": "videos",
     "source_position": 50
   },
@@ -2996,6 +3245,7 @@
     "url": "https://www.youtube.com/watch?v=Sgd9KL5K35M",
     "duration_min": 40.6,
     "view_count": 55,
+    "is_new": false,
     "source": "videos",
     "source_position": 51
   },
@@ -3008,6 +3258,7 @@
     "url": "https://www.youtube.com/watch?v=rYZgNEbl8DU",
     "duration_min": 59.7,
     "view_count": 32,
+    "is_new": false,
     "source": "videos",
     "source_position": 52
   },
@@ -3020,6 +3271,7 @@
     "url": "https://www.youtube.com/watch?v=F3ofXtUHOR8",
     "duration_min": 59.9,
     "view_count": 52,
+    "is_new": false,
     "source": "videos",
     "source_position": 53
   },
@@ -3032,6 +3284,7 @@
     "url": "https://www.youtube.com/watch?v=fl4h2XQVkKk",
     "duration_min": 54.9,
     "view_count": 50,
+    "is_new": false,
     "source": "videos",
     "source_position": 54
   },
@@ -3044,6 +3297,7 @@
     "url": "https://www.youtube.com/watch?v=j8Z_JJx5YsY",
     "duration_min": 58.0,
     "view_count": 35,
+    "is_new": false,
     "source": "videos",
     "source_position": 55
   },
@@ -3056,6 +3310,7 @@
     "url": "https://www.youtube.com/watch?v=BSjiDL8fnjI",
     "duration_min": 51.3,
     "view_count": 44,
+    "is_new": false,
     "source": "videos",
     "source_position": 56
   },
@@ -3068,6 +3323,7 @@
     "url": "https://www.youtube.com/watch?v=z8iANcYgV14",
     "duration_min": 49.5,
     "view_count": 50,
+    "is_new": false,
     "source": "videos",
     "source_position": 57
   },
@@ -3080,6 +3336,7 @@
     "url": "https://www.youtube.com/watch?v=phko28ruQ_A",
     "duration_min": 50.8,
     "view_count": 45,
+    "is_new": false,
     "source": "videos",
     "source_position": 58
   },
@@ -3092,6 +3349,7 @@
     "url": "https://www.youtube.com/watch?v=bA9UbqRDmkQ",
     "duration_min": 52.5,
     "view_count": 51,
+    "is_new": false,
     "source": "videos",
     "source_position": 59
   },
@@ -3104,6 +3362,7 @@
     "url": "https://www.youtube.com/watch?v=SBhU8FBoA98",
     "duration_min": 51.4,
     "view_count": 74,
+    "is_new": false,
     "source": "videos",
     "source_position": 60
   },
@@ -3116,6 +3375,7 @@
     "url": "https://www.youtube.com/watch?v=dewDcQlFQ1o",
     "duration_min": 62.3,
     "view_count": 46,
+    "is_new": false,
     "source": "videos",
     "source_position": 61
   },
@@ -3128,6 +3388,7 @@
     "url": "https://www.youtube.com/watch?v=eDg49EbvqRI",
     "duration_min": 60.2,
     "view_count": 28,
+    "is_new": false,
     "source": "videos",
     "source_position": 62
   },
@@ -3140,6 +3401,7 @@
     "url": "https://www.youtube.com/watch?v=3_LP5gMeRpo",
     "duration_min": 52.4,
     "view_count": 47,
+    "is_new": false,
     "source": "videos",
     "source_position": 63
   },
@@ -3152,6 +3414,7 @@
     "url": "https://www.youtube.com/watch?v=pJeBFGkbj7U",
     "duration_min": 60.9,
     "view_count": 28,
+    "is_new": false,
     "source": "videos",
     "source_position": 64
   },
@@ -3164,6 +3427,7 @@
     "url": "https://www.youtube.com/watch?v=1F3zCmvMlZg",
     "duration_min": 61.3,
     "view_count": 28,
+    "is_new": false,
     "source": "videos",
     "source_position": 65
   },
@@ -3176,6 +3440,7 @@
     "url": "https://www.youtube.com/watch?v=RPQfxph9COE",
     "duration_min": 59.2,
     "view_count": 29,
+    "is_new": false,
     "source": "videos",
     "source_position": 66
   },
@@ -3188,6 +3453,7 @@
     "url": "https://www.youtube.com/watch?v=UnHojAwal14",
     "duration_min": 58.9,
     "view_count": 25,
+    "is_new": false,
     "source": "videos",
     "source_position": 67
   },
@@ -3200,6 +3466,7 @@
     "url": "https://www.youtube.com/watch?v=AC5Pfpm3sZo",
     "duration_min": 54.0,
     "view_count": 30,
+    "is_new": false,
     "source": "videos",
     "source_position": 68
   },
@@ -3212,6 +3479,7 @@
     "url": "https://www.youtube.com/watch?v=ztRCdjrgNFc",
     "duration_min": 48.3,
     "view_count": 33,
+    "is_new": false,
     "source": "videos",
     "source_position": 69
   },
@@ -3224,6 +3492,7 @@
     "url": "https://www.youtube.com/watch?v=Ty6sIcC1vD8",
     "duration_min": 40.4,
     "view_count": 37,
+    "is_new": false,
     "source": "videos",
     "source_position": 70
   },
@@ -3236,6 +3505,7 @@
     "url": "https://www.youtube.com/watch?v=njwziALGsjA",
     "duration_min": 49.9,
     "view_count": 38,
+    "is_new": false,
     "source": "videos",
     "source_position": 71
   },
@@ -3248,6 +3518,7 @@
     "url": "https://www.youtube.com/watch?v=jDOxVPyvbaU",
     "duration_min": 46.6,
     "view_count": 70,
+    "is_new": false,
     "source": "videos",
     "source_position": 72
   },
@@ -3260,6 +3531,7 @@
     "url": "https://www.youtube.com/watch?v=m-Up2q__su8",
     "duration_min": 46.6,
     "view_count": 44,
+    "is_new": false,
     "source": "videos",
     "source_position": 73
   },
@@ -3272,6 +3544,7 @@
     "url": "https://www.youtube.com/watch?v=8vJATAjQEFQ",
     "duration_min": 48.7,
     "view_count": 32,
+    "is_new": false,
     "source": "videos",
     "source_position": 74
   },
@@ -3284,6 +3557,7 @@
     "url": "https://www.youtube.com/watch?v=OF4FjEUQaHc",
     "duration_min": 46.7,
     "view_count": 55,
+    "is_new": false,
     "source": "videos",
     "source_position": 75
   },
@@ -3296,6 +3570,7 @@
     "url": "https://www.youtube.com/watch?v=_gHJd7Gc2Cs",
     "duration_min": 56.0,
     "view_count": 44,
+    "is_new": false,
     "source": "videos",
     "source_position": 76
   },
@@ -3308,6 +3583,7 @@
     "url": "https://www.youtube.com/watch?v=vzbSl_Cz8_k",
     "duration_min": 101.0,
     "view_count": 380,
+    "is_new": false,
     "source": "streams",
     "source_position": 200
   },
@@ -3320,6 +3596,7 @@
     "url": "https://www.youtube.com/watch?v=kNBwZwdg8ek",
     "duration_min": 7.1,
     "view_count": 27,
+    "is_new": false,
     "source": "videos",
     "source_position": 77
   },
@@ -3332,6 +3609,7 @@
     "url": "https://www.youtube.com/watch?v=tZItsQ493Nw",
     "duration_min": 16.8,
     "view_count": 29,
+    "is_new": false,
     "source": "videos",
     "source_position": 78
   },
@@ -3344,6 +3622,7 @@
     "url": "https://www.youtube.com/watch?v=Kv6_atigPL8",
     "duration_min": 8.8,
     "view_count": 19,
+    "is_new": false,
     "source": "videos",
     "source_position": 79
   },
@@ -3356,6 +3635,7 @@
     "url": "https://www.youtube.com/watch?v=jDPLX0SDP-0",
     "duration_min": 8.0,
     "view_count": 16,
+    "is_new": false,
     "source": "videos",
     "source_position": 80
   },
@@ -3368,6 +3648,7 @@
     "url": "https://www.youtube.com/watch?v=CayhiC4J_Js",
     "duration_min": 14.9,
     "view_count": 29,
+    "is_new": false,
     "source": "videos",
     "source_position": 81
   },
@@ -3380,6 +3661,7 @@
     "url": "https://www.youtube.com/watch?v=d7NXkCw5-B0",
     "duration_min": 90.0,
     "view_count": 211,
+    "is_new": false,
     "source": "streams",
     "source_position": 201
   },
@@ -3392,6 +3674,7 @@
     "url": "https://www.youtube.com/watch?v=yTAti5sqdP8",
     "duration_min": 55.6,
     "view_count": 29,
+    "is_new": false,
     "source": "videos",
     "source_position": 82
   },
@@ -3404,6 +3687,7 @@
     "url": "https://www.youtube.com/watch?v=ESPJCTDgsHE",
     "duration_min": 54.8,
     "view_count": 33,
+    "is_new": false,
     "source": "videos",
     "source_position": 83
   },
@@ -3416,6 +3700,7 @@
     "url": "https://www.youtube.com/watch?v=llyQJEDgFkI",
     "duration_min": 40.7,
     "view_count": 59,
+    "is_new": false,
     "source": "videos",
     "source_position": 84
   },
@@ -3428,6 +3713,7 @@
     "url": "https://www.youtube.com/watch?v=WlHkRyyEU1E",
     "duration_min": 45.9,
     "view_count": 62,
+    "is_new": false,
     "source": "videos",
     "source_position": 85
   },
@@ -3440,6 +3726,7 @@
     "url": "https://www.youtube.com/watch?v=kdqIHXitmxk",
     "duration_min": 56.5,
     "view_count": 39,
+    "is_new": false,
     "source": "videos",
     "source_position": 86
   },
@@ -3452,6 +3739,7 @@
     "url": "https://www.youtube.com/watch?v=OG6vigucoXM",
     "duration_min": 49.5,
     "view_count": 49,
+    "is_new": false,
     "source": "videos",
     "source_position": 87
   },
@@ -3464,6 +3752,7 @@
     "url": "https://www.youtube.com/watch?v=CVBXgrdWMBI",
     "duration_min": 41.5,
     "view_count": 43,
+    "is_new": false,
     "source": "videos",
     "source_position": 88
   },
@@ -3476,6 +3765,7 @@
     "url": "https://www.youtube.com/watch?v=VRxv-rmn1gE",
     "duration_min": 103.9,
     "view_count": 122,
+    "is_new": false,
     "source": "streams",
     "source_position": 202
   },
@@ -3488,6 +3778,7 @@
     "url": "https://www.youtube.com/watch?v=rmIU7GJQn9Y",
     "duration_min": 76.0,
     "view_count": 85,
+    "is_new": false,
     "source": "streams",
     "source_position": 203
   },
@@ -3500,6 +3791,7 @@
     "url": "https://www.youtube.com/watch?v=nZQ_72_DCPQ",
     "duration_min": 72.7,
     "view_count": 234,
+    "is_new": false,
     "source": "streams",
     "source_position": 204
   },
@@ -3512,6 +3804,7 @@
     "url": "https://www.youtube.com/watch?v=Ge4Dx8l6ZoE",
     "duration_min": 56.1,
     "view_count": 50,
+    "is_new": false,
     "source": "videos",
     "source_position": 89
   },
@@ -3524,6 +3817,7 @@
     "url": "https://www.youtube.com/watch?v=k5nNcT1oANE",
     "duration_min": 88.2,
     "view_count": 176,
+    "is_new": false,
     "source": "streams",
     "source_position": 205
   },
@@ -3536,6 +3830,7 @@
     "url": "https://www.youtube.com/watch?v=Qw6J51Wk53M",
     "duration_min": 60.5,
     "view_count": 44,
+    "is_new": false,
     "source": "videos",
     "source_position": 90
   },
@@ -3548,6 +3843,7 @@
     "url": "https://www.youtube.com/watch?v=m6VOYHjtjTw",
     "duration_min": 80.4,
     "view_count": 302,
+    "is_new": false,
     "source": "streams",
     "source_position": 206
   },
@@ -3560,6 +3856,7 @@
     "url": "https://www.youtube.com/watch?v=gNv03gYR-hM",
     "duration_min": 59.1,
     "view_count": 54,
+    "is_new": false,
     "source": "videos",
     "source_position": 91
   },
@@ -3572,6 +3869,7 @@
     "url": "https://www.youtube.com/watch?v=vbU7y600-AM",
     "duration_min": 102.2,
     "view_count": 424,
+    "is_new": false,
     "source": "streams",
     "source_position": 207
   },
@@ -3584,6 +3882,7 @@
     "url": "https://www.youtube.com/watch?v=kIldviWr4CI",
     "duration_min": 29.6,
     "view_count": 33,
+    "is_new": false,
     "source": "videos",
     "source_position": 92
   },
@@ -3596,6 +3895,7 @@
     "url": "https://www.youtube.com/watch?v=Yc1UTYaM7Do",
     "duration_min": 66.7,
     "view_count": 470,
+    "is_new": false,
     "source": "videos",
     "source_position": 93
   },
@@ -3608,6 +3908,7 @@
     "url": "https://www.youtube.com/watch?v=S-QDEwVy6BI",
     "duration_min": 101.0,
     "view_count": 120,
+    "is_new": false,
     "source": "streams",
     "source_position": 208
   },
@@ -3620,6 +3921,7 @@
     "url": "https://www.youtube.com/watch?v=D1iyUyTAk7A",
     "duration_min": 57.7,
     "view_count": 38,
+    "is_new": false,
     "source": "videos",
     "source_position": 94
   },
@@ -3632,6 +3934,7 @@
     "url": "https://www.youtube.com/watch?v=7dH8Lnewp0M",
     "duration_min": 116.7,
     "view_count": 136,
+    "is_new": false,
     "source": "streams",
     "source_position": 209
   },
@@ -3644,6 +3947,7 @@
     "url": "https://www.youtube.com/watch?v=ngGRSazn7HA",
     "duration_min": 55.8,
     "view_count": 38,
+    "is_new": false,
     "source": "videos",
     "source_position": 95
   },
@@ -3656,6 +3960,7 @@
     "url": "https://www.youtube.com/watch?v=CUHw9O-XSDs",
     "duration_min": 86.5,
     "view_count": 247,
+    "is_new": false,
     "source": "streams",
     "source_position": 210
   },
@@ -3668,6 +3973,7 @@
     "url": "https://www.youtube.com/watch?v=mvUhl1hztZo",
     "duration_min": 56.6,
     "view_count": 55,
+    "is_new": false,
     "source": "videos",
     "source_position": 96
   },
@@ -3680,6 +3986,7 @@
     "url": "https://www.youtube.com/watch?v=4o8ec96QX34",
     "duration_min": 28.0,
     "view_count": 48,
+    "is_new": false,
     "source": "videos",
     "source_position": 97
   },
@@ -3692,6 +3999,7 @@
     "url": "https://www.youtube.com/watch?v=j2P746LYSeU",
     "duration_min": 49.2,
     "view_count": 68,
+    "is_new": false,
     "source": "videos",
     "source_position": 98
   },
@@ -3704,6 +4012,7 @@
     "url": "https://www.youtube.com/watch?v=Gm83lEBWuEc",
     "duration_min": 108.4,
     "view_count": 387,
+    "is_new": false,
     "source": "streams",
     "source_position": 211
   },
@@ -3716,6 +4025,7 @@
     "url": "https://www.youtube.com/watch?v=2g1tpA74KuI",
     "duration_min": 120.0,
     "view_count": 181,
+    "is_new": false,
     "source": "streams",
     "source_position": 212
   },
@@ -3728,6 +4038,7 @@
     "url": "https://www.youtube.com/watch?v=ZcAZJi7E2JA",
     "duration_min": 117.6,
     "view_count": 527,
+    "is_new": false,
     "source": "streams",
     "source_position": 213
   },
@@ -3740,6 +4051,7 @@
     "url": "https://www.youtube.com/watch?v=7zheiYGAFT8",
     "duration_min": 106.2,
     "view_count": 156,
+    "is_new": false,
     "source": "streams",
     "source_position": 214
   },
@@ -3752,6 +4064,7 @@
     "url": "https://www.youtube.com/watch?v=wD7xDIlcaoM",
     "duration_min": 104.3,
     "view_count": 206,
+    "is_new": false,
     "source": "streams",
     "source_position": 215
   },
@@ -3764,6 +4077,7 @@
     "url": "https://www.youtube.com/watch?v=3anhAns-hiU",
     "duration_min": 49.9,
     "view_count": 31,
+    "is_new": false,
     "source": "videos",
     "source_position": 99
   },
@@ -3776,6 +4090,7 @@
     "url": "https://www.youtube.com/watch?v=SdtKWxuEZ74",
     "duration_min": 54.5,
     "view_count": 71,
+    "is_new": false,
     "source": "videos",
     "source_position": 100
   },
@@ -3788,6 +4103,7 @@
     "url": "https://www.youtube.com/watch?v=3bhLGsLOurk",
     "duration_min": 65.7,
     "view_count": 439,
+    "is_new": false,
     "source": "streams",
     "source_position": 216
   },
@@ -3800,6 +4116,7 @@
     "url": "https://www.youtube.com/watch?v=H44HOgn1g40",
     "duration_min": 105.1,
     "view_count": 446,
+    "is_new": false,
     "source": "streams",
     "source_position": 217
   },
@@ -3812,6 +4129,7 @@
     "url": "https://www.youtube.com/watch?v=X6-_3hHAcLc",
     "duration_min": 45.9,
     "view_count": 33,
+    "is_new": false,
     "source": "videos",
     "source_position": 101
   },
@@ -3824,6 +4142,7 @@
     "url": "https://www.youtube.com/watch?v=dgpJf_9eZ7Q",
     "duration_min": 73.5,
     "view_count": 438,
+    "is_new": false,
     "source": "streams",
     "source_position": 218
   },
@@ -3836,6 +4155,7 @@
     "url": "https://www.youtube.com/watch?v=L10yy5MWyjc",
     "duration_min": 64.1,
     "view_count": 192,
+    "is_new": false,
     "source": "streams",
     "source_position": 219
   },
@@ -3848,6 +4168,7 @@
     "url": "https://www.youtube.com/watch?v=FUPpFq172rk",
     "duration_min": 71.7,
     "view_count": 627,
+    "is_new": false,
     "source": "streams",
     "source_position": 220
   },
@@ -3860,6 +4181,7 @@
     "url": "https://www.youtube.com/watch?v=dPoZbs6l2Ic",
     "duration_min": 80.0,
     "view_count": 825,
+    "is_new": false,
     "source": "streams",
     "source_position": 221
   },
@@ -3872,6 +4194,7 @@
     "url": "https://www.youtube.com/watch?v=rrageTyTAac",
     "duration_min": 82.2,
     "view_count": 233,
+    "is_new": false,
     "source": "streams",
     "source_position": 222
   },
@@ -3884,6 +4207,7 @@
     "url": "https://www.youtube.com/watch?v=p-TP9cWB1Kc",
     "duration_min": 84.3,
     "view_count": 1000,
+    "is_new": false,
     "source": "streams",
     "source_position": 223
   },
@@ -3896,6 +4220,7 @@
     "url": "https://www.youtube.com/watch?v=qH5R56T9ImU",
     "duration_min": 58.3,
     "view_count": 144,
+    "is_new": false,
     "source": "streams",
     "source_position": 224
   },
@@ -3908,6 +4233,7 @@
     "url": "https://www.youtube.com/watch?v=oD-WPBeDu64",
     "duration_min": 64.7,
     "view_count": 146,
+    "is_new": false,
     "source": "streams",
     "source_position": 225
   },
@@ -3920,6 +4246,7 @@
     "url": "https://www.youtube.com/watch?v=cwog-PtWY2s",
     "duration_min": 20.6,
     "view_count": 248,
+    "is_new": false,
     "source": "streams",
     "source_position": 226
   },
@@ -3932,6 +4259,7 @@
     "url": "https://www.youtube.com/watch?v=hQ6tn2r2J2I",
     "duration_min": 50.9,
     "view_count": 46,
+    "is_new": false,
     "source": "videos",
     "source_position": 102
   },
@@ -3944,6 +4272,7 @@
     "url": "https://www.youtube.com/watch?v=5JrsVoSiBLc",
     "duration_min": 45.9,
     "view_count": 50,
+    "is_new": false,
     "source": "videos",
     "source_position": 103
   },
@@ -3956,6 +4285,7 @@
     "url": "https://www.youtube.com/watch?v=zngLVgpavXA",
     "duration_min": 22.2,
     "view_count": 619,
+    "is_new": false,
     "source": "streams",
     "source_position": 227
   },
@@ -3968,6 +4298,7 @@
     "url": "https://www.youtube.com/watch?v=M6jdmOI38w0",
     "duration_min": 61.3,
     "view_count": 83,
+    "is_new": false,
     "source": "streams",
     "source_position": 228
   },
@@ -3980,6 +4311,7 @@
     "url": "https://www.youtube.com/watch?v=qbbvkQNzfa0",
     "duration_min": 62.9,
     "view_count": 112,
+    "is_new": false,
     "source": "streams",
     "source_position": 229
   },
@@ -3992,6 +4324,7 @@
     "url": "https://www.youtube.com/watch?v=ctpq_ahOQHU",
     "duration_min": 76.0,
     "view_count": 140,
+    "is_new": false,
     "source": "streams",
     "source_position": 230
   },
@@ -4004,6 +4337,7 @@
     "url": "https://www.youtube.com/watch?v=6-5ume6DZn8",
     "duration_min": 61.9,
     "view_count": 341,
+    "is_new": false,
     "source": "streams",
     "source_position": 231
   },
@@ -4016,6 +4350,7 @@
     "url": "https://www.youtube.com/watch?v=fwIVl8uR8nY",
     "duration_min": 53.5,
     "view_count": 65,
+    "is_new": false,
     "source": "videos",
     "source_position": 104
   },
@@ -4028,6 +4363,7 @@
     "url": "https://www.youtube.com/watch?v=bdEAwaHNda8",
     "duration_min": 85.2,
     "view_count": 222,
+    "is_new": false,
     "source": "streams",
     "source_position": 232
   },
@@ -4040,6 +4376,7 @@
     "url": "https://www.youtube.com/watch?v=jMsvD9BpTlE",
     "duration_min": 84.8,
     "view_count": 465,
+    "is_new": false,
     "source": "streams",
     "source_position": 233
   },
@@ -4052,6 +4389,7 @@
     "url": "https://www.youtube.com/watch?v=c4Bz8Pe5Zjw",
     "duration_min": 56.2,
     "view_count": 68,
+    "is_new": false,
     "source": "videos",
     "source_position": 105
   },
@@ -4064,6 +4402,7 @@
     "url": "https://www.youtube.com/watch?v=0mCfGtTf7oM",
     "duration_min": 55.1,
     "view_count": 78,
+    "is_new": false,
     "source": "videos",
     "source_position": 106
   },
@@ -4076,6 +4415,7 @@
     "url": "https://www.youtube.com/watch?v=BsX2F2Uz41o",
     "duration_min": 45.2,
     "view_count": 91,
+    "is_new": false,
     "source": "videos",
     "source_position": 107
   },
@@ -4088,6 +4428,7 @@
     "url": "https://www.youtube.com/watch?v=QqMmi8Aj95g",
     "duration_min": 54.6,
     "view_count": 84,
+    "is_new": false,
     "source": "videos",
     "source_position": 108
   },
@@ -4100,6 +4441,7 @@
     "url": "https://www.youtube.com/watch?v=W-yzdUKFjtI",
     "duration_min": 18.7,
     "view_count": 73,
+    "is_new": false,
     "source": "videos",
     "source_position": 109
   },
@@ -4112,6 +4454,7 @@
     "url": "https://www.youtube.com/watch?v=jZuoX0h1Yvc",
     "duration_min": 47.8,
     "view_count": 118,
+    "is_new": false,
     "source": "videos",
     "source_position": 110
   },
@@ -4124,6 +4467,7 @@
     "url": "https://www.youtube.com/watch?v=-2XEzHhcwws",
     "duration_min": 48.9,
     "view_count": 116,
+    "is_new": false,
     "source": "videos",
     "source_position": 111
   },
@@ -4136,6 +4480,7 @@
     "url": "https://www.youtube.com/watch?v=iq0lO3Qqujk",
     "duration_min": 46.8,
     "view_count": 189,
+    "is_new": false,
     "source": "videos",
     "source_position": 112
   },
@@ -4148,6 +4493,7 @@
     "url": "https://www.youtube.com/watch?v=X3bhrM0isog",
     "duration_min": 46.7,
     "view_count": 225,
+    "is_new": false,
     "source": "videos",
     "source_position": 113
   },
@@ -4160,6 +4506,7 @@
     "url": "https://www.youtube.com/watch?v=VpkJRP7Vz2E",
     "duration_min": 47.6,
     "view_count": 688,
+    "is_new": false,
     "source": "videos",
     "source_position": 114
   },
@@ -4172,6 +4519,7 @@
     "url": "https://www.youtube.com/watch?v=H_ukTfc1Rb4",
     "duration_min": 69.5,
     "view_count": 244,
+    "is_new": false,
     "source": "videos",
     "source_position": 115
   },
@@ -4184,6 +4532,7 @@
     "url": "https://www.youtube.com/watch?v=ypU_yIP3U2I",
     "duration_min": 75.4,
     "view_count": 369,
+    "is_new": false,
     "source": "streams",
     "source_position": 234
   },
@@ -4196,6 +4545,7 @@
     "url": "https://www.youtube.com/watch?v=b4aFJLtvyiM",
     "duration_min": 70.1,
     "view_count": 396,
+    "is_new": false,
     "source": "streams",
     "source_position": 235
   },
@@ -4208,6 +4558,7 @@
     "url": "https://www.youtube.com/watch?v=ueIaNSilNPY",
     "duration_min": 37.1,
     "view_count": 126,
+    "is_new": false,
     "source": "videos",
     "source_position": 116
   },
@@ -4220,6 +4571,7 @@
     "url": "https://www.youtube.com/watch?v=LPJn6dci1dw",
     "duration_min": 51.2,
     "view_count": 148,
+    "is_new": false,
     "source": "videos",
     "source_position": 117
   },
@@ -4232,6 +4584,7 @@
     "url": "https://www.youtube.com/watch?v=LMnMCK6gmSA",
     "duration_min": 43.3,
     "view_count": 145,
+    "is_new": false,
     "source": "streams",
     "source_position": 236
   },
@@ -4244,6 +4597,7 @@
     "url": "https://www.youtube.com/watch?v=W8Aet_VOFPY",
     "duration_min": 41.4,
     "view_count": 146,
+    "is_new": false,
     "source": "videos",
     "source_position": 118
   },
@@ -4256,6 +4610,7 @@
     "url": "https://www.youtube.com/watch?v=QC_LPl4-v5k",
     "duration_min": 37.1,
     "view_count": 120,
+    "is_new": false,
     "source": "videos",
     "source_position": 119
   },
@@ -4268,6 +4623,7 @@
     "url": "https://www.youtube.com/watch?v=fWfbEsh2E2Y",
     "duration_min": 39.2,
     "view_count": 113,
+    "is_new": false,
     "source": "videos",
     "source_position": 120
   },
@@ -4280,6 +4636,7 @@
     "url": "https://www.youtube.com/watch?v=-2EKSbIhhpg",
     "duration_min": 42.8,
     "view_count": 108,
+    "is_new": false,
     "source": "videos",
     "source_position": 121
   },
@@ -4292,6 +4649,7 @@
     "url": "https://www.youtube.com/watch?v=LAxEZAy-6Tc",
     "duration_min": 46.4,
     "view_count": 163,
+    "is_new": false,
     "source": "streams",
     "source_position": 237
   },
@@ -4304,6 +4662,7 @@
     "url": "https://www.youtube.com/watch?v=YolyjEzLp-E",
     "duration_min": 51.9,
     "view_count": 285,
+    "is_new": false,
     "source": "streams",
     "source_position": 238
   },
@@ -4316,6 +4675,7 @@
     "url": "https://www.youtube.com/watch?v=TckmFbbimzk",
     "duration_min": 37.8,
     "view_count": 148,
+    "is_new": false,
     "source": "streams",
     "source_position": 239
   },
@@ -4328,6 +4688,7 @@
     "url": "https://www.youtube.com/watch?v=1yrUce1Zc-I",
     "duration_min": 46.7,
     "view_count": 168,
+    "is_new": false,
     "source": "streams",
     "source_position": 240
   },
@@ -4340,6 +4701,7 @@
     "url": "https://www.youtube.com/watch?v=oyoAp0PeY2o",
     "duration_min": 43.9,
     "view_count": 183,
+    "is_new": false,
     "source": "videos",
     "source_position": 122
   },
@@ -4352,6 +4714,7 @@
     "url": "https://www.youtube.com/watch?v=pPtyXFBMHns",
     "duration_min": 35.9,
     "view_count": 145,
+    "is_new": false,
     "source": "videos",
     "source_position": 123
   },
@@ -4364,6 +4727,7 @@
     "url": "https://www.youtube.com/watch?v=bult3oFcrjw",
     "duration_min": 46.2,
     "view_count": 204,
+    "is_new": false,
     "source": "streams",
     "source_position": 241
   },
@@ -4376,6 +4740,7 @@
     "url": "https://www.youtube.com/watch?v=tiYISoHt8w0",
     "duration_min": 48.2,
     "view_count": 162,
+    "is_new": false,
     "source": "streams",
     "source_position": 242
   },
@@ -4388,6 +4753,7 @@
     "url": "https://www.youtube.com/watch?v=ioSWky5gNgY",
     "duration_min": 45.2,
     "view_count": 209,
+    "is_new": false,
     "source": "streams",
     "source_position": 243
   },
@@ -4400,6 +4766,7 @@
     "url": "https://www.youtube.com/watch?v=AwY8EDBUSNE",
     "duration_min": 45.6,
     "view_count": 196,
+    "is_new": false,
     "source": "streams",
     "source_position": 244
   },
@@ -4412,6 +4779,7 @@
     "url": "https://www.youtube.com/watch?v=gG_HVusoTDo",
     "duration_min": 87.9,
     "view_count": 194,
+    "is_new": false,
     "source": "streams",
     "source_position": 245
   },
@@ -4424,6 +4792,7 @@
     "url": "https://www.youtube.com/watch?v=quuWrWdD7VU",
     "duration_min": 71.2,
     "view_count": 205,
+    "is_new": false,
     "source": "streams",
     "source_position": 246
   },
@@ -4436,6 +4805,7 @@
     "url": "https://www.youtube.com/watch?v=P1h9G4Wh734",
     "duration_min": 50.2,
     "view_count": 235,
+    "is_new": false,
     "source": "streams",
     "source_position": 247
   },
@@ -4448,6 +4818,7 @@
     "url": "https://www.youtube.com/watch?v=E5x2EiQwRFM",
     "duration_min": 73.9,
     "view_count": 209,
+    "is_new": false,
     "source": "streams",
     "source_position": 248
   },
@@ -4460,6 +4831,7 @@
     "url": "https://www.youtube.com/watch?v=JVv3dw7VTZU",
     "duration_min": 80.8,
     "view_count": 192,
+    "is_new": false,
     "source": "streams",
     "source_position": 249
   },
@@ -4472,6 +4844,7 @@
     "url": "https://www.youtube.com/watch?v=xauSaPisqzc",
     "duration_min": 46.4,
     "view_count": 223,
+    "is_new": false,
     "source": "streams",
     "source_position": 250
   },
@@ -4484,6 +4857,7 @@
     "url": "https://www.youtube.com/watch?v=YX3yH-AQx3s",
     "duration_min": 43.9,
     "view_count": 183,
+    "is_new": false,
     "source": "streams",
     "source_position": 251
   },
@@ -4496,6 +4870,7 @@
     "url": "https://www.youtube.com/watch?v=QsIRAnUITyE",
     "duration_min": 44.0,
     "view_count": 248,
+    "is_new": false,
     "source": "videos",
     "source_position": 124
   },
@@ -4508,6 +4883,7 @@
     "url": "https://www.youtube.com/watch?v=t1soM5PCEx8",
     "duration_min": 94.2,
     "view_count": 231,
+    "is_new": false,
     "source": "streams",
     "source_position": 252
   },
@@ -4520,6 +4896,7 @@
     "url": "https://www.youtube.com/watch?v=UiA6-CnxJWo",
     "duration_min": 40.1,
     "view_count": 291,
+    "is_new": false,
     "source": "streams",
     "source_position": 253
   },
@@ -4532,6 +4909,7 @@
     "url": "https://www.youtube.com/watch?v=RJqGfzPYnFc",
     "duration_min": 76.0,
     "view_count": 183,
+    "is_new": false,
     "source": "streams",
     "source_position": 254
   },
@@ -4544,6 +4922,7 @@
     "url": "https://www.youtube.com/watch?v=aL1_c07MkAI",
     "duration_min": 96.2,
     "view_count": 344,
+    "is_new": false,
     "source": "streams",
     "source_position": 255
   },
@@ -4556,6 +4935,7 @@
     "url": "https://www.youtube.com/watch?v=pMfJk7mm6vM",
     "duration_min": 39.8,
     "view_count": 392,
+    "is_new": false,
     "source": "videos",
     "source_position": 125
   },
@@ -4568,6 +4948,7 @@
     "url": "https://www.youtube.com/watch?v=43pCAoKwd5I",
     "duration_min": 68.5,
     "view_count": 305,
+    "is_new": false,
     "source": "streams",
     "source_position": 256
   },
@@ -4580,6 +4961,7 @@
     "url": "https://www.youtube.com/watch?v=wYKTo6WUVoM",
     "duration_min": 46.0,
     "view_count": 349,
+    "is_new": false,
     "source": "streams",
     "source_position": 257
   },
@@ -4592,6 +4974,7 @@
     "url": "https://www.youtube.com/watch?v=cXRq1Fms2mw",
     "duration_min": 84.0,
     "view_count": 276,
+    "is_new": false,
     "source": "streams",
     "source_position": 258
   },
@@ -4604,6 +4987,7 @@
     "url": "https://www.youtube.com/watch?v=qHVhssaaMVI",
     "duration_min": 36.3,
     "view_count": 148,
+    "is_new": false,
     "source": "streams",
     "source_position": 259
   },
@@ -4616,6 +5000,7 @@
     "url": "https://www.youtube.com/watch?v=geWtLnCFXvo",
     "duration_min": 42.0,
     "view_count": 631,
+    "is_new": false,
     "source": "streams",
     "source_position": 260
   },
@@ -4628,6 +5013,7 @@
     "url": "https://www.youtube.com/watch?v=dv5uXY4mbPI",
     "duration_min": 106.5,
     "view_count": 584,
+    "is_new": false,
     "source": "streams",
     "source_position": 261
   },
@@ -4640,6 +5026,7 @@
     "url": "https://www.youtube.com/watch?v=zM6OHBGqMFs",
     "duration_min": 109.0,
     "view_count": 352,
+    "is_new": false,
     "source": "streams",
     "source_position": 262
   },
@@ -4652,6 +5039,7 @@
     "url": "https://www.youtube.com/watch?v=EaTq9lzhTj8",
     "duration_min": 39.8,
     "view_count": 783,
+    "is_new": false,
     "source": "streams",
     "source_position": 263
   },
@@ -4664,6 +5052,7 @@
     "url": "https://www.youtube.com/watch?v=wO_sONZDn3o",
     "duration_min": 16.9,
     "view_count": 817,
+    "is_new": false,
     "source": "streams",
     "source_position": 264
   },
@@ -4676,6 +5065,7 @@
     "url": "https://www.youtube.com/watch?v=mdEw4fcmyWk",
     "duration_min": 25.1,
     "view_count": 1800,
+    "is_new": false,
     "source": "streams",
     "source_position": 265
   },
@@ -4688,6 +5078,7 @@
     "url": "https://www.youtube.com/watch?v=wIp1dIa787c",
     "duration_min": 84.2,
     "view_count": 644,
+    "is_new": false,
     "source": "streams",
     "source_position": 266
   },
@@ -4700,6 +5091,7 @@
     "url": "https://www.youtube.com/watch?v=oq2Fkv1_RSk",
     "duration_min": 93.3,
     "view_count": 430,
+    "is_new": false,
     "source": "streams",
     "source_position": 267
   },
@@ -4712,6 +5104,7 @@
     "url": "https://www.youtube.com/watch?v=wEFfQeYprEQ",
     "duration_min": 93.1,
     "view_count": 939,
+    "is_new": false,
     "source": "streams",
     "source_position": 268
   },
@@ -4724,6 +5117,7 @@
     "url": "https://www.youtube.com/watch?v=pclLLxcYBm0",
     "duration_min": 43.6,
     "view_count": 111,
+    "is_new": false,
     "source": "streams",
     "source_position": 269
   },
@@ -4736,6 +5130,7 @@
     "url": "https://www.youtube.com/watch?v=LcJ2gsL3PAo",
     "duration_min": 24.7,
     "view_count": 102,
+    "is_new": false,
     "source": "streams",
     "source_position": 270
   },
@@ -4748,6 +5143,7 @@
     "url": "https://www.youtube.com/watch?v=QL-LY2r1HeQ",
     "duration_min": 87.0,
     "view_count": 572,
+    "is_new": false,
     "source": "streams",
     "source_position": 271
   },
@@ -4760,6 +5156,7 @@
     "url": "https://www.youtube.com/watch?v=ydbtbSCjNAM",
     "duration_min": 49.5,
     "view_count": 60,
+    "is_new": false,
     "source": "streams",
     "source_position": 272
   },
@@ -4772,6 +5169,7 @@
     "url": "https://www.youtube.com/watch?v=xp-jjD8ZOTY",
     "duration_min": 90.5,
     "view_count": 613,
+    "is_new": false,
     "source": "streams",
     "source_position": 273
   },
@@ -4784,6 +5182,7 @@
     "url": "https://www.youtube.com/watch?v=UqO6wtiVWug",
     "duration_min": 85.5,
     "view_count": 348,
+    "is_new": false,
     "source": "streams",
     "source_position": 274
   },
@@ -4796,6 +5195,7 @@
     "url": "https://www.youtube.com/watch?v=2WAiSP9s-50",
     "duration_min": 75.3,
     "view_count": 73,
+    "is_new": false,
     "source": "streams",
     "source_position": 275
   },
@@ -4808,6 +5208,7 @@
     "url": "https://www.youtube.com/watch?v=KBINRXyD9Yg",
     "duration_min": 92.0,
     "view_count": 270,
+    "is_new": false,
     "source": "streams",
     "source_position": 276
   },
@@ -4820,6 +5221,7 @@
     "url": "https://www.youtube.com/watch?v=mY_AEON4C5Q",
     "duration_min": 45.3,
     "view_count": 50,
+    "is_new": false,
     "source": "streams",
     "source_position": 277
   },
@@ -4832,6 +5234,7 @@
     "url": "https://www.youtube.com/watch?v=taLTtNm8uKc",
     "duration_min": 41.4,
     "view_count": 50,
+    "is_new": false,
     "source": "streams",
     "source_position": 278
   },
@@ -4844,6 +5247,7 @@
     "url": "https://www.youtube.com/watch?v=mbBCGBFeFlU",
     "duration_min": 55.8,
     "view_count": 42,
+    "is_new": false,
     "source": "streams",
     "source_position": 279
   },
@@ -4856,6 +5260,7 @@
     "url": "https://www.youtube.com/watch?v=imFR7KiAwiY",
     "duration_min": 53.5,
     "view_count": 108,
+    "is_new": false,
     "source": "streams",
     "source_position": 280
   },
@@ -4868,6 +5273,7 @@
     "url": "https://www.youtube.com/watch?v=NRx-YZyhZ7c",
     "duration_min": 62.0,
     "view_count": 72,
+    "is_new": false,
     "source": "streams",
     "source_position": 281
   },
@@ -4880,6 +5286,7 @@
     "url": "https://www.youtube.com/watch?v=usi052S2DUc",
     "duration_min": 38.8,
     "view_count": 63,
+    "is_new": false,
     "source": "streams",
     "source_position": 282
   },
@@ -4892,6 +5299,7 @@
     "url": "https://www.youtube.com/watch?v=-RpS7a9dKgQ",
     "duration_min": 55.2,
     "view_count": 60,
+    "is_new": false,
     "source": "streams",
     "source_position": 283
   },
@@ -4904,6 +5312,7 @@
     "url": "https://www.youtube.com/watch?v=SogZlzLTccQ",
     "duration_min": 47.0,
     "view_count": 65,
+    "is_new": false,
     "source": "streams",
     "source_position": 284
   },
@@ -4916,6 +5325,7 @@
     "url": "https://www.youtube.com/watch?v=8JnMcAX0JRw",
     "duration_min": 51.9,
     "view_count": 77,
+    "is_new": false,
     "source": "streams",
     "source_position": 285
   },
@@ -4928,6 +5338,7 @@
     "url": "https://www.youtube.com/watch?v=GxxAAMKI4Pc",
     "duration_min": 61.4,
     "view_count": 49,
+    "is_new": false,
     "source": "streams",
     "source_position": 286
   },
@@ -4940,6 +5351,7 @@
     "url": "https://www.youtube.com/watch?v=n4DoE457h5U",
     "duration_min": 51.0,
     "view_count": 41,
+    "is_new": false,
     "source": "streams",
     "source_position": 287
   },
@@ -4952,6 +5364,7 @@
     "url": "https://www.youtube.com/watch?v=OIPr7lFejDA",
     "duration_min": 77.2,
     "view_count": 105,
+    "is_new": false,
     "source": "streams",
     "source_position": 288
   },
@@ -4964,6 +5377,7 @@
     "url": "https://www.youtube.com/watch?v=U_3bX9JCBFw",
     "duration_min": 53.8,
     "view_count": 71,
+    "is_new": false,
     "source": "streams",
     "source_position": 289
   },
@@ -4976,6 +5390,7 @@
     "url": "https://www.youtube.com/watch?v=doI35IIbbTI",
     "duration_min": 44.2,
     "view_count": 66,
+    "is_new": false,
     "source": "streams",
     "source_position": 290
   },
@@ -4988,6 +5403,7 @@
     "url": "https://www.youtube.com/watch?v=iWgPZHXKSZc",
     "duration_min": 53.2,
     "view_count": 102,
+    "is_new": false,
     "source": "streams",
     "source_position": 291
   },
@@ -5000,6 +5416,7 @@
     "url": "https://www.youtube.com/watch?v=6Tpu2c1AmNQ",
     "duration_min": 61.8,
     "view_count": 60,
+    "is_new": false,
     "source": "streams",
     "source_position": 292
   },
@@ -5012,6 +5429,7 @@
     "url": "https://www.youtube.com/watch?v=kuXrAG8Sf1s",
     "duration_min": 26.0,
     "view_count": 22,
+    "is_new": false,
     "source": "streams",
     "source_position": 293
   },
@@ -5024,6 +5442,7 @@
     "url": "https://www.youtube.com/watch?v=791ulvFZ36g",
     "duration_min": 58.7,
     "view_count": 50,
+    "is_new": false,
     "source": "streams",
     "source_position": 294
   },
@@ -5036,6 +5455,7 @@
     "url": "https://www.youtube.com/watch?v=FpkvtK-4gcY",
     "duration_min": 76.8,
     "view_count": 117,
+    "is_new": false,
     "source": "streams",
     "source_position": 295
   },
@@ -5048,6 +5468,7 @@
     "url": "https://www.youtube.com/watch?v=E5uGVcpLD64",
     "duration_min": 71.9,
     "view_count": 58,
+    "is_new": false,
     "source": "streams",
     "source_position": 296
   },
@@ -5060,6 +5481,7 @@
     "url": "https://www.youtube.com/watch?v=v_QyikGTyIo",
     "duration_min": 60.3,
     "view_count": 61,
+    "is_new": false,
     "source": "streams",
     "source_position": 297
   },
@@ -5072,6 +5494,7 @@
     "url": "https://www.youtube.com/watch?v=mhOLCtifN-U",
     "duration_min": 34.7,
     "view_count": 120,
+    "is_new": false,
     "source": "streams",
     "source_position": 298
   },
@@ -5084,6 +5507,7 @@
     "url": "https://www.youtube.com/watch?v=Pj3u4LciwOo",
     "duration_min": 57.7,
     "view_count": 43,
+    "is_new": false,
     "source": "streams",
     "source_position": 299
   },
@@ -5096,6 +5520,7 @@
     "url": "https://www.youtube.com/watch?v=RjgBtXbG4gY",
     "duration_min": 53.5,
     "view_count": 54,
+    "is_new": false,
     "source": "streams",
     "source_position": 300
   },
@@ -5108,6 +5533,7 @@
     "url": "https://www.youtube.com/watch?v=KrVPozAd9no",
     "duration_min": 76.9,
     "view_count": 59,
+    "is_new": false,
     "source": "streams",
     "source_position": 301
   },
@@ -5120,6 +5546,7 @@
     "url": "https://www.youtube.com/watch?v=7zL6bZqzcZ4",
     "duration_min": 69.8,
     "view_count": 97,
+    "is_new": false,
     "source": "streams",
     "source_position": 302
   },
@@ -5132,6 +5559,7 @@
     "url": "https://www.youtube.com/watch?v=LPtUz18bLtQ",
     "duration_min": 78.2,
     "view_count": 93,
+    "is_new": false,
     "source": "streams",
     "source_position": 303
   },
@@ -5144,6 +5572,7 @@
     "url": "https://www.youtube.com/watch?v=AIj2xZ4hzco",
     "duration_min": 55.6,
     "view_count": 147,
+    "is_new": false,
     "source": "streams",
     "source_position": 304
   },
@@ -5156,6 +5585,7 @@
     "url": "https://www.youtube.com/watch?v=M_UY2qkx6Gk",
     "duration_min": 67.4,
     "view_count": 116,
+    "is_new": false,
     "source": "streams",
     "source_position": 305
   },
@@ -5168,6 +5598,7 @@
     "url": "https://www.youtube.com/watch?v=HGfdH6qIw0k",
     "duration_min": 87.2,
     "view_count": 151,
+    "is_new": false,
     "source": "streams",
     "source_position": 306
   },
@@ -5180,6 +5611,7 @@
     "url": "https://www.youtube.com/watch?v=20GMDmvFzz8",
     "duration_min": 72.3,
     "view_count": 103,
+    "is_new": false,
     "source": "streams",
     "source_position": 307
   },
@@ -5192,6 +5624,7 @@
     "url": "https://www.youtube.com/watch?v=PbO8S1NRSuM",
     "duration_min": 80.9,
     "view_count": 108,
+    "is_new": false,
     "source": "streams",
     "source_position": 308
   },
@@ -5204,6 +5637,7 @@
     "url": "https://www.youtube.com/watch?v=98n8sXYMHE4",
     "duration_min": 74.5,
     "view_count": 104,
+    "is_new": false,
     "source": "streams",
     "source_position": 309
   },
@@ -5216,6 +5650,7 @@
     "url": "https://www.youtube.com/watch?v=HEcT5b9hi1M",
     "duration_min": 67.2,
     "view_count": 66,
+    "is_new": false,
     "source": "streams",
     "source_position": 310
   },
@@ -5228,6 +5663,7 @@
     "url": "https://www.youtube.com/watch?v=R16sddJuSMQ",
     "duration_min": 107.1,
     "view_count": 71,
+    "is_new": false,
     "source": "streams",
     "source_position": 311
   },
@@ -5240,6 +5676,7 @@
     "url": "https://www.youtube.com/watch?v=CCnqGipOmxQ",
     "duration_min": 70.7,
     "view_count": 80,
+    "is_new": false,
     "source": "streams",
     "source_position": 312
   },
@@ -5252,6 +5689,7 @@
     "url": "https://www.youtube.com/watch?v=hnaxd_H69GU",
     "duration_min": 62.7,
     "view_count": 127,
+    "is_new": false,
     "source": "streams",
     "source_position": 313
   },
@@ -5264,6 +5702,7 @@
     "url": "https://www.youtube.com/watch?v=9aEOhGcfnxc",
     "duration_min": 75.5,
     "view_count": 249,
+    "is_new": false,
     "source": "streams",
     "source_position": 314
   },
@@ -5276,6 +5715,7 @@
     "url": "https://www.youtube.com/watch?v=pmS7x3JYoZY",
     "duration_min": 61.1,
     "view_count": 78,
+    "is_new": false,
     "source": "streams",
     "source_position": 315
   },
@@ -5288,6 +5728,7 @@
     "url": "https://www.youtube.com/watch?v=jOO3eBCr7iE",
     "duration_min": 48.4,
     "view_count": 52,
+    "is_new": false,
     "source": "streams",
     "source_position": 316
   },
@@ -5300,6 +5741,7 @@
     "url": "https://www.youtube.com/watch?v=rI3kjoGjuAE",
     "duration_min": 68.5,
     "view_count": 107,
+    "is_new": false,
     "source": "streams",
     "source_position": 317
   },
@@ -5312,6 +5754,7 @@
     "url": "https://www.youtube.com/watch?v=StQZDl5EukM",
     "duration_min": 90.5,
     "view_count": 94,
+    "is_new": false,
     "source": "streams",
     "source_position": 318
   },
@@ -5324,6 +5767,7 @@
     "url": "https://www.youtube.com/watch?v=c6lVtLM22x4",
     "duration_min": 31.6,
     "view_count": 77,
+    "is_new": false,
     "source": "streams",
     "source_position": 319
   },
@@ -5336,6 +5780,7 @@
     "url": "https://www.youtube.com/watch?v=kAc11tBOnoA",
     "duration_min": 82.3,
     "view_count": 197,
+    "is_new": false,
     "source": "streams",
     "source_position": 320
   },
@@ -5348,6 +5793,7 @@
     "url": "https://www.youtube.com/watch?v=LFxw5wTnsto",
     "duration_min": 56.8,
     "view_count": 133,
+    "is_new": false,
     "source": "streams",
     "source_position": 321
   },
@@ -5360,6 +5806,7 @@
     "url": "https://www.youtube.com/watch?v=k9yL2sLIt1o",
     "duration_min": 96.7,
     "view_count": 125,
+    "is_new": false,
     "source": "streams",
     "source_position": 322
   },
@@ -5372,6 +5819,7 @@
     "url": "https://www.youtube.com/watch?v=iYxFXwf_uuI",
     "duration_min": 46.1,
     "view_count": 93,
+    "is_new": false,
     "source": "streams",
     "source_position": 323
   },
@@ -5384,6 +5832,7 @@
     "url": "https://www.youtube.com/watch?v=0YQ88JVHcrM",
     "duration_min": 2.5,
     "view_count": 36,
+    "is_new": false,
     "source": "streams",
     "source_position": 324
   },
@@ -5396,6 +5845,7 @@
     "url": "https://www.youtube.com/watch?v=pJnmp1Qi-Xo",
     "duration_min": 72.3,
     "view_count": 254,
+    "is_new": false,
     "source": "streams",
     "source_position": 325
   },
@@ -5408,6 +5858,7 @@
     "url": "https://www.youtube.com/watch?v=6PHWExuS2b4",
     "duration_min": 1.3,
     "view_count": 53,
+    "is_new": false,
     "source": "streams",
     "source_position": 326
   },
@@ -5420,6 +5871,7 @@
     "url": "https://www.youtube.com/watch?v=GnbFc8sh804",
     "duration_min": 76.5,
     "view_count": 99,
+    "is_new": false,
     "source": "streams",
     "source_position": 327
   },
@@ -5432,6 +5884,7 @@
     "url": "https://www.youtube.com/watch?v=JhIvP3cMvoI",
     "duration_min": 42.4,
     "view_count": 113,
+    "is_new": false,
     "source": "streams",
     "source_position": 328
   },
@@ -5444,6 +5897,7 @@
     "url": "https://www.youtube.com/watch?v=-J0Q7HQ-LbI",
     "duration_min": 74.4,
     "view_count": 140,
+    "is_new": false,
     "source": "streams",
     "source_position": 329
   },
@@ -5456,6 +5910,7 @@
     "url": "https://www.youtube.com/watch?v=883vDhuxzhM",
     "duration_min": 71.9,
     "view_count": 112,
+    "is_new": false,
     "source": "streams",
     "source_position": 330
   },
@@ -5468,6 +5923,7 @@
     "url": "https://www.youtube.com/watch?v=0NOgydhptRw",
     "duration_min": 80.2,
     "view_count": 217,
+    "is_new": false,
     "source": "streams",
     "source_position": 331
   },
@@ -5480,6 +5936,7 @@
     "url": "https://www.youtube.com/watch?v=b14Pp63z-do",
     "duration_min": 67.0,
     "view_count": 245,
+    "is_new": false,
     "source": "streams",
     "source_position": 332
   },
@@ -5492,6 +5949,7 @@
     "url": "https://www.youtube.com/watch?v=xdoNNw_m6HE",
     "duration_min": 96.3,
     "view_count": 351,
+    "is_new": false,
     "source": "streams",
     "source_position": 333
   },
@@ -5504,6 +5962,7 @@
     "url": "https://www.youtube.com/watch?v=NdJQ7cmSeuI",
     "duration_min": 86.6,
     "view_count": 112,
+    "is_new": false,
     "source": "streams",
     "source_position": 334
   },
@@ -5516,6 +5975,7 @@
     "url": "https://www.youtube.com/watch?v=RnIG-rGXLO4",
     "duration_min": 86.6,
     "view_count": 152,
+    "is_new": false,
     "source": "streams",
     "source_position": 335
   },
@@ -5528,6 +5988,7 @@
     "url": "https://www.youtube.com/watch?v=AMaTn9XgvPw",
     "duration_min": 97.8,
     "view_count": 720,
+    "is_new": false,
     "source": "streams",
     "source_position": 336
   },
@@ -5540,6 +6001,7 @@
     "url": "https://www.youtube.com/watch?v=vn4HRCP7Ptk",
     "duration_min": 40.5,
     "view_count": 109,
+    "is_new": false,
     "source": "streams",
     "source_position": 337
   },
@@ -5552,6 +6014,7 @@
     "url": "https://www.youtube.com/watch?v=yheudmgodT4",
     "duration_min": 65.7,
     "view_count": 167,
+    "is_new": false,
     "source": "streams",
     "source_position": 338
   },
@@ -5564,6 +6027,7 @@
     "url": "https://www.youtube.com/watch?v=3Km59EwAJaY",
     "duration_min": 45.9,
     "view_count": 54,
+    "is_new": false,
     "source": "streams",
     "source_position": 339
   },
@@ -5576,6 +6040,7 @@
     "url": "https://www.youtube.com/watch?v=qOYke65V12Q",
     "duration_min": 77.6,
     "view_count": 445,
+    "is_new": false,
     "source": "streams",
     "source_position": 340
   },
@@ -5588,6 +6053,7 @@
     "url": "https://www.youtube.com/watch?v=8wegu7tsvpY",
     "duration_min": 53.4,
     "view_count": 53,
+    "is_new": false,
     "source": "streams",
     "source_position": 341
   },
@@ -5600,6 +6066,7 @@
     "url": "https://www.youtube.com/watch?v=mxIyeGEf_kc",
     "duration_min": 42.5,
     "view_count": 43,
+    "is_new": false,
     "source": "streams",
     "source_position": 342
   },
@@ -5612,6 +6079,7 @@
     "url": "https://www.youtube.com/watch?v=6eL-526cEdQ",
     "duration_min": 44.6,
     "view_count": 389,
+    "is_new": false,
     "source": "streams",
     "source_position": 343
   },
@@ -5624,6 +6092,7 @@
     "url": "https://www.youtube.com/watch?v=zVAvPE_BWjc",
     "duration_min": 151.8,
     "view_count": 324,
+    "is_new": false,
     "source": "streams",
     "source_position": 344
   },
@@ -5636,6 +6105,7 @@
     "url": "https://www.youtube.com/watch?v=EteSQHE4m5U",
     "duration_min": 126.8,
     "view_count": 2000,
+    "is_new": false,
     "source": "streams",
     "source_position": 345
   },
@@ -5648,6 +6118,7 @@
     "url": "https://www.youtube.com/watch?v=T9_AHXlyrOs",
     "duration_min": 91.8,
     "view_count": 93,
+    "is_new": false,
     "source": "streams",
     "source_position": 346
   },
@@ -5660,6 +6131,7 @@
     "url": "https://www.youtube.com/watch?v=Az3_i9X9tOU",
     "duration_min": 46.2,
     "view_count": 62,
+    "is_new": false,
     "source": "streams",
     "source_position": 347
   },
@@ -5672,6 +6144,7 @@
     "url": "https://www.youtube.com/watch?v=jC1WfNDElkk",
     "duration_min": 136.8,
     "view_count": 198,
+    "is_new": false,
     "source": "streams",
     "source_position": 348
   },
@@ -5684,6 +6157,7 @@
     "url": "https://www.youtube.com/watch?v=a0IlwTlGzb8",
     "duration_min": 127.3,
     "view_count": 397,
+    "is_new": false,
     "source": "streams",
     "source_position": 349
   },
@@ -5696,6 +6170,7 @@
     "url": "https://www.youtube.com/watch?v=3XG_97UQzJc",
     "duration_min": 64.6,
     "view_count": 44,
+    "is_new": false,
     "source": "streams",
     "source_position": 350
   },
@@ -5708,6 +6183,7 @@
     "url": "https://www.youtube.com/watch?v=VhLT9RQBKY0",
     "duration_min": 0.8,
     "view_count": 44,
+    "is_new": false,
     "source": "streams",
     "source_position": 351
   },
@@ -5720,6 +6196,7 @@
     "url": "https://www.youtube.com/watch?v=xbDBXFBXzWE",
     "duration_min": 154.5,
     "view_count": 2100,
+    "is_new": false,
     "source": "streams",
     "source_position": 352
   },
@@ -5732,6 +6209,7 @@
     "url": "https://www.youtube.com/watch?v=j3PWLmt5eRk",
     "duration_min": 111.6,
     "view_count": 107,
+    "is_new": false,
     "source": "streams",
     "source_position": 353
   },
@@ -5744,6 +6222,7 @@
     "url": "https://www.youtube.com/watch?v=lr9GOLQAYyU",
     "duration_min": 74.6,
     "view_count": 254,
+    "is_new": false,
     "source": "streams",
     "source_position": 354
   },
@@ -5756,6 +6235,7 @@
     "url": "https://www.youtube.com/watch?v=m6lbFZHTHCU",
     "duration_min": 102.3,
     "view_count": 272,
+    "is_new": false,
     "source": "streams",
     "source_position": 355
   },
@@ -5768,6 +6248,7 @@
     "url": "https://www.youtube.com/watch?v=qs-YnFL_vFA",
     "duration_min": 131.1,
     "view_count": 295,
+    "is_new": false,
     "source": "streams",
     "source_position": 356
   },
@@ -5780,6 +6261,7 @@
     "url": "https://www.youtube.com/watch?v=3cSDLKHnJYw",
     "duration_min": 103.5,
     "view_count": 196,
+    "is_new": false,
     "source": "streams",
     "source_position": 357
   },
@@ -5792,6 +6274,7 @@
     "url": "https://www.youtube.com/watch?v=yYfdqm4j0F0",
     "duration_min": 91.5,
     "view_count": 83,
+    "is_new": false,
     "source": "streams",
     "source_position": 358
   },
@@ -5804,6 +6287,7 @@
     "url": "https://www.youtube.com/watch?v=x2rxjq4-7d0",
     "duration_min": 70.3,
     "view_count": 164,
+    "is_new": false,
     "source": "streams",
     "source_position": 359
   },
@@ -5816,6 +6300,7 @@
     "url": "https://www.youtube.com/watch?v=pQZm7EtnAT4",
     "duration_min": 80.3,
     "view_count": 170,
+    "is_new": false,
     "source": "streams",
     "source_position": 360
   },
@@ -5828,6 +6313,7 @@
     "url": "https://www.youtube.com/watch?v=42Ch0hQkVjQ",
     "duration_min": 1.0,
     "view_count": 92,
+    "is_new": false,
     "source": "videos",
     "source_position": 126
   },
@@ -5840,6 +6326,7 @@
     "url": "https://www.youtube.com/watch?v=coWBbQ6NM8M",
     "duration_min": 2.6,
     "view_count": 114,
+    "is_new": false,
     "source": "videos",
     "source_position": 127
   },
@@ -5852,6 +6339,7 @@
     "url": "https://www.youtube.com/watch?v=PRZOdFwtayA",
     "duration_min": 6.7,
     "view_count": 2500,
+    "is_new": false,
     "source": "videos",
     "source_position": 128
   }

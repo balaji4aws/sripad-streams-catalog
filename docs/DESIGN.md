@@ -164,6 +164,22 @@ view count from the channel's Streams tab. Saves the result to `data/raw_playlis
   requests to this channel's page as suspected bot traffic. Borrowing the browser's existing
   YouTube login, entirely on the local machine, avoids that block. Nothing is uploaded or sent
   anywhere beyond the normal request to YouTube itself.
+- **It snapshots "what was already known" before overwriting the playlist with this run's
+  result.** `snapshot_known_video_ids()` reads whatever `data/raw_playlist.json` currently
+  exists on disk — the *previous* scan's output, still sitting there because nothing has
+  overwritten it yet — and writes its video IDs to `data/known_video_ids.json`, before the new
+  fetch replaces that file. This is what makes the "new since last refresh" badge on the search
+  page (section 4.4) reproducible: `categorize.py` reads that file as an ordinary, fixed input,
+  never as a reference to "whatever commit happened to be previous" at the moment the pipeline
+  runs. A `git show`-based comparison would work on the day of a refresh but silently drift the
+  next time the pipeline is rebuilt after some unrelated commit lands — exactly the kind of
+  hidden, non-reproducible input section 8 already warns against for `datetime.now()`. Captured
+  here, by the one step already allowed to touch the network and the filesystem's previous
+  state, `data/known_video_ids.json` becomes a static file for every step after it: re-running
+  `categorize.py` and `build_sequences.py` any number of times against the same
+  `raw_playlist.json` and the same `known_video_ids.json` always marks the same videos "new."
+  On a first-ever run, with no previous `raw_playlist.json` to read, it writes an empty array —
+  correctly marking every video "new," since there is genuinely nothing to compare against yet.
 
 ### 4.2 `src/categorize.py` — Step 2: sorting videos into series, working out dates
 
@@ -303,7 +319,10 @@ video in the catalog a real date.
 #### 4.2.5 What this step writes out
 
 - `streams_master.csv` / `.json` — the full list of 342 videos, each with its series, resolved
-  date, video link, duration, and view count.
+  date, video link, duration, and view count. Each row also carries `is_new`: whether this
+  video's ID was absent from `data/known_video_ids.json`, the snapshot `fetch.py` wrote of the
+  previous scan (see section 4.1) — "new" here means newly found by this tool, not newly
+  uploaded by the channel, and it says nothing about upload date or view-count growth.
 - `streams_by_category.json` — the same videos, grouped by series.
 - `by_category/*.csv` — one small file per series (useful if someone wants just one series'
   video list without opening the full catalog).
@@ -354,6 +373,16 @@ sequence carries its display label (for example, "Satyatma Sandhya (Kannada)"), 
 of videos, and a pre-built list of searchable words drawn from its own title text and series
 name — this pre-built word list is what makes the search page's search instant, with no work
 needed at search time beyond comparing words that are already sitting in the file.
+
+Each sequence also carries `total_views`: the sum of `view_count` across its own videos, computed
+once here from the same `ordered` list the `videos` array is built from, so the two can never
+drift apart. This is the same per-category summation pattern `topicTotals()` in `search.js` uses
+for video counts, just applied to one sequence's views instead of a whole category's count. It is
+a plain integer sitting beside `count` in the file the page already downloads — `search.js` reads
+it directly to rank multi-sequence results (section 4.4); nothing needs to re-sum per-video view
+counts at search time. Each video object also carries `view_count` itself (used to render the
+column in every row) and `is_new` (copied straight through from `streams_master.json`, unchanged,
+exactly the way `view_count` already was — see section 4.4 for how the page uses it).
 
 ### 4.4 `search.html` and `search.js` — Step 4: the search page
 
@@ -471,6 +500,92 @@ name and its total video count across all of that series' languages (for example
 series' name and runs the search immediately — the searcher can then type more into the box (for
 example, adding "kannada") to narrow the results further, without starting from scratch.
 
+**View counts, and ranking multi-sequence results by them.** Every row in a result table shows its
+video's view count, right-aligned next to the duration, formatted with thousands separators
+(`12,500` rather than `12500`) so it reads at a glance the same way the duration column already
+does. When a search matches more than one sequence, the sequences are sorted by `total_views`
+(section 4.3), descending, before rendering — `searchGroups()` runs this sort as a second, separate
+step strictly after the existing AND-across-words `.filter()` has already decided the match set, so
+sorting can only reorder an already-settled set of results, never change which sequences are in it.
+That is also why a single-match search is unaffected: sorting a one-element array is a no-op by
+definition, not a special case that needed its own guard. The maintainer chose raw total views over
+a recency-weighted score explicitly, so there is no decay formula, upload date, or "views per day"
+anywhere in this — just the plain sum from section 4.3 and a plain descending sort. Ties are left to
+`Array.prototype.sort`'s stability, which keeps `build_groups()`'s own largest-count-first,
+then-alphabetical order for anything that ties on views, rather than inventing a new tiebreaker.
+
+**The "New" badge.** A video is "new" if the current scan found it and the previous scan didn't —
+not if the channel uploaded it recently, and not based on today's date. This distinction matters
+because the tool is sometimes run against a backlog of videos the channel posted long ago but this
+catalogue hadn't indexed yet; "new to this tool" and "new on the channel" are different facts, and
+only the first one is knowable from the data this project has. The badge itself is a small,
+bordered "New" span appended to the title cell of just that video's row — not a new column (most
+rows will never carry it, so a whole column would waste width on every row for one that is usually
+blank, which cuts directly against the mobile-width constraints below) and not a mark on the whole
+sequence (an old, 100-session series that just gained one new session should flag that one row, not
+relabel years of old sessions as new). See section 4.1 for how `is_new` is computed in a way that
+stays reproducible — the harder design problem this feature actually posed.
+
+**A shareable `?q=` link.** Opening `search.html?q=sumadhwavijaya` pre-fills the search box with
+"sumadhwavijaya" and runs that search immediately on load, rendering the same full page (search
+box, topic buttons, results) a person would see typing it by hand — never a stripped-down,
+single-result view. A query-string parameter was chosen over a hash-based route
+(`#/search/<term>`) because there is nothing else on this page to route to besides one search box;
+a hash scheme would add `history.pushState` machinery for no capability this page needs, which cuts
+against this project's explicit "no framework, no build step" goal (section 2.2). Reading it costs
+one `URLSearchParams(window.location.search).get('q')` call before the existing load-then-render
+flow runs, which already re-renders once the catalogue arrives — so the only change is *what*
+pre-fills the box, not how loading or rendering work. A "Copy link to this search" button, styled
+like a topic box and hidden until there is a query with at least one match, builds the equivalent
+link back out of whatever is currently in the search box and writes it to the clipboard, announcing
+success or failure through the same `role="status" aria-live="polite"` idiom the result count
+already uses — so a screen reader user gets the same kind of feedback for this action as for every
+other state change on the page. The link is built from the live search box value, not captured at
+some earlier point, so a link shared today and opened after the catalogue's next refresh shows that
+refresh's current, correctly-ranked results for the same query, rather than a frozen snapshot of
+what the sharer originally saw.
+
+**Mobile-first layout.** The page's default styling — a fluid-width body, a full-width search
+box, a 16px input font (the minimum that avoids an unwanted auto-zoom on focus in mobile Safari
+and Chrome) — already worked reasonably at phone widths, but three concrete problems showed up on
+inspection at 375/390/414px:
+
+- **Topic buttons were under the 44px tap-target minimum.** `6px 10px` padding at 13px font came
+  to roughly 31px tall. The fix raises the padding to `12px 14px` and adds an explicit
+  `min-height: 44px` with `display: inline-flex; align-items: center` to keep the now-taller
+  button's text centered — a CSS-only change to the existing rule, with the font size itself left
+  untouched so the contrast measurement in section 7.4 for `.topic-box .n` stays valid.
+- **The results table had too little room for `Title`.** Five columns of mostly-fixed width
+  (`#`, `Date`, `Min`, and now `Views`) left a real title like "Sumadhwavijaya Marathi 21st Oct
+  2026" almost no space at 375px. Rather than hide a column — which would contradict the view-count
+  requirement that it show "on every video row," not conditionally by screen width — a `@media
+  (max-width: 480px)` rule restacks each row into a small two-line card: the title on its own line,
+  and `Date`/`Min`/`Views` each on their own line below it, labeled via a `data-label` attribute
+  (CSS cannot otherwise read a column's own header text to reuse it). The on-screen `<thead>` is
+  hidden at this width since the labels now say the same thing per-row, but the table's existing
+  visually-hidden `<caption>` still names the sequence for a screen reader, so nothing describing
+  the table is actually lost. 480px, not one of the three tested widths exactly, is a conventional,
+  slightly-generous phone breakpoint that covers all three with margin while leaving the existing
+  table layout at tablet width and up completely untouched.
+- **Forty-plus topic buttons pushed real results below the fold on a narrow screen.** Below a
+  480px-wide viewport, `renderTopics()` now shows only the top `TOPIC_PREVIEW_COUNT` (8) topics —
+  already in `topicTotals()`'s existing largest-first order, so this is a `slice()`, not a new sort
+  — plus a "Show all N topics" toggle button, styled identically to a topic box. `window.matchMedia`
+  is read fresh on every call rather than cached once, so resizing the window is picked up on the
+  next render with no separate `resize` listener needed, since `renderTopics()` already re-runs on
+  every search. The expanded state is a plain in-memory flag: it persists while typing (so "Show
+  all" does not need re-pressing after every keystroke) but resets on reload, since persisting a UI
+  preference across sessions is a different feature with its own storage questions this task did
+  not ask for. On a normal (non-narrow) screen, or a catalogue small enough that every topic
+  already fits under the preview count, this changes nothing — every topic renders directly, no
+  toggle appears, exactly as before this feature.
+
+Link text ("Copy link to this search"), the badge's `aria-label` ("New since the last refresh"),
+and the toggle's own visible label ("Show all N topics") all follow this page's existing
+accessibility pattern: real `<button>` elements, reachable and operable by keyboard, with either a
+sufficiently descriptive visible label or an explicit `aria-label` where the visible text alone
+would not say enough.
+
 ---
 
 ## 5. Architecture — how the pieces fit together
@@ -555,11 +670,12 @@ often as useful as fixing it:
   title for an existing series could theoretically still be missed or mis-matched. Adding a new
   series, or fixing a mismatch, means adding or adjusting one line in the rule list in
   `categorize.py`.
-- **The search page has no ranking beyond "matches every word."** All matching sequences are
-  shown; there's no attempt to guess which one the searcher most likely wants first. Given the
-  intentionally small number of matches per search this produces in practice, this has not been
-  a problem, but a future version could sort sequences by some notion of relevance if the
-  catalog grows large enough for that to matter.
+- **Multi-sequence results are ranked by total view count, raw and unweighted by recency** (see
+  section 4.4). This is a deliberate choice, not an oversight: the maintainer was asked directly
+  whether to weight older, long-standing popularity against newer uploads and chose the plain
+  sum. A sequence that is genuinely about to become popular but hasn't accumulated views yet will
+  rank below an older, already-popular one until its own view count catches up — an accepted
+  tradeoff of "no decay formula, no upload-date term," not a bug.
 
 ---
 
@@ -631,7 +747,19 @@ click handlers, that result rows come out in watch order, that links carry
 `rel="noopener noreferrer"`, that each table has a screen-reader description and `scope="col"`
 headers, that a hostile title is written as text rather than markup, and that a failed load explains
 how to fix it. The stub is deliberately dumb: if the page starts using a DOM method it does not
-implement, the test fails loudly rather than passing on a silent no-op.
+implement, the test fails loudly rather than passing on a silent no-op. It also stubs
+`window.location` (for the `?q=` deep link), `window.matchMedia` (for the narrow-viewport topic
+truncation), and `globalThis.navigator.clipboard` directly (the copy-link handler reads the real
+Node global, not the `window` stub, since `navigator` is never one of the parameters the inline
+script is run with) — each stub exists only because a corresponding feature now reads that global.
+
+`tests/browser_check.mjs`, the one suite that drives a real browser, is where the things a stub DOM
+cannot prove get checked: that the search box is actually pre-filled and a search actually runs when
+Chrome navigates straight to a `?q=...` URL, and that every `.topic-box` and the copy-link button
+measure at least 44×44px by real `getBoundingClientRect()` layout at 375px — a stylesheet can be
+read and still be wrong about what it produces once the cascade and box model are both involved,
+which is the same reasoning section 7.4 already gives for measuring contrast from computed styles
+rather than from the CSS source.
 
 `tests/browser_check.mjs` then loads the page into a real Chrome, which is the only way to check the
 things a stub cannot represent. It types into the search box and confirms the rendered results are

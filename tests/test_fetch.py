@@ -5,10 +5,13 @@ but merge_tabs() is pure, and it is where a mistake would quietly corrupt the
 whole catalogue by losing or double-counting videos.
 """
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
 from typing import Any
 
-from fetch import merge_tabs
+from fetch import merge_tabs, snapshot_known_video_ids
 
 
 def tab(*titles: str, epoch: int = 1000, channel: str = "Sripad K") -> dict[str, Any]:
@@ -68,6 +71,45 @@ class MergeTabsTests(unittest.TestCase):
         merged = merge_tabs({"streams": tab("a"), "videos": tab("b")})
         self.assertEqual(merged["channel"], "Sripad K")
         self.assertIn("channel_url", merged)
+
+
+class SnapshotKnownVideoIdsTests(unittest.TestCase):
+    """Captures "what was known before" from the file this run is about to replace."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp_path = Path(self._tmp.name)
+        self.addCleanup(self._tmp.cleanup)
+        self.out_path = self.tmp_path / "known_video_ids.json"
+
+    def test_no_previous_playlist_writes_an_empty_array(self):
+        """First run ever: nothing to compare against, so everything will be new."""
+        count = snapshot_known_video_ids(self.tmp_path / "absent.json", self.out_path)
+        self.assertEqual(count, 0)
+        self.assertEqual(json.loads(self.out_path.read_text(encoding="utf-8")), [])
+
+    def test_a_previous_playlist_writes_its_ids_sorted(self):
+        previous = self.tmp_path / "raw_playlist.json"
+        previous.write_text(json.dumps({"entries": [{"id": "c"}, {"id": "a"}, {"id": "b"}]}),
+                            encoding="utf-8")
+        count = snapshot_known_video_ids(previous, self.out_path)
+        self.assertEqual(count, 3)
+        self.assertEqual(json.loads(self.out_path.read_text(encoding="utf-8")), ["a", "b", "c"])
+
+    def test_a_corrupt_previous_playlist_writes_an_empty_array_rather_than_raising(self):
+        previous = self.tmp_path / "raw_playlist.json"
+        previous.write_text("{not json", encoding="utf-8")
+        count = snapshot_known_video_ids(previous, self.out_path)
+        self.assertEqual(count, 0)
+        self.assertEqual(json.loads(self.out_path.read_text(encoding="utf-8")), [])
+
+    def test_an_entry_missing_an_id_is_skipped_not_written_as_a_literal_none(self):
+        previous = self.tmp_path / "raw_playlist.json"
+        previous.write_text(json.dumps({"entries": [{"id": "a"}, {"title": "no id here"}]}),
+                            encoding="utf-8")
+        count = snapshot_known_video_ids(previous, self.out_path)
+        self.assertEqual(count, 1)
+        self.assertEqual(json.loads(self.out_path.read_text(encoding="utf-8")), ["a"])
 
 
 if __name__ == "__main__":
