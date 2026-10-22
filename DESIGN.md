@@ -134,7 +134,7 @@ sripad-streams-catalog/
     ├── streams_master.json       the same data as JSON
     ├── streams_by_category.json  the same videos, grouped by series
     ├── catalog_meta.json         when the channel was scanned, when the next scan is due, counts
-    ├── by_category/*.csv          one small CSV file per series (40 files)
+    ├── by_category/*.csv          one small CSV file per series (48 files)
     ├── sequences.json             the final file — series split by language, with watch order.
     │                              This is the ONE file search.html actually loads.
     └── CATALOG.md                 a single, browsable Markdown version of the whole catalog
@@ -627,10 +627,10 @@ text" allowance applies (3:1 rather than 4.5:1), and computes the ratio from rel
 Elements that are visually hidden — the screen-reader table captions — are skipped by their measured
 box size rather than by name, so a future hidden element is handled without touching the check.
 
-At the time of writing this measures 434 text-bearing elements, collapsing to 18 distinct
+At the time of writing this measures 449 text-bearing elements, collapsing to 19 distinct
 colour/size/weight pairs, and every one clears its AA threshold. The tightest is the video count
 inside a topic button at 5.05:1 against the button's own `#f7f7f7` fill, comfortably above the 4.5:1
-it needs. Fifteen of the eighteen also clear the stricter AAA threshold. The check fails the build if
+it needs. Fifteen of the nineteen also clear the stricter AAA threshold. The check fails the build if
 any pair drops below AA, so a future colour change cannot quietly regress this.
 
 ### 7.5 What is still not covered
