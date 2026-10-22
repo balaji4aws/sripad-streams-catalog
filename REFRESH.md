@@ -149,17 +149,17 @@ rules; `search.html` holds only rendering. `DESIGN.md` explains why each of them
 does — read the relevant section before changing behaviour, because most of the odd-looking rules
 exist to handle a specific real title.
 
-**Known-good numbers**, as of the 2026-10-11 scan of both tabs. The same counts are
+**Known-good numbers**, as of the 2026-10-22 scan of both tabs. The same counts are
 asserted by `BASELINE` at the top of `tests/test_pipeline.py` — when the channel gains
 videos those tests will fail on purpose, and both places should be updated together — useful as a baseline for "did this change more
 than I expected":
 
 | | |
 |---|---|
-| Videos | 485 (357 from /streams, 128 from /videos) |
+| Videos | 488 (360 from /streams, 128 from /videos) |
 | Categories | 41 |
 | Sequences | 56 (42 with 2+ videos) |
-| Date range | 2015-03-30 to 2026-10-10 |
+| Date range | 2015-03-30 to 2026-10-21 |
 | Unresolved dates | 0 |
 | Month-precision dates | 3 |
 | Uncategorized | 1 |
