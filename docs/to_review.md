@@ -61,15 +61,72 @@ whole catalogue's actual search-word index:
   of the same root cause, arguably more defensible since "sandhya" genuinely is shared across several
   real series.
 
-**Open question:** the current length-scaled threshold (0 edits under 5 letters, 1 edit at 5-6, 2 edits
-at 7+) was validated against isolated pairs mined from the catalogue's own titles, and passed that
-validation — but real multi-syllable Sanskrit/Kannada/Marathi compound words seem to need a tighter or
-differently-shaped rule (e.g. scaling tolerance by distance as a *fraction* of word length rather than
-a flat step function, or requiring the first few characters to match before allowing any fuzzy
-tolerance at all, which would fix the shared-prefix false positives while probably still missing
-"bhagwat"). This is a real tuning tradeoff — tightening it fixes the false positives above but may
-lose genuine catches like `sumadwavijay`/`sumadhvavijaya`, which do work today. Needs a decision on
-which failure mode matters more (showing too much, or showing nothing) before re-tuning, rather than
-an autonomous re-guess at new numbers.
+**Resolution:** fixed in `search.js` per `.agents/tasks/fuzzy-fix-design.md` (approved design,
+implemented and verified — `make check` and `make test-browser` both pass against the shipped
+diff). The false negative and the two false positives split into three separately-decided parts:
 
-**Status:** open
+- **`"bhagwat saroddara"` (false negative): fixed.** `fuzzyThreshold` gained a third band (9+
+  letters tolerate 3 edits, up from 2), and the threshold is now looked up from whichever of the
+  two words being compared is longer, not from the query word's own length. `"bhagwat"` saroddara`
+  now returns exactly `Bhagavata Saroddhara (Kannada)` (1 result), confirmed against the real
+  `output/sequences.json`.
+- **`"sripadraja"` (false positive): fixed.** The bidirectional substring check gained a one-way
+  coverage floor (`SUBSTRING_COVERAGE_FLOOR = 0.4`): when the sequence's word is the short side
+  found as a literal substring inside a much longer query word, it must now cover at least 40% of
+  the query word's length to count as a hit. This removes the 8 sequences that only matched because
+  the 3-letter word "sri" sat as a prefix inside "sripadraja" (ratio 0.30). `"sripadraja"` now
+  returns exactly the two real Sripadaraja/Satyabhinava Teertha sequences (Kannada and Marathi).
+- **`"mangalastaka"` (false positive): decided: accepted as working-as-intended, not fixed.** The
+  bare root "mangala" covers `7/12 = 0.583` of "mangalastaka" — *above* the 0.4 floor that fixed
+  `"sripadraja"`, so the same mechanism cannot reject it: `"sandhya"`/`"sandhyavandana"`, a case
+  that must keep matching, sits at a *lower* ratio (0.50), so any floor loose enough to keep that
+  case also keeps this one. Two other mechanisms (corpus-wide document frequency; a
+  remainder/suffix-shape heuristic) were considered and rejected — the first requires `wordHit` to
+  see the whole word index rather than one sequence's words, a materially bigger change than this
+  fix's scope; the second has no clean, testable rule that tells "mangalastaka"'s leftover
+  "staka" apart from "sandhyavandana"'s leftover "vandana." `"mangalastaka"` alone continues to
+  return all 12 sequences sharing the "mangala" root, pinned by a regression test
+  (`tests/search_logic.test.mjs`, "ISSUE 2b ACCEPTED") so a future change that silently narrows or
+  widens this set gets noticed. This matches the project's existing "typing more narrows it down"
+  search philosophy: the broader result set for a single shared-root word is accepted, not a bug.
+- **New, fourth part — accepted tradeoff of the `bhagwat` fix.** The new 9+-letter/3-edit band
+  also introduces four new cross-sequence collisions, found by sweeping the whole catalogue rather
+  than just the three named queries: `vighnesha`/`ganesha`, `parayana`/`pranayama`,
+  `taratamya`/`mahatmya`, `panchanga`/`panchami`. **Decided: accepted as a tradeoff of fixing
+  "bhagwat saroddara."** All four pairs are numerically identical to `bhagwat`/`bhagavata` on edit
+  distance (3), shorter length, longer length, and the distance-to-longer-length ratio (0.333) —
+  proven by direct calculation, not assumed — so no rule expressed purely as a function of length
+  and edit distance can admit the wanted pair while rejecting these four. A common-prefix-length
+  gate was also checked and rejected: `panchanga`/`panchami` shares a *longer* prefix (6 characters)
+  than `bhagwat`/`bhagavata` does (4), so that gate would reject the pair the fix needs and keep
+  the ones it doesn't. All four are pinned by regression tests (`tests/search_logic.test.mjs`,
+  the four "ACCEPTED TRADEOFF" blocks) so a future contributor who notices one of these results
+  does not reopen this investigation from zero. Typing a second, narrowing word still excludes the
+  unrelated match (e.g. `"vighnesha sandhi"` returns only the two real Vighnesha Sandhi sequences).
+
+A secondary, incidental effect was also found and confirmed as correct, not a regression:
+`"sandhyavandan"` alone drops from 11 results to 9. The two removed matches came only from the
+literal token `"and"` (tokenized from an `&` in two titles) sitting inside `"sandhyavandan"` at
+ratio 0.23, below the new 0.4 floor — an accidental tokenization artifact, not a real content
+match, correctly removed by the same fix.
+
+**Status:** decided: fixed (bhagwat saroddara / sripadraja), decided: accepted as
+working-as-intended (mangalastaka), decided: accepted as a tradeoff of the bhagwat fix (the four
+new 9+/3-edit collisions). None of the four parts remain open.
+
+
+---
+
+## 2026-11-05 — Fuzzy search false negative/positives — resolved
+
+**Resolution:** the three issues from the entry above are now fixed in `search.js`. `bhagwat
+saroddara` (false negative) and `sripadraja` (false positive) are both corrected; `mangalastaka`
+(false positive) is unchanged by deliberate decision, as explained above. The new rule looks up the
+Levenshtein threshold from the longer of the two words being compared (not the query word alone)
+and adds a third 9+-letter band tolerating 3 edits, and adds a one-way substring coverage floor
+(`SUBSTRING_COVERAGE_FLOOR = 0.4`) so a short word found inside a much longer query word only
+counts as a hit if it covers at least 40% of that word's length. Verified with `make check` and
+`make test-browser` (both pass) against the real catalogue; see `.agents/tasks/before-after.md` for
+the exact before/after numbers. Committed in `40f17d3`.
+
+**Status:** decided: fixed
