@@ -391,30 +391,65 @@ Two kinds of word fall back to an exact match instead:
   match. They still match a word of the same length exactly, so a genuinely short search term
   finds its sequence rather than silently returning nothing.
 
-**A word that doesn't match as a substring gets one more try: a close spelling.** Titles on this
+The substring check above is deliberately loose in the direction of a short, specific *query*
+finding itself inside a longer or run-together *title* word — "kannada" matching
+"sandhyavandanakannada" is exactly the intended behavior, and a short query word is never made
+stricter here, by design: typing a short query and getting back many loosely related results is
+fine, because typing more narrows it down. The other direction needs one limit, though: when a
+long, specific-looking *query* word turns out to contain a much shorter sequence word as a
+literal substring, that short word must cover at least 40% of the query word's length to count as
+a match. Without this, a short, common devotional root that happens to sit as a literal prefix of
+an unrelated long word — "sri" inside "sripadraja," which is really a misspelling of
+"sripadaraja" and should be found through the fuzzy check below, not the substring check — would
+match every sequence that uses that root anywhere in its title, no matter how long or specific the
+typed query was. The floor only ever removes a match in this one direction; it never affects a
+query word matching as a substring of a longer title word, and it never affects a short query
+matching loosely, which stays exactly as loose as it always was.
+
+A word that doesn't match as a substring gets one more try: a close spelling. Titles on this
 channel are handwritten and transliterated inconsistently — the same series title shows up as
 "Mangala" and "Managala," or "Moorthi" and "Moorti" — so after the substring check above fails,
-`wordHit` tries one more thing: is the typed word within a small number of single-character
-edits (insertions, deletions, substitutions — a count known as Levenshtein distance) of a word
-in the sequence's title? This is a fallback, not a replacement — it only runs when the substring
-check already found nothing, and it changes nothing about the substring or exact-match rules
-above it.
+`wordHit` tries one more thing: is the typed word within a small number of single-character edits
+(insertions, deletions, substitutions — a count known as Levenshtein distance) of a word in the
+sequence's title? This is a fallback, not a replacement — it only runs when the substring check
+already found nothing, and it changes nothing about the substring or exact-match rules above it.
 
-How many edits are "close enough" depends on the word's length, for the same reason short words
-are excluded from substring matching: a short word has too few characters for a loose tolerance
-to mean anything. Words under five letters get no fuzzy tolerance at all — the exact and
-substring rules above are still the only way to match them. Five- and six-letter words tolerate
-one edit. Seven letters and up tolerate two. This keeps the common single-typo cases (an extra
-or missing letter, a swapped pair) working while keeping unrelated short words — "karta" and
-"katha," both five letters, two edits apart — from matching each other.
+How many edits are "close enough" depends on length, for the same reason short words are excluded
+from substring matching: a short word has too few characters for a loose tolerance to mean
+anything. Words under five letters get no fuzzy tolerance at all — the exact and substring rules
+above are still the only way to match them. Five- and six-letter words tolerate one edit; seven
+and eight letters tolerate two; nine letters and up tolerate three. The threshold is read from
+whichever of the two words being compared is longer, not from the typed query word alone — a
+short misspelling of a long word (for example, the seven-letter "bhagwat" for the nine-letter
+"bhagavata," missing a whole syllable) needs the tolerance that word's real length earns, not the
+tolerance its shorter, misspelled form would get on its own. This keeps the common single-typo
+cases (an extra or missing letter, a swapped pair) working, extends the same idea to longer
+compound words that are missing more than a couple of letters, and still keeps unrelated short
+words — "karta" and "katha," both five letters, two edits apart — from matching each other, since
+neither reaches the length a looser band requires.
 
 This check only runs on plain Latin-letter words, on both sides of the comparison. A word
-containing Devanagari (or anything outside `a-z`) skips straight past the fuzzy check — exactly
-as it did before this fallback existed — because edit distance between different scripts, or
-between a word and its own transliteration, doesn't measure the thing this check is for.
-Devanagari titles still match exactly as they always have, through the exact and substring rules
-above; they simply don't get this additional fallback, since every real misspelling driving this
-rule has been an inconsistent Latin transliteration, not a Devanagari typo.
+containing Devanagari (or anything outside `a-z`) skips straight past the fuzzy check — exactly as
+it did before this fallback existed — because edit distance between different scripts, or between
+a word and its own transliteration, doesn't measure the thing this check is for. Devanagari titles
+still match exactly as they always have, through the exact and substring rules above; they simply
+don't get this additional fallback, since every real misspelling driving this rule has been an
+inconsistent Latin transliteration, not a Devanagari typo.
+
+Two tradeoffs of this design are accepted rather than fixed, and are pinned down by regression
+tests so a future change to these rules doesn't alter them unnoticed. First, a long query that
+shares only a common root word with several unrelated titles — "mangalastaka" and the bare root
+"mangala," which appears standalone in eleven unrelated sequences — still returns that broader set,
+because no coverage-floor value can separate it from "sandhyavandana"/"sandhya," a case that must
+keep matching: "mangala" covers a *larger* fraction of "mangalastaka" (58%) than "sandhya" covers
+of "sandhyavandana" (50%). Second, the new nine-letter-and-up fuzzy band that fixes
+"bhagwat"/"bhagavata" necessarily also matches four unrelated-word pairs at the same distance and
+length ("vighnesha"/"ganesha," "parayana"/"pranayama," "taratamya"/"mahatmya," and
+"panchanga"/"panchami") — proven unavoidable, not merely untuned, since all five pairs are
+numerically identical on edit distance, word length, and shared prefix. Both tradeoffs follow the
+same philosophy as the rest of this section: a broader single-word result set is acceptable,
+because typing more narrows it down (for example, "vighnesha sandhi" still returns only the two
+real Vighnesha Sandhi sequences).
 
 This changes what becomes *findable* as a search result. It does not change the result itself:
 `output/sequences.json` and every title in it are exactly what they always were, and this rule

@@ -87,11 +87,13 @@ test('isFuzzyEligible accepts only plain a-z words', () => {
   assert.equal(isFuzzyEligible('\u0938\u0902\u0927\u094d\u092f\u093e'), false); // Devanagari "sandhya"
 });
 
-test('fuzzyThreshold is disabled under 5 letters, 1 at 5-6, 2 at 7+', () => {
+test('fuzzyThreshold is disabled under 5 letters, 1 at 5-6, 2 at 7-8, 3 at 9+', () => {
   assert.equal(fuzzyThreshold(4), -1);
   assert.equal(fuzzyThreshold(5), 1);
   assert.equal(fuzzyThreshold(6), 1);
   assert.equal(fuzzyThreshold(7), 2);
+  assert.equal(fuzzyThreshold(8), 2);
+  assert.equal(fuzzyThreshold(9), 3);
 });
 
 test('wordHit fuzzy fallback catches real misspellings from this catalog', () => {
@@ -105,6 +107,44 @@ test('wordHit fuzzy fallback catches real misspellings from this catalog', () =>
   assert.equal(wordHit('navabrindavana', ['navavrindavana']), true);
   assert.equal(wordHit('sumadhawavijaya', ['sumadhwavijaya']), true);
   assert.equal(wordHit('charitra', ['charitre']), true);
+});
+
+test('wordHit fuzzy fallback catches a missing syllable in a long word', () => {
+  // "bhagwat" vs "bhagavata" - distance 3, only reachable because the threshold is now
+  // read from the longer word's length (9), not the query word's own length (7).
+  assert.equal(wordHit('bhagwat', ['bhagavata']), true);
+});
+
+test('the new 9+/3-edit band necessarily admits both the wanted and unwanted pairs at this length/distance', () => {
+  // bhagwat/bhagavata (the pair this band exists for) and vighnesha/ganesha (an accepted
+  // tradeoff - see DESIGN.md section 4.4) are both distance 3 at max length 9: numerically
+  // identical inputs to fuzzyThreshold. Any threshold that is purely a function of length
+  // necessarily treats them the same way. This test exists so that guarantee stays visible
+  // and intentional, not an unreviewed side effect.
+  assert.equal(levenshtein('bhagwat', 'bhagavata'), 3);
+  assert.equal(levenshtein('vighnesha', 'ganesha'), 3);
+  assert.equal(fuzzyThreshold(Math.max('bhagwat'.length, 'bhagavata'.length)), 3);
+  assert.equal(fuzzyThreshold(Math.max('vighnesha'.length, 'ganesha'.length)), 3);
+  assert.equal(wordHit('bhagwat', ['bhagavata']), true);
+  assert.equal(wordHit('vighnesha', ['ganesha']), true); // accepted tradeoff, not a bug
+});
+
+test('a long query word does not match on a short common root alone', () => {
+  // "sri" is a real 3-letter word in this catalog's own titles, but it must not make
+  // "sripadraja" (meant as a misspelling of "sripadaraja") match every sequence that happens
+  // to use "sri" anywhere - it covers only 30% of the query word's length.
+  assert.equal(wordHit('sripadraja', ['sri']), false);
+  // The real match still works, through the fuzzy fallback, not the substring check.
+  assert.equal(wordHit('sripadraja', ['sripadaraja']), true);
+});
+
+test('the substring coverage floor does not affect a short query matching loosely', () => {
+  // These must stay exactly as loose as before: a short, specific query matching inside a
+  // longer or run-together title word is unaffected by the new floor, which only applies to
+  // the opposite direction (a short sequence word found inside a long query word).
+  assert.equal(wordHit('sandhyavandana', ['sandhya', 'kannada']), true);
+  assert.equal(wordHit('kannada', ['sandhyavandanakannada']), true);
+  assert.equal(wordHit('mangala', ['mangalashtaka']), true);
 });
 
 test('wordHit fuzzy fallback never applies to numbers', () => {
@@ -237,5 +277,118 @@ test('real searches over the committed catalog', { skip: !existsSync(sequencesPa
     const summed = totals.reduce((sum, topic) => sum + topic.count, 0);
     const allVideos = groups.reduce((sum, group) => sum + group.count, 0);
     assert.equal(summed, allVideos);
+  });
+
+  // --- ISSUE 1 / ISSUE 2 fixes, verified against the real catalog ----------
+  //
+  // These pin down the three issues from docs/to_review.md's 2026-10-22 entry
+  // ("Fuzzy search: real-user role-play found a false negative and two false
+  // positives") by exact result set, not just "got something", against the
+  // real committed output/sequences.json.
+
+  await t.test('ISSUE 1 FIX: "bhagwat saroddara" finds the real Bhagavata Saroddhara series', () => {
+    const results = searchGroups(groups, 'bhagwat saroddara');
+    assert.deepEqual(results.map((g) => g.label), ['Bhagavata Saroddhara (Kannada)']);
+  });
+
+  await t.test('ISSUE 2a FIX: "sripadraja" finds only the real Sripadaraja sequences', () => {
+    const results = searchGroups(groups, 'sripadraja').map((g) => g.label).sort();
+    assert.deepEqual(results, [
+      'Sripadaraja/Satyabhinava Teertha (Kannada)',
+      'Sripadaraja/Satyabhinava Teertha (Marathi)'
+    ]);
+  });
+
+  await t.test('ISSUE 2b ACCEPTED: "mangalastaka" still returns its broader root-sharing set', () => {
+    // Not a regression target - this is the maintainer-accepted remaining behavior (see
+    // DESIGN.md section 4.4 and docs/to_review.md). The assertion exists so a future change
+    // to the substring or fuzzy rule that silently alters this count gets noticed and
+    // re-reviewed, not so this count is treated as something to keep narrowing.
+    const results = searchGroups(groups, 'mangalastaka');
+    assert.equal(results.length, 12);
+    assert.ok(results.some((g) => g.label === 'Mangalashtaka (Kannada, assumed)'));
+  });
+
+  await t.test('ACCEPTED TRADEOFF: new 9+/3-edit band also matches "vighnesha" to the unrelated "Ganesha Stotra"', () => {
+    const results = searchGroups(groups, 'vighnesha').map((g) => g.label).sort();
+    assert.deepEqual(results, [
+      'Ganesha Stotra (Marathi)',
+      'Vighnesha Sandhi (NKHK) (Kannada)',
+      'Vighnesha Sandhi (NKHK) (Marathi)'
+    ]);
+    // Typing more narrows it down, per the project's search philosophy: adding the second
+    // word excludes the unrelated match.
+    assert.deepEqual(
+      searchGroups(groups, 'vighnesha sandhi').map((g) => g.label).sort(),
+      ['Vighnesha Sandhi (NKHK) (Kannada)', 'Vighnesha Sandhi (NKHK) (Marathi)']
+    );
+  });
+
+  await t.test('ACCEPTED TRADEOFF: new 9+/3-edit band also matches "parayana" to the unrelated "pranayama"', () => {
+    const results = searchGroups(groups, 'parayana').map((g) => g.label).sort();
+    assert.deepEqual(results, [
+      'Dhyana & Anusandhana (NKHK) (Marathi)',
+      'SriRaghoottama Teertha (Kannada)'
+    ]);
+  });
+
+  await t.test('ACCEPTED TRADEOFF: new 9+/3-edit band also matches "taratamya" to the unrelated "Mahatmya"', () => {
+    const results = searchGroups(groups, 'taratamya').map((g) => g.label).sort();
+    assert.deepEqual(results, [
+      'Adhika Masa Mahatmya (Kannada)',
+      'Adhika Masa Mahatmya (Marathi)',
+      'Taratamya (NKHK) (Marathi)'
+    ]);
+  });
+
+  await t.test('ACCEPTED TRADEOFF: new 9+/3-edit band also matches "panchanga" to the unrelated "Panchami"', () => {
+    const results = searchGroups(groups, 'panchanga').map((g) => g.label).sort();
+    assert.deepEqual(results, [
+      'Panchanga Shravana (Kannada, assumed)',
+      'Rushi Panchami (Kannada, assumed)'
+    ]);
+  });
+
+  // The full 15-query role-play list from docs/to_review.md's 2026-10-22 entry, each
+  // asserted against its real, sane result set in the real catalog - not just "any result".
+  await t.test('the original 15-query role-play list resolves sanely against the real catalog', () => {
+    assert.deepEqual(searchGroups(groups, 'sumadwavijay').map((g) => g.label), ['Sumadhwavijaya (Marathi)']);
+    assert.deepEqual(searchGroups(groups, 'sumadhvavijaya').map((g) => g.label), ['Sumadhwavijaya (Marathi)']);
+    assert.deepEqual(searchGroups(groups, 'bhagwat saroddara').map((g) => g.label), ['Bhagavata Saroddhara (Kannada)']);
+    assert.deepEqual(searchGroups(groups, 'manimanjary').map((g) => g.label), ['Manimanjari (Kannada)']);
+    assert.deepEqual(searchGroups(groups, 'satyatama sandhya').map((g) => g.label).sort(), [
+      'Deva Pooja (NKHK) (Kannada)',
+      'Satyatma Sandhya (English)',
+      'Satyatma Sandhya (Kannada)',
+      'Satyatma Sandhya (Marathi)'
+    ]);
+    // Not one of the three named issues - a side effect of the coverage floor removing two
+    // results that matched only via the literal token "and" (from an "&" in the title)
+    // sitting inside "sandhyavandan" at ratio 0.23, below the 0.4 floor. See DESIGN.md
+    // section 4.4.
+    assert.equal(searchGroups(groups, 'sandhyavandan').length, 9);
+    assert.deepEqual(searchGroups(groups, 'pratha sankalpa').map((g) => g.label), ['Pratah Sankalpa Gadya (Kannada, assumed)']);
+    assert.deepEqual(searchGroups(groups, 'vignesh sandhi').map((g) => g.label).sort(), [
+      'Vighnesha Sandhi (NKHK) (Kannada)',
+      'Vighnesha Sandhi (NKHK) (Marathi)'
+    ]);
+    assert.deepEqual(searchGroups(groups, 'sri jayatirtha').map((g) => g.label), ['SriJayateertha Stuti (Kannada, assumed)']);
+    assert.deepEqual(searchGroups(groups, 'sripadraja').map((g) => g.label).sort(), [
+      'Sripadaraja/Satyabhinava Teertha (Kannada)',
+      'Sripadaraja/Satyabhinava Teertha (Marathi)'
+    ]);
+    assert.deepEqual(searchGroups(groups, 'narasimha stotra').map((g) => g.label), ['Narasimha Stuti/Stotra (Marathi)']);
+    assert.equal(searchGroups(groups, 'mangalastaka').length, 12); // accepted, see above
+    assert.deepEqual(searchGroups(groups, 'moorti stuti').map((g) => g.label).sort(), [
+      '28 Moorthi Stuti (NKHK) (Kannada)',
+      '28 Moorthi Stuti (NKHK) (Marathi)',
+      'NKHK Satsanga & Other Talks (Kannada)'
+    ]);
+    assert.deepEqual(searchGroups(groups, 'devpooja').map((g) => g.label).sort(), [
+      'Deva Pooja (NKHK) (Kannada)',
+      'Deva Pooja (NKHK) (Marathi)',
+      'Satyatma Sandhya (Kannada)'
+    ]);
+    assert.deepEqual(searchGroups(groups, 'ekadasi katha').map((g) => g.label), ['Ekadashi Katha (Marathi)']);
   });
 });

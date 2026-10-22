@@ -29,6 +29,16 @@
   // mean anything other than "matches a lot of unrelated words."
   const FUZZY_MIN_LENGTH = 5;
 
+  // In the bidirectional substring check, when the SEQUENCE's word is the
+  // shorter side and is being looked up as a literal substring of a much
+  // longer query word, it must cover at least this fraction of the query
+  // word's length to count as a hit. Without this floor, any short, common
+  // root word (e.g. "sri") that happens to sit as a literal prefix of an
+  // unrelated long query word matches every sequence that uses that root
+  // anywhere, defeating the point of typing a longer, more specific query.
+  // See DESIGN.md section 4.4.
+  const SUBSTRING_COVERAGE_FLOOR = 0.4;
+
   /**
    * Split text into lowercase words.
    *
@@ -86,13 +96,14 @@
    * How many edits are tolerated for a word of this length. Below
    * FUZZY_MIN_LENGTH fuzzy matching is off entirely (returns -1, which no
    * real distance can be less than or equal to). 5-6 letters tolerate one
-   * edit; 7 and up tolerate two. See DESIGN.md section 4.4 for why these
-   * specific cutoffs.
+   * edit; 7-8 letters tolerate two; 9 and up tolerate three. See DESIGN.md
+   * section 4.4 for why these specific cutoffs.
    */
   function fuzzyThreshold(wordLength) {
     if (wordLength < FUZZY_MIN_LENGTH) return -1; // never matches: disabled
     if (wordLength <= 6) return 1;
-    return 2;
+    if (wordLength <= 8) return 2;
+    return 3;
   }
 
   /**
@@ -101,7 +112,13 @@
    * Longer words use a bidirectional substring match, so "sandhyavandana"
    * finds a sequence whose titles only ever say "sandhya", and "kannada"
    * matches a title that ran it onto an adjacent word with no space
-   * ("Sandhyavandanakannada").
+   * ("Sandhyavandanakannada"). In the direction where the sequence's word is
+   * the short side being found inside a longer query word, that short word
+   * must cover at least SUBSTRING_COVERAGE_FLOOR of the query word's length -
+   * otherwise a short, common root (e.g. "sri") would match every sequence
+   * that uses it anywhere, no matter how long and specific the typed query
+   * was. The other direction (a short query found inside a longer or
+   * run-together title word) has no such floor, at any ratio.
    *
    * Two kinds of word fall back to an exact match instead:
    *  - Numbers, e.g. "28" from "28 Moorthi Stuti". Substring matching would
@@ -115,6 +132,10 @@
    * (small Levenshtein distance) of a word in the sequence? This never runs
    * for numbers or short words - those already returned above - and never
    * changes any title's spelling, only whether a sequence counts as a match.
+   * The tolerance is read from whichever of the two words being compared is
+   * longer, not from the query word alone, so a short misspelling of a much
+   * longer word (e.g. "bhagwat" for "bhagavata") gets the tolerance that
+   * longer word's real length earns.
    */
   function wordHit(queryWord, sequenceWords) {
     if (isNumeric(queryWord) || queryWord.length < MIN_SUBSTRING_LENGTH) {
@@ -122,14 +143,19 @@
     }
     const substringHit = sequenceWords.some(function (word) {
       if (word.length < MIN_SUBSTRING_LENGTH) return false;
-      return word.indexOf(queryWord) !== -1 || queryWord.indexOf(word) !== -1;
+      if (word.indexOf(queryWord) !== -1) return true;
+      if (queryWord.indexOf(word) !== -1) {
+        return word.length / queryWord.length >= SUBSTRING_COVERAGE_FLOOR;
+      }
+      return false;
     });
     if (substringHit) return true;
     if (!isFuzzyEligible(queryWord)) return false;
-    const threshold = fuzzyThreshold(queryWord.length);
-    if (threshold < 0) return false;
+    if (fuzzyThreshold(queryWord.length) < 0) return false;
     return sequenceWords.some(function (word) {
-      return isFuzzyEligible(word) && levenshtein(queryWord, word) <= threshold;
+      if (!isFuzzyEligible(word)) return false;
+      const threshold = fuzzyThreshold(Math.max(queryWord.length, word.length));
+      return levenshtein(queryWord, word) <= threshold;
     });
   }
 
