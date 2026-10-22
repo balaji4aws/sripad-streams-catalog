@@ -24,6 +24,11 @@
   // everything and narrows nothing down.
   const MIN_SUBSTRING_LENGTH = 3;
 
+  // A word shorter than this never goes through fuzzy matching at all, same
+  // reasoning as MIN_SUBSTRING_LENGTH: too short for an edit-distance check to
+  // mean anything other than "matches a lot of unrelated words."
+  const FUZZY_MIN_LENGTH = 5;
+
   /**
    * Split text into lowercase words.
    *
@@ -42,6 +47,55 @@
   }
 
   /**
+   * Plain-ASCII-letters check, used to scope fuzzy matching to Latin script.
+   * See the "A word that doesn't match as a substring..." passage in
+   * DESIGN.md section 4.4 for why cross-script edit distance is skipped.
+   */
+  function isFuzzyEligible(word) {
+    return /^[a-z]+$/.test(word);
+  }
+
+  /**
+   * How many single-character edits (insert, delete, substitute) turn `a`
+   * into `b`. Classic Levenshtein, iterative, two rows of O(n) space - no
+   * recursion, no library, nothing beyond what this file already does by
+   * hand for tokenizing.
+   */
+  function levenshtein(a, b) {
+    if (a === b) return 0;
+    if (a.length === 0) return b.length;
+    if (b.length === 0) return a.length;
+    let prevRow = [];
+    for (let j = 0; j <= b.length; j++) prevRow.push(j);
+    for (let i = 1; i <= a.length; i++) {
+      const currentRow = [i];
+      for (let j = 1; j <= b.length; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        currentRow.push(Math.min(
+          prevRow[j] + 1,        // deletion
+          currentRow[j - 1] + 1, // insertion
+          prevRow[j - 1] + cost  // substitution
+        ));
+      }
+      prevRow = currentRow;
+    }
+    return prevRow[b.length];
+  }
+
+  /**
+   * How many edits are tolerated for a word of this length. Below
+   * FUZZY_MIN_LENGTH fuzzy matching is off entirely (returns -1, which no
+   * real distance can be less than or equal to). 5-6 letters tolerate one
+   * edit; 7 and up tolerate two. See DESIGN.md section 4.4 for why these
+   * specific cutoffs.
+   */
+  function fuzzyThreshold(wordLength) {
+    if (wordLength < FUZZY_MIN_LENGTH) return -1; // never matches: disabled
+    if (wordLength <= 6) return 1;
+    return 2;
+  }
+
+  /**
    * Does `queryWord` meaningfully appear in a sequence's word list?
    *
    * Longer words use a bidirectional substring match, so "sandhyavandana"
@@ -55,14 +109,27 @@
    *  - Words shorter than MIN_SUBSTRING_LENGTH, which are too short to narrow
    *    anything down as a substring. Matching them exactly means a genuinely
    *    short search term still finds its sequence instead of returning nothing.
+   *
+   * If neither the exact nor the substring check finds anything, a third
+   * fallback is tried: is the query word a close Latin-letter misspelling
+   * (small Levenshtein distance) of a word in the sequence? This never runs
+   * for numbers or short words - those already returned above - and never
+   * changes any title's spelling, only whether a sequence counts as a match.
    */
   function wordHit(queryWord, sequenceWords) {
     if (isNumeric(queryWord) || queryWord.length < MIN_SUBSTRING_LENGTH) {
       return sequenceWords.indexOf(queryWord) !== -1;
     }
-    return sequenceWords.some(function (word) {
+    const substringHit = sequenceWords.some(function (word) {
       if (word.length < MIN_SUBSTRING_LENGTH) return false;
       return word.indexOf(queryWord) !== -1 || queryWord.indexOf(word) !== -1;
+    });
+    if (substringHit) return true;
+    if (!isFuzzyEligible(queryWord)) return false;
+    const threshold = fuzzyThreshold(queryWord.length);
+    if (threshold < 0) return false;
+    return sequenceWords.some(function (word) {
+      return isFuzzyEligible(word) && levenshtein(queryWord, word) <= threshold;
     });
   }
 
@@ -105,8 +172,12 @@
 
   return {
     MIN_SUBSTRING_LENGTH: MIN_SUBSTRING_LENGTH,
+    FUZZY_MIN_LENGTH: FUZZY_MIN_LENGTH,
     tokenize: tokenize,
     isNumeric: isNumeric,
+    isFuzzyEligible: isFuzzyEligible,
+    levenshtein: levenshtein,
+    fuzzyThreshold: fuzzyThreshold,
     wordHit: wordHit,
     searchGroups: searchGroups,
     topicTotals: topicTotals

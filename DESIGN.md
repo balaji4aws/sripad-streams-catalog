@@ -389,6 +389,37 @@ Two kinds of word fall back to an exact match instead:
   match. They still match a word of the same length exactly, so a genuinely short search term
   finds its sequence rather than silently returning nothing.
 
+**A word that doesn't match as a substring gets one more try: a close spelling.** Titles on this
+channel are handwritten and transliterated inconsistently — the same series title shows up as
+"Mangala" and "Managala," or "Moorthi" and "Moorti" — so after the substring check above fails,
+`wordHit` tries one more thing: is the typed word within a small number of single-character
+edits (insertions, deletions, substitutions — a count known as Levenshtein distance) of a word
+in the sequence's title? This is a fallback, not a replacement — it only runs when the substring
+check already found nothing, and it changes nothing about the substring or exact-match rules
+above it.
+
+How many edits are "close enough" depends on the word's length, for the same reason short words
+are excluded from substring matching: a short word has too few characters for a loose tolerance
+to mean anything. Words under five letters get no fuzzy tolerance at all — the exact and
+substring rules above are still the only way to match them. Five- and six-letter words tolerate
+one edit. Seven letters and up tolerate two. This keeps the common single-typo cases (an extra
+or missing letter, a swapped pair) working while keeping unrelated short words — "karta" and
+"katha," both five letters, two edits apart — from matching each other.
+
+This check only runs on plain Latin-letter words, on both sides of the comparison. A word
+containing Devanagari (or anything outside `a-z`) skips straight past the fuzzy check — exactly
+as it did before this fallback existed — because edit distance between different scripts, or
+between a word and its own transliteration, doesn't measure the thing this check is for.
+Devanagari titles still match exactly as they always have, through the exact and substring rules
+above; they simply don't get this additional fallback, since every real misspelling driving this
+rule has been an inconsistent Latin transliteration, not a Devanagari typo.
+
+This changes what becomes *findable* as a search result. It does not change the result itself:
+`output/sequences.json` and every title in it are exactly what they always were, and this rule
+never writes to them, infers a spelling, or displays anything other than the sequence's actual
+recorded title. It is a second way to decide "does this typed word match this sequence," sitting
+next to the substring and exact rules, not a change to the data those rules are matching against.
+
 **Accessibility.** The topic boxes are real buttons rather than clickable boxes, so they can be
 reached and activated from the keyboard and are announced as controls by a screen reader. The
 search field has a visible label, the result count is announced as it changes, each result table

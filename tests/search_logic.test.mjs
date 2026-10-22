@@ -18,7 +18,7 @@ import test from 'node:test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const { tokenize, isNumeric, wordHit, searchGroups, topicTotals } =
+const { tokenize, isNumeric, wordHit, searchGroups, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
   require(join(repoRoot, 'search.js'));
 
 /** A minimal sequence, so each test only states what it cares about. */
@@ -72,6 +72,79 @@ test('one and two letter words in the sequence are not used as substrings', () =
   // Three letters and up are used, which is deliberate: matching is loose in
   // both directions so that partial and run-together spellings still work.
   assert.equal(wordHit('sandhyavandana', ['sandhya']), true);
+});
+
+test('levenshtein computes standard edit distance', () => {
+  assert.equal(levenshtein('kitten', 'sitting'), 3);
+  assert.equal(levenshtein('', 'abc'), 3);
+  assert.equal(levenshtein('abc', 'abc'), 0);
+});
+
+test('isFuzzyEligible accepts only plain a-z words', () => {
+  assert.equal(isFuzzyEligible('mangala'), true);
+  assert.equal(isFuzzyEligible('2026'), false);
+  assert.equal(isFuzzyEligible('day2'), false);
+  assert.equal(isFuzzyEligible('\u0938\u0902\u0927\u094d\u092f\u093e'), false); // Devanagari "sandhya"
+});
+
+test('fuzzyThreshold is disabled under 5 letters, 1 at 5-6, 2 at 7+', () => {
+  assert.equal(fuzzyThreshold(4), -1);
+  assert.equal(fuzzyThreshold(5), 1);
+  assert.equal(fuzzyThreshold(6), 1);
+  assert.equal(fuzzyThreshold(7), 2);
+});
+
+test('wordHit fuzzy fallback catches real misspellings from this catalog', () => {
+  // These pairs are pulled from output/sequences.json (see
+  // .agents/tasks/fuzzy-search-design.md section 1). None of them are
+  // substrings of each other, so before the fuzzy fallback existed wordHit
+  // returned false for every one of these - confirmed against the
+  // substring-only logic that is still the first branch of wordHit.
+  assert.equal(wordHit('managala', ['mangala']), true);
+  assert.equal(wordHit('moorthi', ['moorti']), true);
+  assert.equal(wordHit('navabrindavana', ['navavrindavana']), true);
+  assert.equal(wordHit('sumadhawavijaya', ['sumadhwavijaya']), true);
+  assert.equal(wordHit('charitra', ['charitre']), true);
+});
+
+test('wordHit fuzzy fallback never applies to numbers', () => {
+  // A pure number must still require an exact match - fuzzy must not let
+  // "2" match part of "2026", nor "3" match "2".
+  assert.equal(wordHit('2', ['2026', 'sandhya']), false);
+  assert.equal(wordHit('3', ['2', 'sandhya']), false);
+  assert.equal(wordHit('2', ['2', 'sandhya']), true);
+});
+
+test('wordHit fuzzy fallback never applies to one or two letter words', () => {
+  assert.equal(wordHit('om', ['am', 'stotra']), false);
+  assert.equal(wordHit('sa', ['sa', 'nd']), true);
+});
+
+test('wordHit fuzzy fallback does not turn unrelated short words into matches', () => {
+  // These pairs sit close in edit distance but are different words, not
+  // misspellings of each other. A threshold loose enough to match these
+  // would stop search from narrowing anything down - the same failure mode
+  // 1-2 letter substrings had before they were excluded.
+  assert.equal(wordHit('artha', ['karta']), false);
+  assert.equal(wordHit('artha', ['katha']), false);
+  assert.equal(wordHit('karta', ['sarga']), false);
+  assert.equal(wordHit('sandhi', ['sandya']), false);
+  assert.equal(wordHit('naham', ['sayam']), false);
+});
+
+test('wordHit fuzzy fallback is scoped to Latin script', () => {
+  const devanagariSandhya = '\u0938\u0902\u0927\u094d\u092f\u093e';
+  // A Devanagari word must not be fuzzy-compared against a Latin word, or
+  // against another Devanagari word - the fallback is Latin-only on both
+  // sides, so this always falls through to "no match" here.
+  assert.equal(wordHit('sandhya', [devanagariSandhya]), false);
+  assert.equal(wordHit(devanagariSandhya, ['sandhya']), false);
+});
+
+test('wordHit still prefers an exact substring hit over the fuzzy fallback', () => {
+  // "mangala" is a verbatim substring of "mangalashtaka", so that must win
+  // before fuzzy is ever considered, same as today.
+  assert.equal(wordHit('mangala', ['mangalashtaka']), true);
 });
 
 test('searchGroups requires every query word to match', () => {
@@ -145,6 +218,18 @@ test('real searches over the committed catalog', { skip: !existsSync(sequencesPa
 
   await t.test('nonsense returns nothing', () => {
     assert.deepEqual(searchGroups(groups, 'zzzqqq'), []);
+  });
+
+  await t.test('a misspelled query finds a real sequence via the fuzzy fallback', () => {
+    // "Navabrindavana Mahima (NKHK) (Kannada)" only ever spells it
+    // "navabrindavana" in its search words - no "navavrindavana" substring
+    // to fall back on - so typing the "navavrindavana" misspelling only
+    // resolves through the new fuzzy fallback, not the existing substring
+    // check.
+    const exact = searchGroups(groups, 'navabrindavana kannada');
+    const misspelled = searchGroups(groups, 'navavrindavana kannada');
+    assert.ok(exact.length > 0, 'expected the exact spelling to match something');
+    assert.deepEqual(misspelled.map((g) => g.label), exact.map((g) => g.label));
   });
 
   await t.test('every topic total is covered by the sequences it sums', () => {
