@@ -36,3 +36,40 @@ indefinitely? This is a judgment call about how much to ask of the channel, not 
 tooling can decide on its own.
 
 **Status:** open
+
+
+---
+
+## 2026-10-22 — Fuzzy search: real-user role-play found a false negative and two false positives
+
+**Finding:** after shipping Levenshtein fuzzy matching in `search.js` (commit `fe7a5b7`), I role-played
+15 realistic queries a real person might type from memory — phonetic simplifications, dropped
+aspiration ("pratha" for "pratah"), common transliteration swaps (w/v, tirtha/teertha) — against the
+live `searchGroups`/`sequences.json`, not synthetic test-only pairs. 7 of 8 plausible-misspelling
+queries worked as intended. Two problems surfaced that the shipped unit tests didn't catch, because
+those tests checked isolated word *pairs*, not the full cross-product of long words against the
+whole catalogue's actual search-word index:
+
+- **False negative on the largest series.** `"bhagwat saroddara"` (a very plausible casual spelling of
+  "Bhagavata Saroddhara," 113 videos, the channel's biggest series) returns **zero results**. "bhagwat"
+  to "bhagavata" exceeds even the 7+-letter/distance-2 tolerance.
+- **False positives on longer words sharing a common root/prefix.** `"sripadraja"` (meant to find one
+  series) returns **10 unrelated sequences**. `"mangalastaka"` returns **12** — a quarter of the
+  catalogue. Both share a common Sanskrit prefix ("sri-", "mangal-") with many unrelated series names;
+  the flat distance-2 tolerance at 7+ letters is too loose once a word's distinguishing part is a
+  common devotional root rather than a rare string. `"sandhyavandan"` (11 results) is a milder version
+  of the same root cause, arguably more defensible since "sandhya" genuinely is shared across several
+  real series.
+
+**Open question:** the current length-scaled threshold (0 edits under 5 letters, 1 edit at 5-6, 2 edits
+at 7+) was validated against isolated pairs mined from the catalogue's own titles, and passed that
+validation — but real multi-syllable Sanskrit/Kannada/Marathi compound words seem to need a tighter or
+differently-shaped rule (e.g. scaling tolerance by distance as a *fraction* of word length rather than
+a flat step function, or requiring the first few characters to match before allowing any fuzzy
+tolerance at all, which would fix the shared-prefix false positives while probably still missing
+"bhagwat"). This is a real tuning tradeoff — tightening it fixes the false positives above but may
+lose genuine catches like `sumadwavijay`/`sumadhvavijaya`, which do work today. Needs a decision on
+which failure mode matters more (showing too much, or showing nothing) before re-tuning, rather than
+an autonomous re-guess at new numbers.
+
+**Status:** open
