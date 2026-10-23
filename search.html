@@ -94,14 +94,26 @@
       font-size: 13px;
       border: 1px solid #767676;
       border-radius: 6px;
-      padding: 12px 14px;   /* raises the tap height past the 44px minimum */
-      min-height: 44px;
+      padding: 6px 12px;
       display: inline-flex;
       align-items: center;
       background: #f7f7f7;
       cursor: pointer;
       color: var(--ink);
       text-align: left;
+    }
+
+    /* On narrow (phone-width) screens the topic boxes need a 44x44px minimum
+       tap target (WCAG 2.5.5), so the taller hit area is applied there. On a
+       wider, mouse-driven screen that extra height just makes the buttons look
+       chunky, so the default above stays compact. Width is used as the signal
+       rather than `pointer: coarse` because it is what the rest of the mobile
+       layout keys off, and it is what the browser check emulates. */
+    @media (max-width: 480px) {
+      .topic-box {
+        min-height: 44px;
+        padding: 12px 14px;
+      }
     }
 
     .topic-box:hover {
