@@ -174,26 +174,26 @@ marks the same videos "new" every time. Don't delete it between refreshes, and d
 from some other source (like the currently-committed `raw_playlist.json`) — only `fetch.py` is
 supposed to write it, and only once per refresh.
 
-**Known-good numbers**, as of the 2026-11-22 scan of both tabs. The same counts are
+**Known-good numbers**, as of the 2026-12-03 scan of both tabs. The same counts are
 asserted by `BASELINE` at the top of `tests/test_pipeline.py` — when the channel gains
 videos those tests will fail on purpose, and both places should be updated together — useful as a baseline for "did this change more
 than I expected":
 
 | | |
 |---|---|
-| Videos | 499 (371 from /streams, 128 from /videos) |
+| Videos | 506 (373 from /streams, 133 from /videos) |
 | Categories | 41 |
 | Sequences | 56 (42 with 2+ videos) |
-| Date range | 2015-03-30 to 2026-11-19 |
+| Date range | 2015-03-30 to 2026-11-28 |
 | Unresolved dates | 0 |
 | Month-precision dates | 3 |
 | Uncategorized | 1 |
 | Videos with an assumed language | 99 — 98 "Kannada, assumed", 1 "Marathi, assumed" |
-| Largest series | Bhagavata Saroddhara, 113 videos, sessions 1-107 |
+| Largest series | Bhagavata Saroddhara, 118 videos, sessions 1-112 |
 | Sequences ordered by session number | 6 |
 | Sequences carrying a note | 16 |
 | Date/order disagreements | 20, all from typos in the source titles |
-| Videos marked "new" this scan | 6 (against `data/known_video_ids.json`'s 493-ID snapshot) |
+| Videos marked "new" this scan | 7 (against `data/known_video_ids.json`'s 499-ID snapshot) |
 
 "Videos marked new" is a property of *this refresh's* snapshot, not the catalogue itself — it
 will be a different number (and a different set of videos) every time, unlike the rows above it.

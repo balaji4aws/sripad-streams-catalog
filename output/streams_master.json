@@ -1,58 +1,136 @@
 [
   {
     "list_position": 1,
+    "date": "2026-11-28",
+    "category": "Bhagavata Saroddhara",
+    "title": "Day 112 Bhagavata Saroddhara -28/Nov/2026 - धर्मोपदेशप्रकरण ---by Sri Vijayananda",
+    "video_id": "TN-12l-uEw4",
+    "url": "https://www.youtube.com/watch?v=TN-12l-uEw4",
+    "duration_min": 55.8,
+    "view_count": 8,
+    "is_new": true,
+    "source": "videos",
+    "source_position": 1
+  },
+  {
+    "list_position": 2,
+    "date": "2026-11-24",
+    "category": "Sumadhwavijaya (Marathi)",
+    "title": "Sumadhwavijaya Marathi 24th Nov 2026 -7th Sarga mangala.",
+    "video_id": "h-60MYH48ec",
+    "url": "https://www.youtube.com/watch?v=h-60MYH48ec",
+    "duration_min": 58.9,
+    "view_count": 159,
+    "is_new": true,
+    "source": "streams",
+    "source_position": 1
+  },
+  {
+    "list_position": 3,
+    "date": "2026-11-22",
+    "category": "Sumadhwavijaya (Marathi)",
+    "title": "Sumadhwavijaya Marathi 22nd Nov 2026",
+    "video_id": "lvNbjgOyxLo",
+    "url": "https://www.youtube.com/watch?v=lvNbjgOyxLo",
+    "duration_min": 51.0,
+    "view_count": 188,
+    "is_new": true,
+    "source": "streams",
+    "source_position": 2
+  },
+  {
+    "list_position": 4,
+    "date": "2026-11-21",
+    "category": "Bhagavata Saroddhara",
+    "title": "Day 111 Bhagavata Saroddhara -21/Nov/2026 - धर्मोपदेशप्रकरण ---by Sri Vijayananda",
+    "video_id": "Kv-kAEXPGSc",
+    "url": "https://www.youtube.com/watch?v=Kv-kAEXPGSc",
+    "duration_min": 48.1,
+    "view_count": 3,
+    "is_new": true,
+    "source": "videos",
+    "source_position": 2
+  },
+  {
+    "list_position": 5,
     "date": "2026-11-19",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 19th Nov 2026",
     "video_id": "Lg9c4YTLMwc",
     "url": "https://www.youtube.com/watch?v=Lg9c4YTLMwc",
     "duration_min": 42.6,
-    "view_count": 127,
-    "is_new": true,
+    "view_count": 138,
+    "is_new": false,
     "source": "streams",
-    "source_position": 1
+    "source_position": 3
   },
   {
-    "list_position": 2,
+    "list_position": 6,
     "date": "2026-11-15",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 15th Nov 2026",
     "video_id": "ntm8c9TyJM4",
     "url": "https://www.youtube.com/watch?v=ntm8c9TyJM4",
     "duration_min": 49.2,
-    "view_count": 198,
-    "is_new": true,
+    "view_count": 201,
+    "is_new": false,
     "source": "streams",
-    "source_position": 2
+    "source_position": 4
   },
   {
-    "list_position": 3,
+    "list_position": 7,
     "date": "2026-11-14",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "Sandhya Shala Exam Prep 14th Nov2026",
     "video_id": "bhiL7uQp6y8",
     "url": "https://www.youtube.com/watch?v=bhiL7uQp6y8",
     "duration_min": 85.3,
-    "view_count": 528,
-    "is_new": true,
+    "view_count": 567,
+    "is_new": false,
     "source": "streams",
+    "source_position": 5
+  },
+  {
+    "list_position": 8,
+    "date": "2026-11-14",
+    "category": "Bhagavata Saroddhara",
+    "title": "Day 110 Bhagavata Saroddhara -14/Nov/2026 - धर्मोपदेशप्रकरण ---by Sri Vijayananda",
+    "video_id": "14qjDnwK9BU",
+    "url": "https://www.youtube.com/watch?v=14qjDnwK9BU",
+    "duration_min": 33.9,
+    "view_count": 1,
+    "is_new": true,
+    "source": "videos",
     "source_position": 3
   },
   {
-    "list_position": 4,
+    "list_position": 9,
     "date": "2026-11-12",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 12th Nov 2026",
     "video_id": "pinfZ682JVc",
     "url": "https://www.youtube.com/watch?v=pinfZ682JVc",
     "duration_min": 42.9,
-    "view_count": 783,
-    "is_new": true,
+    "view_count": 798,
+    "is_new": false,
     "source": "streams",
+    "source_position": 6
+  },
+  {
+    "list_position": 10,
+    "date": "2026-11-07",
+    "category": "Bhagavata Saroddhara",
+    "title": "Day 109 Bhagavata Saroddhara -7/Nov/2026 - धर्मोपदेशप्रकरण ---by Sri Vijayananda",
+    "video_id": "F7l3U7GRBb4",
+    "url": "https://www.youtube.com/watch?v=F7l3U7GRBb4",
+    "duration_min": 51.8,
+    "view_count": 2,
+    "is_new": true,
+    "source": "videos",
     "source_position": 4
   },
   {
-    "list_position": 5,
+    "list_position": 11,
     "date": "2026-11-06",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 6thNov 2026",
@@ -60,12 +138,12 @@
     "url": "https://www.youtube.com/watch?v=W5oRpzlcr-0",
     "duration_min": 32.7,
     "view_count": 136,
-    "is_new": true,
+    "is_new": false,
     "source": "streams",
-    "source_position": 5
+    "source_position": 7
   },
   {
-    "list_position": 6,
+    "list_position": 12,
     "date": "2026-11-03",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 3rd Nov 2026",
@@ -73,25 +151,38 @@
     "url": "https://www.youtube.com/watch?v=Llkls-J-CfU",
     "duration_min": 34.5,
     "view_count": 153,
-    "is_new": true,
+    "is_new": false,
     "source": "streams",
-    "source_position": 6
+    "source_position": 8
   },
   {
-    "list_position": 7,
+    "list_position": 13,
     "date": "2026-11-01",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "Sandhya Shala Sayam Sandhya Practicals 1st Nov 2026",
     "video_id": "BmO8V-AR59Y",
     "url": "https://www.youtube.com/watch?v=BmO8V-AR59Y",
     "duration_min": 113.8,
-    "view_count": 1600,
+    "view_count": 1700,
     "is_new": false,
     "source": "streams",
-    "source_position": 7
+    "source_position": 9
   },
   {
-    "list_position": 8,
+    "list_position": 14,
+    "date": "2026-10-31",
+    "category": "Bhagavata Saroddhara",
+    "title": "Day 108 Bhagavata Saroddhara -31/Oct/2026 - धर्मोपदेशप्रकरण ---by Sri Vijayananda",
+    "video_id": "vJMUclPrD4Y",
+    "url": "https://www.youtube.com/watch?v=vJMUclPrD4Y",
+    "duration_min": 45.3,
+    "view_count": 4,
+    "is_new": true,
+    "source": "videos",
+    "source_position": 5
+  },
+  {
+    "list_position": 15,
     "date": "2026-10-28",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 28th Oct 2026",
@@ -101,36 +192,36 @@
     "view_count": 119,
     "is_new": false,
     "source": "streams",
-    "source_position": 8
+    "source_position": 10
   },
   {
-    "list_position": 9,
+    "list_position": 16,
     "date": "2026-10-27",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 27th Oct 2026",
     "video_id": "1e4zuGlaRkI",
     "url": "https://www.youtube.com/watch?v=1e4zuGlaRkI",
     "duration_min": 32.8,
-    "view_count": 175,
+    "view_count": 177,
     "is_new": false,
     "source": "streams",
-    "source_position": 9
+    "source_position": 11
   },
   {
-    "list_position": 10,
+    "list_position": 17,
     "date": "2026-10-24",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "SandhyaShala 24th Oct 2026",
     "video_id": "lJw0pBVI7bM",
     "url": "https://www.youtube.com/watch?v=lJw0pBVI7bM",
     "duration_min": 86.4,
-    "view_count": 695,
+    "view_count": 705,
     "is_new": false,
     "source": "streams",
-    "source_position": 10
+    "source_position": 12
   },
   {
-    "list_position": 11,
+    "list_position": 18,
     "date": "2026-10-23",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 23rd Oct 2026",
@@ -140,10 +231,10 @@
     "view_count": 132,
     "is_new": false,
     "source": "streams",
-    "source_position": 11
+    "source_position": 13
   },
   {
-    "list_position": 12,
+    "list_position": 19,
     "date": "2026-10-21",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 21st Oct 2026",
@@ -153,23 +244,23 @@
     "view_count": 169,
     "is_new": false,
     "source": "streams",
-    "source_position": 12
+    "source_position": 14
   },
   {
-    "list_position": 13,
+    "list_position": 20,
     "date": "2026-10-21",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 21st Oct 2026",
     "video_id": "1bza0f00wMc",
     "url": "https://www.youtube.com/watch?v=1bza0f00wMc",
     "duration_min": 0.4,
-    "view_count": 30,
+    "view_count": 31,
     "is_new": false,
     "source": "streams",
-    "source_position": 13
+    "source_position": 15
   },
   {
-    "list_position": 14,
+    "list_position": 21,
     "date": "2026-10-11",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathu 11th Oct 2026",
@@ -179,23 +270,23 @@
     "view_count": 243,
     "is_new": false,
     "source": "streams",
-    "source_position": 14
+    "source_position": 16
   },
   {
-    "list_position": 15,
+    "list_position": 22,
     "date": "2026-10-10",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "Sandhya Shala Class 6 - 10Oct 2026",
     "video_id": "AHi1jQ4H6DM",
     "url": "https://www.youtube.com/watch?v=AHi1jQ4H6DM",
     "duration_min": 107.2,
-    "view_count": 704,
+    "view_count": 715,
     "is_new": false,
     "source": "streams",
-    "source_position": 15
+    "source_position": 17
   },
   {
-    "list_position": 16,
+    "list_position": 23,
     "date": "2026-10-09",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 9th Oct 2026",
@@ -205,10 +296,10 @@
     "view_count": 192,
     "is_new": false,
     "source": "streams",
-    "source_position": 16
+    "source_position": 18
   },
   {
-    "list_position": 17,
+    "list_position": 24,
     "date": "2026-10-04",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 4th Oct 2026",
@@ -218,36 +309,36 @@
     "view_count": 234,
     "is_new": false,
     "source": "streams",
-    "source_position": 17
+    "source_position": 19
   },
   {
-    "list_position": 18,
+    "list_position": 25,
     "date": "2026-10-03",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "SandhyaShala Class 5 / 3rd Oct 2026",
     "video_id": "QBGIIcs1fZ8",
     "url": "https://www.youtube.com/watch?v=QBGIIcs1fZ8",
     "duration_min": 104.1,
-    "view_count": 735,
+    "view_count": 745,
     "is_new": false,
     "source": "streams",
-    "source_position": 18
+    "source_position": 20
   },
   {
-    "list_position": 19,
+    "list_position": 26,
     "date": "2026-09-30",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 30th Sep 2026",
     "video_id": "vCcmKLGVgJI",
     "url": "https://www.youtube.com/watch?v=vCcmKLGVgJI",
     "duration_min": 23.4,
-    "view_count": 177,
+    "view_count": 178,
     "is_new": false,
     "source": "streams",
-    "source_position": 19
+    "source_position": 21
   },
   {
-    "list_position": 20,
+    "list_position": 27,
     "date": "2026-09-28",
     "category": "Mangalashtaka",
     "title": "mangalshtaka Day3 28 Sep 2026",
@@ -257,10 +348,10 @@
     "view_count": 204,
     "is_new": false,
     "source": "streams",
-    "source_position": 20
+    "source_position": 22
   },
   {
-    "list_position": 21,
+    "list_position": 28,
     "date": "2026-09-28",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 28thSep2026",
@@ -270,10 +361,10 @@
     "view_count": 226,
     "is_new": false,
     "source": "streams",
-    "source_position": 21
+    "source_position": 23
   },
   {
-    "list_position": 22,
+    "list_position": 29,
     "date": "2026-09-26",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "SandhyaShala Class 4 26th Sep 2026",
@@ -283,10 +374,10 @@
     "view_count": 5200,
     "is_new": false,
     "source": "streams",
-    "source_position": 22
+    "source_position": 24
   },
   {
-    "list_position": 23,
+    "list_position": 30,
     "date": "2026-09-25",
     "category": "Mangalashtaka",
     "title": "Mangalashtaka Day2 25Sep2026",
@@ -296,10 +387,10 @@
     "view_count": 251,
     "is_new": false,
     "source": "streams",
-    "source_position": 23
+    "source_position": 25
   },
   {
-    "list_position": 24,
+    "list_position": 31,
     "date": "2026-09-25",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 25Sep2026",
@@ -309,36 +400,36 @@
     "view_count": 283,
     "is_new": false,
     "source": "streams",
-    "source_position": 24
+    "source_position": 26
   },
   {
-    "list_position": 25,
+    "list_position": 32,
     "date": "2026-09-24",
     "category": "Mangalashtaka",
     "title": "Mangalashtaka Day1 24Sep2026",
     "video_id": "jvHyCly45F4",
     "url": "https://www.youtube.com/watch?v=jvHyCly45F4",
     "duration_min": 31.9,
-    "view_count": 662,
+    "view_count": 663,
     "is_new": false,
     "source": "streams",
-    "source_position": 25
+    "source_position": 27
   },
   {
-    "list_position": 26,
+    "list_position": 33,
     "date": "2026-09-23",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 23rd Sep 2026",
     "video_id": "BJdRN0FubC8",
     "url": "https://www.youtube.com/watch?v=BJdRN0FubC8",
     "duration_min": 35.3,
-    "view_count": 218,
+    "view_count": 219,
     "is_new": false,
     "source": "streams",
-    "source_position": 26
+    "source_position": 28
   },
   {
-    "list_position": 27,
+    "list_position": 34,
     "date": "2026-09-19",
     "category": "Bhagavata Saroddhara",
     "title": "Day 107 Bhagavata Saroddhara -19/Sept/2026 - धर्मोपदेशप्रकरण ---239_2--by Sri Vijayananda",
@@ -348,10 +439,10 @@
     "view_count": 27,
     "is_new": false,
     "source": "videos",
-    "source_position": 1
+    "source_position": 6
   },
   {
-    "list_position": 28,
+    "list_position": 35,
     "date": "2026-09-12",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "Sandhya Shala Class4 12th Sep2026",
@@ -361,10 +452,10 @@
     "view_count": 2800,
     "is_new": false,
     "source": "streams",
-    "source_position": 27
+    "source_position": 29
   },
   {
-    "list_position": 29,
+    "list_position": 36,
     "date": "2026-09-12",
     "category": "Bhagavata Saroddhara",
     "title": "Day 106 Bhagavata Saroddhara -12/Sept/2026 - धर्मोपदेशप्रकरण --238-239--by Sri Vijayananda",
@@ -374,10 +465,10 @@
     "view_count": 11,
     "is_new": false,
     "source": "videos",
-    "source_position": 2
+    "source_position": 7
   },
   {
-    "list_position": 30,
+    "list_position": 37,
     "date": "2026-09-11",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 11th Sep2026",
@@ -387,10 +478,10 @@
     "view_count": 237,
     "is_new": false,
     "source": "streams",
-    "source_position": 28
+    "source_position": 30
   },
   {
-    "list_position": 31,
+    "list_position": 38,
     "date": "2026-09-10",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 10th Sep2026",
@@ -400,23 +491,23 @@
     "view_count": 236,
     "is_new": false,
     "source": "streams",
-    "source_position": 29
+    "source_position": 31
   },
   {
-    "list_position": 32,
+    "list_position": 39,
     "date": "2026-09-09",
     "category": "Bhagavata Saroddhara",
     "title": "Day 105 Bhagavata Saroddhara -09/Sept/2026 - धर्मोपदेशप्रकरण - 236-237---by Sri Vijayananda",
     "video_id": "XTIJCZUX13A",
     "url": "https://www.youtube.com/watch?v=XTIJCZUX13A",
     "duration_min": 59.9,
-    "view_count": 11,
+    "view_count": 12,
     "is_new": false,
     "source": "videos",
-    "source_position": 3
+    "source_position": 8
   },
   {
-    "list_position": 33,
+    "list_position": 40,
     "date": "2026-09-06",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "Sandhya Shala Class3(slot2) 6th Sep2026",
@@ -426,10 +517,10 @@
     "view_count": 1600,
     "is_new": false,
     "source": "streams",
-    "source_position": 30
+    "source_position": 32
   },
   {
-    "list_position": 34,
+    "list_position": 41,
     "date": "2026-09-05",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "Sandhya Shala Class 3 (slot1) 5th Sep2026",
@@ -439,10 +530,10 @@
     "view_count": 2600,
     "is_new": false,
     "source": "streams",
-    "source_position": 31
+    "source_position": 33
   },
   {
-    "list_position": 35,
+    "list_position": 42,
     "date": "2026-09-03",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi - 3rd Sep2026",
@@ -452,10 +543,10 @@
     "view_count": 290,
     "is_new": false,
     "source": "streams",
-    "source_position": 32
+    "source_position": 34
   },
   {
-    "list_position": 36,
+    "list_position": 43,
     "date": "2026-08-28",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "Sandhya Shala Class 2 ( Repeat)- 28th Aug 2026",
@@ -465,10 +556,10 @@
     "view_count": 1600,
     "is_new": false,
     "source": "streams",
-    "source_position": 33
+    "source_position": 35
   },
   {
-    "list_position": 37,
+    "list_position": 44,
     "date": "2026-08-27",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "Sandhya Shala Class2 - 27th Aug 2026",
@@ -478,10 +569,10 @@
     "view_count": 7300,
     "is_new": false,
     "source": "streams",
-    "source_position": 34
+    "source_position": 36
   },
   {
-    "list_position": 38,
+    "list_position": 45,
     "date": "2026-08-26",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 26th Aug 2026",
@@ -491,10 +582,10 @@
     "view_count": 115,
     "is_new": false,
     "source": "streams",
-    "source_position": 35
+    "source_position": 37
   },
   {
-    "list_position": 39,
+    "list_position": 46,
     "date": "2026-08-25",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 25th Aug 2026",
@@ -504,10 +595,10 @@
     "view_count": 194,
     "is_new": false,
     "source": "streams",
-    "source_position": 36
+    "source_position": 38
   },
   {
-    "list_position": 40,
+    "list_position": 47,
     "date": "2026-08-24",
     "category": "Bhagavata Saroddhara",
     "title": "Day 104 Bhagavata Saroddhara -24/Aug/2026 - अध्यात्मप्रकरण - 234---by Sri Vijayananda",
@@ -517,10 +608,10 @@
     "view_count": 12,
     "is_new": false,
     "source": "videos",
-    "source_position": 4
+    "source_position": 9
   },
   {
-    "list_position": 41,
+    "list_position": 48,
     "date": "2026-09-08",
     "category": "Bhagavata Saroddhara",
     "title": "Day 103 Bhagavata Saroddhara -8/Sept/2026 - अध्यात्मप्रकरण - 230---by Sri Vijayananda",
@@ -530,10 +621,10 @@
     "view_count": 6,
     "is_new": false,
     "source": "videos",
-    "source_position": 5
+    "source_position": 10
   },
   {
-    "list_position": 42,
+    "list_position": 49,
     "date": "2026-08-22",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "Sandhya Shala Module1 Class1- 22nd Aug 2026",
@@ -543,10 +634,10 @@
     "view_count": 1900,
     "is_new": false,
     "source": "streams",
-    "source_position": 37
+    "source_position": 39
   },
   {
-    "list_position": 43,
+    "list_position": 50,
     "date": "2026-08-21",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "Sandhya Shala Module1-Class1-21st Aug 2026",
@@ -556,10 +647,10 @@
     "view_count": 2200,
     "is_new": false,
     "source": "streams",
-    "source_position": 38
+    "source_position": 40
   },
   {
-    "list_position": 44,
+    "list_position": 51,
     "date": "2026-08-20",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 20th Aug 2026",
@@ -569,10 +660,10 @@
     "view_count": 436,
     "is_new": false,
     "source": "streams",
-    "source_position": 39
+    "source_position": 41
   },
   {
-    "list_position": 45,
+    "list_position": 52,
     "date": "2026-08-18",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 18th Aug 2026",
@@ -582,10 +673,10 @@
     "view_count": 78,
     "is_new": false,
     "source": "streams",
-    "source_position": 40
+    "source_position": 42
   },
   {
-    "list_position": 46,
+    "list_position": 53,
     "date": "2026-08-17",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 17th Aug 2026",
@@ -595,10 +686,10 @@
     "view_count": 60,
     "is_new": false,
     "source": "streams",
-    "source_position": 41
+    "source_position": 43
   },
   {
-    "list_position": 47,
+    "list_position": 54,
     "date": "2026-08-14",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 14th Aug 2026",
@@ -608,23 +699,23 @@
     "view_count": 118,
     "is_new": false,
     "source": "streams",
-    "source_position": 42
+    "source_position": 44
   },
   {
-    "list_position": 48,
+    "list_position": 55,
     "date": "2026-08-12",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "Sandhyavandana Shala Onboarding session 12th Aug 2026",
     "video_id": "1d5ZCFUGiT8",
     "url": "https://www.youtube.com/watch?v=1d5ZCFUGiT8",
     "duration_min": 59.5,
-    "view_count": 401,
+    "view_count": 404,
     "is_new": false,
     "source": "streams",
-    "source_position": 43
+    "source_position": 45
   },
   {
-    "list_position": 49,
+    "list_position": 56,
     "date": "2026-08-12",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "Sandhyavandana Shala Onboarding session -12th Aug 2026",
@@ -634,10 +725,10 @@
     "view_count": 1000,
     "is_new": false,
     "source": "streams",
-    "source_position": 44
+    "source_position": 46
   },
   {
-    "list_position": 50,
+    "list_position": 57,
     "date": "2026-08-12",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 12th Aug 2026",
@@ -647,10 +738,10 @@
     "view_count": 78,
     "is_new": false,
     "source": "streams",
-    "source_position": 45
+    "source_position": 47
   },
   {
-    "list_position": 51,
+    "list_position": 58,
     "date": "2026-08-11",
     "category": "Sandhya Shala (Onboarding/Classes)",
     "title": "Sandhyavandana Shala -Onboarding session1 -11th Aug 2026",
@@ -660,10 +751,10 @@
     "view_count": 1500,
     "is_new": false,
     "source": "streams",
-    "source_position": 46
+    "source_position": 48
   },
   {
-    "list_position": 52,
+    "list_position": 59,
     "date": "2026-08-11",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 11th Aug 2026",
@@ -673,10 +764,10 @@
     "view_count": 56,
     "is_new": false,
     "source": "streams",
-    "source_position": 47
+    "source_position": 49
   },
   {
-    "list_position": 53,
+    "list_position": 60,
     "date": "2026-08-07",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 7th Aug 2026",
@@ -686,10 +777,10 @@
     "view_count": 42,
     "is_new": false,
     "source": "streams",
-    "source_position": 48
+    "source_position": 50
   },
   {
-    "list_position": 54,
+    "list_position": 61,
     "date": "2026-08-06",
     "category": "SriKrishna Stotra/Stuti",
     "title": "SriKrishnaashtottarashatanama stotra day3 6th Aug 2026",
@@ -699,10 +790,10 @@
     "view_count": 63,
     "is_new": false,
     "source": "streams",
-    "source_position": 49
+    "source_position": 51
   },
   {
-    "list_position": 55,
+    "list_position": 62,
     "date": "2026-08-06",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 6th Aug 2026",
@@ -712,10 +803,10 @@
     "view_count": 71,
     "is_new": false,
     "source": "streams",
-    "source_position": 50
+    "source_position": 52
   },
   {
-    "list_position": 56,
+    "list_position": 63,
     "date": "2026-08-05",
     "category": "SriKrishna Stotra/Stuti",
     "title": "SriKrishnaAshtottarashatanamastotra Day2 5th Aug 2026",
@@ -725,10 +816,10 @@
     "view_count": 45,
     "is_new": false,
     "source": "streams",
-    "source_position": 51
+    "source_position": 53
   },
   {
-    "list_position": 57,
+    "list_position": 64,
     "date": "2026-08-04",
     "category": "SriKrishna Stotra/Stuti",
     "title": "SriKrishna Ashtottarashatanama stotra 4th Aug 2026",
@@ -738,10 +829,10 @@
     "view_count": 35,
     "is_new": false,
     "source": "streams",
-    "source_position": 52
+    "source_position": 54
   },
   {
-    "list_position": 58,
+    "list_position": 65,
     "date": "2026-08-02",
     "category": "SriJayateertha (Teekacharya) Charitra & Mahima",
     "title": "SriJayateertha Swamiji ( Teekacharya) Charitra,Mahima-Marathi-2nd Aug 2026",
@@ -751,10 +842,10 @@
     "view_count": 279,
     "is_new": false,
     "source": "streams",
-    "source_position": 53
+    "source_position": 55
   },
   {
-    "list_position": 59,
+    "list_position": 66,
     "date": "2026-08-01",
     "category": "SriJayateertha (Teekacharya) Charitra & Mahima",
     "title": "SriJayateertha Swamiji Charitra ,Mahima1st Aug 2026",
@@ -764,10 +855,10 @@
     "view_count": 205,
     "is_new": false,
     "source": "streams",
-    "source_position": 54
+    "source_position": 56
   },
   {
-    "list_position": 60,
+    "list_position": 67,
     "date": "2026-07-31",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 31st July 2026",
@@ -777,10 +868,10 @@
     "view_count": 48,
     "is_new": false,
     "source": "streams",
-    "source_position": 55
+    "source_position": 57
   },
   {
-    "list_position": 61,
+    "list_position": 68,
     "date": "2026-07-29",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 29th July 2026 GuruPoornima",
@@ -790,10 +881,10 @@
     "view_count": 42,
     "is_new": false,
     "source": "streams",
-    "source_position": 56
+    "source_position": 58
   },
   {
-    "list_position": 62,
+    "list_position": 69,
     "date": "2026-07-25",
     "category": "Bhagavata Saroddhara",
     "title": "Day 102 Bhagavata Saroddhara -25/Jul/2026 - अध्यात्मप्रकरण - 227-229--by Sri Vijayananda",
@@ -803,10 +894,10 @@
     "view_count": 43,
     "is_new": false,
     "source": "videos",
-    "source_position": 6
+    "source_position": 11
   },
   {
-    "list_position": 63,
+    "list_position": 70,
     "date": "2026-07-20",
     "category": "SriJayateertha Stuti",
     "title": "SriJayateertha stuti Day3 ,20th July 2026",
@@ -816,10 +907,10 @@
     "view_count": 30,
     "is_new": false,
     "source": "streams",
-    "source_position": 57
+    "source_position": 59
   },
   {
-    "list_position": 64,
+    "list_position": 71,
     "date": "2026-07-18",
     "category": "Bhagavata Saroddhara",
     "title": "Day 101 Bhagavata Saroddhara -18/Jul/2026 - अध्यात्मप्रकरण - 223--by Sri Vijayananda",
@@ -829,10 +920,10 @@
     "view_count": 19,
     "is_new": false,
     "source": "videos",
-    "source_position": 7
+    "source_position": 12
   },
   {
-    "list_position": 65,
+    "list_position": 72,
     "date": "2026-07-16",
     "category": "SriJayateertha Stuti",
     "title": "Jayateertha Stuti Day2 16thJuly",
@@ -842,10 +933,10 @@
     "view_count": 41,
     "is_new": false,
     "source": "streams",
-    "source_position": 58
+    "source_position": 60
   },
   {
-    "list_position": 66,
+    "list_position": 73,
     "date": "2026-07-17",
     "category": "SriJayateertha Stuti",
     "title": "SriJayateertha Stuti Day1 - 17th July 2026",
@@ -855,10 +946,10 @@
     "view_count": 60,
     "is_new": false,
     "source": "streams",
-    "source_position": 59
+    "source_position": 61
   },
   {
-    "list_position": 67,
+    "list_position": 74,
     "date": "2026-07-17",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 5th sarga mangala 17th July2026",
@@ -868,10 +959,10 @@
     "view_count": 58,
     "is_new": false,
     "source": "streams",
-    "source_position": 60
+    "source_position": 62
   },
   {
-    "list_position": 68,
+    "list_position": 75,
     "date": "2026-07-14",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 14July 2026",
@@ -881,10 +972,10 @@
     "view_count": 50,
     "is_new": false,
     "source": "streams",
-    "source_position": 61
+    "source_position": 63
   },
   {
-    "list_position": 69,
+    "list_position": 76,
     "date": "2026-07-13",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 13July 2026",
@@ -894,10 +985,10 @@
     "view_count": 36,
     "is_new": false,
     "source": "streams",
-    "source_position": 62
+    "source_position": 64
   },
   {
-    "list_position": 70,
+    "list_position": 77,
     "date": "2026-07-11",
     "category": "Bhagavata Saroddhara",
     "title": "Day 100 Bhagavata Saroddhara -11/Jul/2026 - अध्यात्मप्रकरण - 222--by Sri Vijayananda",
@@ -907,10 +998,10 @@
     "view_count": 24,
     "is_new": false,
     "source": "videos",
-    "source_position": 8
+    "source_position": 13
   },
   {
-    "list_position": 71,
+    "list_position": 78,
     "date": "2026-07-10",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada Mangala 4th Sarga -10th July 2026",
@@ -920,10 +1011,10 @@
     "view_count": 71,
     "is_new": false,
     "source": "streams",
-    "source_position": 63
+    "source_position": 65
   },
   {
-    "list_position": 72,
+    "list_position": 79,
     "date": "2026-07-09",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada 9th July 2026",
@@ -933,10 +1024,10 @@
     "view_count": 109,
     "is_new": false,
     "source": "streams",
-    "source_position": 64
+    "source_position": 66
   },
   {
-    "list_position": 73,
+    "list_position": 80,
     "date": "2026-07-09",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada 9th July 2026",
@@ -946,10 +1037,10 @@
     "view_count": 17,
     "is_new": false,
     "source": "streams",
-    "source_position": 65
+    "source_position": 67
   },
   {
-    "list_position": 74,
+    "list_position": 81,
     "date": "2026-07-07",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada 7th July 2026",
@@ -959,10 +1050,10 @@
     "view_count": 62,
     "is_new": false,
     "source": "streams",
-    "source_position": 66
+    "source_position": 68
   },
   {
-    "list_position": 75,
+    "list_position": 82,
     "date": "2026-07-07",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marath 7July 2026",
@@ -972,10 +1063,10 @@
     "view_count": 89,
     "is_new": false,
     "source": "streams",
-    "source_position": 67
+    "source_position": 69
   },
   {
-    "list_position": 76,
+    "list_position": 83,
     "date": "2026-07-06",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada 6th July 2026",
@@ -985,10 +1076,10 @@
     "view_count": 48,
     "is_new": false,
     "source": "streams",
-    "source_position": 68
+    "source_position": 70
   },
   {
-    "list_position": 77,
+    "list_position": 84,
     "date": "2026-07-05",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 5th July2026",
@@ -998,10 +1089,10 @@
     "view_count": 35,
     "is_new": false,
     "source": "streams",
-    "source_position": 69
+    "source_position": 71
   },
   {
-    "list_position": 78,
+    "list_position": 85,
     "date": "2026-07-04",
     "category": "Bhagavata Saroddhara",
     "title": "Day 99 Bhagavata Saroddhara -04/Jul/2026 - बिम्बोपासकगुरुप्राप्ति - 221--by Sri Vijayananda",
@@ -1011,10 +1102,10 @@
     "view_count": 29,
     "is_new": false,
     "source": "videos",
-    "source_position": 9
+    "source_position": 14
   },
   {
-    "list_position": 79,
+    "list_position": 86,
     "date": "2026-06-28",
     "category": "Bhagavata Saroddhara",
     "title": "Day 98 Bhagavata Saroddhara -28/Jun/2026 - बिम्बोपासकगुरुप्राप्ति - 219--by Sri Vijayananda",
@@ -1024,10 +1115,10 @@
     "view_count": 18,
     "is_new": false,
     "source": "videos",
-    "source_position": 10
+    "source_position": 15
   },
   {
-    "list_position": 80,
+    "list_position": 87,
     "date": "2026-06-20",
     "category": "Bhagavata Saroddhara",
     "title": "Day 97 Bhagavata Saroddhara -20/Jun/2026 - बिम्बोपासकगुरुप्राप्ति - 217--by Sri Vijayananda",
@@ -1037,10 +1128,10 @@
     "view_count": 8,
     "is_new": false,
     "source": "videos",
-    "source_position": 11
+    "source_position": 16
   },
   {
-    "list_position": 81,
+    "list_position": 88,
     "date": "2026-06-16",
     "category": "Bhagavata Saroddhara",
     "title": "Day 96 Bhagavata Saroddhara -16/Jun/2026 - बिम्बोपासकगुरुप्राप्ति - 215--by Sri Vijayananda",
@@ -1050,10 +1141,10 @@
     "view_count": 9,
     "is_new": false,
     "source": "videos",
-    "source_position": 12
+    "source_position": 17
   },
   {
-    "list_position": 82,
+    "list_position": 89,
     "date": "2026-06-09",
     "category": "Bhagavata Saroddhara",
     "title": "Day 95 Bhagavata Saroddhara -09/Jun/2026 - बिम्बोपासकगुरुप्राप्ति - 212-by Sri Vijayananda",
@@ -1063,10 +1154,10 @@
     "view_count": 7,
     "is_new": false,
     "source": "videos",
-    "source_position": 13
+    "source_position": 18
   },
   {
-    "list_position": 83,
+    "list_position": 90,
     "date": "2026-06-04",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 4th June 2026",
@@ -1076,10 +1167,10 @@
     "view_count": 48,
     "is_new": false,
     "source": "streams",
-    "source_position": 70
+    "source_position": 72
   },
   {
-    "list_position": 84,
+    "list_position": 91,
     "date": "2026-07-02",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada 2nd July 2026",
@@ -1089,23 +1180,23 @@
     "view_count": 52,
     "is_new": false,
     "source": "streams",
-    "source_position": 71
+    "source_position": 73
   },
   {
-    "list_position": 85,
+    "list_position": 92,
     "date": "2026-06-30",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada 30th June 2026",
     "video_id": "ahoU6cp3kR0",
     "url": "https://www.youtube.com/watch?v=ahoU6cp3kR0",
     "duration_min": 40.7,
-    "view_count": 169,
+    "view_count": 170,
     "is_new": false,
     "source": "streams",
-    "source_position": 72
+    "source_position": 74
   },
   {
-    "list_position": 86,
+    "list_position": 93,
     "date": "2026-06-30",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 30th June 2026",
@@ -1115,23 +1206,23 @@
     "view_count": 51,
     "is_new": false,
     "source": "streams",
-    "source_position": 73
+    "source_position": 75
   },
   {
-    "list_position": 87,
+    "list_position": 94,
     "date": "2026-06-29",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada 29th June2026",
     "video_id": "0GAkY8XYdDg",
     "url": "https://www.youtube.com/watch?v=0GAkY8XYdDg",
     "duration_min": 39.8,
-    "view_count": 146,
+    "view_count": 147,
     "is_new": false,
     "source": "streams",
-    "source_position": 74
+    "source_position": 76
   },
   {
-    "list_position": 88,
+    "list_position": 95,
     "date": "2026-06-28",
     "category": "Sripadaraja/Satyabhinava Teertha",
     "title": "SriSriSripadarajateertha and SriSriSatyabhinvateertha Charitra,mahima- 28th Jun 2026",
@@ -1141,10 +1232,10 @@
     "view_count": 166,
     "is_new": false,
     "source": "streams",
-    "source_position": 75
+    "source_position": 77
   },
   {
-    "list_position": 89,
+    "list_position": 96,
     "date": "2026-06-27",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 27th June 2026",
@@ -1154,10 +1245,10 @@
     "view_count": 30,
     "is_new": false,
     "source": "streams",
-    "source_position": 76
+    "source_position": 78
   },
   {
-    "list_position": 90,
+    "list_position": 97,
     "date": "2026-06-26",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada 26th June 2026",
@@ -1167,10 +1258,10 @@
     "view_count": 99,
     "is_new": false,
     "source": "streams",
-    "source_position": 77
+    "source_position": 79
   },
   {
-    "list_position": 91,
+    "list_position": 98,
     "date": "2026-06-26",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 26th June 2026",
@@ -1180,10 +1271,10 @@
     "view_count": 27,
     "is_new": false,
     "source": "streams",
-    "source_position": 78
+    "source_position": 80
   },
   {
-    "list_position": 92,
+    "list_position": 99,
     "date": "2026-06-24",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada 24th June 2026",
@@ -1193,10 +1284,10 @@
     "view_count": 234,
     "is_new": false,
     "source": "streams",
-    "source_position": 79
+    "source_position": 81
   },
   {
-    "list_position": 93,
+    "list_position": 100,
     "date": "2026-06-23",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada 23rd June 2026",
@@ -1206,10 +1297,10 @@
     "view_count": 147,
     "is_new": false,
     "source": "streams",
-    "source_position": 80
+    "source_position": 82
   },
   {
-    "list_position": 94,
+    "list_position": 101,
     "date": "2026-06-23",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi Day59 23rd June 2026",
@@ -1219,10 +1310,10 @@
     "view_count": 38,
     "is_new": false,
     "source": "streams",
-    "source_position": 81
+    "source_position": 83
   },
   {
-    "list_position": 95,
+    "list_position": 102,
     "date": "2026-06-21",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi Day 58 -21st June 2026",
@@ -1232,10 +1323,10 @@
     "view_count": 68,
     "is_new": false,
     "source": "streams",
-    "source_position": 82
+    "source_position": 84
   },
   {
-    "list_position": 96,
+    "list_position": 103,
     "date": "2026-06-20",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi Day57 20th June 2026",
@@ -1245,10 +1336,10 @@
     "view_count": 78,
     "is_new": false,
     "source": "streams",
-    "source_position": 83
+    "source_position": 85
   },
   {
-    "list_position": 97,
+    "list_position": 104,
     "date": "2026-06-09",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari kannada Day24 !9th June 2026",
@@ -1258,10 +1349,10 @@
     "view_count": 109,
     "is_new": false,
     "source": "streams",
-    "source_position": 84
+    "source_position": 86
   },
   {
-    "list_position": 98,
+    "list_position": 105,
     "date": "2026-06-19",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 19th June Day 57",
@@ -1271,10 +1362,10 @@
     "view_count": 85,
     "is_new": false,
     "source": "streams",
-    "source_position": 85
+    "source_position": 87
   },
   {
-    "list_position": 99,
+    "list_position": 106,
     "date": "2026-06-18",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada Day 24 -18th June 2026",
@@ -1284,10 +1375,10 @@
     "view_count": 167,
     "is_new": false,
     "source": "streams",
-    "source_position": 86
+    "source_position": 88
   },
   {
-    "list_position": 100,
+    "list_position": 107,
     "date": "2026-06-17",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada Day 23 , 17th June 2026",
@@ -1297,10 +1388,10 @@
     "view_count": 193,
     "is_new": false,
     "source": "streams",
-    "source_position": 87
+    "source_position": 89
   },
   {
-    "list_position": 101,
+    "list_position": 108,
     "date": "2026-05-28",
     "category": "Manimanjari (Kannada)",
     "title": "manimanjari Day 22-28th May 2026",
@@ -1310,23 +1401,23 @@
     "view_count": 16,
     "is_new": false,
     "source": "streams",
-    "source_position": 88
+    "source_position": 90
   },
   {
-    "list_position": 102,
+    "list_position": 109,
     "date": "2026-05-25",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Day21 - 25May2026",
     "video_id": "0w2WgLVyHtc",
     "url": "https://www.youtube.com/watch?v=0w2WgLVyHtc",
     "duration_min": 23.7,
-    "view_count": 25,
+    "view_count": 27,
     "is_new": false,
     "source": "streams",
-    "source_position": 89
+    "source_position": 91
   },
   {
-    "list_position": 103,
+    "list_position": 110,
     "date": "2026-05-23",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 23rd May 2026",
@@ -1336,10 +1427,10 @@
     "view_count": 61,
     "is_new": false,
     "source": "streams",
-    "source_position": 90
+    "source_position": 92
   },
   {
-    "list_position": 104,
+    "list_position": 111,
     "date": "2026-05-22",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari kannada Day20 - 22nd May 2026",
@@ -1349,10 +1440,10 @@
     "view_count": 86,
     "is_new": false,
     "source": "streams",
-    "source_position": 91
+    "source_position": 93
   },
   {
-    "list_position": 105,
+    "list_position": 112,
     "date": "2026-05-21",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 21st May 2026",
@@ -1362,10 +1453,10 @@
     "view_count": 68,
     "is_new": false,
     "source": "streams",
-    "source_position": 92
+    "source_position": 94
   },
   {
-    "list_position": 106,
+    "list_position": 113,
     "date": "2026-05-20",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Day20 -20th May 2026",
@@ -1375,10 +1466,10 @@
     "view_count": 27,
     "is_new": false,
     "source": "streams",
-    "source_position": 93
+    "source_position": 95
   },
   {
-    "list_position": 107,
+    "list_position": 114,
     "date": "2026-05-18",
     "category": "Manimanjari (Kannada)",
     "title": "manimanjariDay19-18th May 2026",
@@ -1388,10 +1479,10 @@
     "view_count": 25,
     "is_new": false,
     "source": "streams",
-    "source_position": 94
+    "source_position": 96
   },
   {
-    "list_position": 108,
+    "list_position": 115,
     "date": "2026-05-15",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada Day 18 ,15th May 2026",
@@ -1401,10 +1492,10 @@
     "view_count": 114,
     "is_new": false,
     "source": "streams",
-    "source_position": 95
+    "source_position": 97
   },
   {
-    "list_position": 109,
+    "list_position": 116,
     "date": "2026-05-11",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Day17 -11th May 2026",
@@ -1414,10 +1505,10 @@
     "view_count": 51,
     "is_new": false,
     "source": "streams",
-    "source_position": 96
+    "source_position": 98
   },
   {
-    "list_position": 110,
+    "list_position": 117,
     "date": "2026-05-08",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Day 16 -May 8th 2026",
@@ -1427,10 +1518,10 @@
     "view_count": 36,
     "is_new": false,
     "source": "streams",
-    "source_position": 97
+    "source_position": 99
   },
   {
-    "list_position": 111,
+    "list_position": 118,
     "date": "2026-05-08",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya marathi-8th May2026",
@@ -1440,10 +1531,10 @@
     "view_count": 26,
     "is_new": false,
     "source": "streams",
-    "source_position": 98
+    "source_position": 100
   },
   {
-    "list_position": 112,
+    "list_position": 119,
     "date": "2026-05-07",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari kannada day15- 7th May 2026",
@@ -1453,10 +1544,10 @@
     "view_count": 113,
     "is_new": false,
     "source": "streams",
-    "source_position": 99
+    "source_position": 101
   },
   {
-    "list_position": 113,
+    "list_position": 120,
     "date": "2026-05-07",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 7th May 2026",
@@ -1466,10 +1557,10 @@
     "view_count": 36,
     "is_new": false,
     "source": "streams",
-    "source_position": 100
+    "source_position": 102
   },
   {
-    "list_position": 114,
+    "list_position": 121,
     "date": "2026-05-06",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada Day 14 6th May 2026",
@@ -1479,10 +1570,10 @@
     "view_count": 144,
     "is_new": false,
     "source": "streams",
-    "source_position": 101
+    "source_position": 103
   },
   {
-    "list_position": 115,
+    "list_position": 122,
     "date": "2026-05-05",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada Day 13 5th May",
@@ -1492,10 +1583,10 @@
     "view_count": 86,
     "is_new": false,
     "source": "streams",
-    "source_position": 102
+    "source_position": 104
   },
   {
-    "list_position": 116,
+    "list_position": 123,
     "date": "2026-04-25",
     "category": "Bhagavata Saroddhara",
     "title": "Day 94 Bhagavata Saroddhara -25/Apr/2026 - बिम्बोपासकगुरुप्राप्ति - 210-211-by Sri Vijayananda",
@@ -1505,10 +1596,10 @@
     "view_count": 38,
     "is_new": false,
     "source": "videos",
-    "source_position": 14
+    "source_position": 19
   },
   {
-    "list_position": 117,
+    "list_position": 124,
     "date": "2026-04-18",
     "category": "Bhagavata Saroddhara",
     "title": "Day 93 Bhagavata Saroddhara -18/Apr/2026 - बिम्बोपासकगुरुप्राप्ति - 209-by Sri Vijayananda",
@@ -1518,10 +1609,10 @@
     "view_count": 20,
     "is_new": false,
     "source": "videos",
-    "source_position": 15
+    "source_position": 20
   },
   {
-    "list_position": 118,
+    "list_position": 125,
     "date": "2026-04-11",
     "category": "Bhagavata Saroddhara",
     "title": "Day 92 Bhagavata Saroddhara -11/Apr/2026 - ध्यानप्रकरण - 204-208-by Sri Vijayananda",
@@ -1531,23 +1622,23 @@
     "view_count": 16,
     "is_new": false,
     "source": "videos",
-    "source_position": 16
+    "source_position": 21
   },
   {
-    "list_position": 119,
+    "list_position": 126,
     "date": "2026-04-04",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 4th April 2026",
     "video_id": "k5i2GIR8TOI",
     "url": "https://www.youtube.com/watch?v=k5i2GIR8TOI",
     "duration_min": 41.5,
-    "view_count": 34,
+    "view_count": 35,
     "is_new": false,
     "source": "streams",
-    "source_position": 103
+    "source_position": 105
   },
   {
-    "list_position": 120,
+    "list_position": 127,
     "date": "2026-05-01",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Day12 1st May 2026",
@@ -1557,10 +1648,10 @@
     "view_count": 41,
     "is_new": false,
     "source": "streams",
-    "source_position": 104
+    "source_position": 106
   },
   {
-    "list_position": 121,
+    "list_position": 128,
     "date": "2026-04-30",
     "category": "Manimanjari (Kannada)",
     "title": "manimanjari Kannada day11 ,30th April2026",
@@ -1570,10 +1661,10 @@
     "view_count": 82,
     "is_new": false,
     "source": "streams",
-    "source_position": 105
+    "source_position": 107
   },
   {
-    "list_position": 122,
+    "list_position": 129,
     "date": "2026-04-29",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 29th April 2026",
@@ -1583,10 +1674,10 @@
     "view_count": 42,
     "is_new": false,
     "source": "streams",
-    "source_position": 106
+    "source_position": 108
   },
   {
-    "list_position": 123,
+    "list_position": 130,
     "date": "2026-04-28",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada Day10-28th April 2026",
@@ -1596,10 +1687,10 @@
     "view_count": 193,
     "is_new": false,
     "source": "streams",
-    "source_position": 107
+    "source_position": 109
   },
   {
-    "list_position": 124,
+    "list_position": 131,
     "date": "2026-04-28",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 28th April 2026",
@@ -1609,10 +1700,10 @@
     "view_count": 62,
     "is_new": false,
     "source": "streams",
-    "source_position": 108
+    "source_position": 110
   },
   {
-    "list_position": 125,
+    "list_position": 132,
     "date": "2026-04-21",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada Day9 -21st April 2026",
@@ -1622,10 +1713,10 @@
     "view_count": 132,
     "is_new": false,
     "source": "streams",
-    "source_position": 109
+    "source_position": 111
   },
   {
-    "list_position": 126,
+    "list_position": 133,
     "date": "2026-04-21",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 21st April 2026",
@@ -1635,10 +1726,10 @@
     "view_count": 62,
     "is_new": false,
     "source": "streams",
-    "source_position": 110
+    "source_position": 112
   },
   {
-    "list_position": 127,
+    "list_position": 134,
     "date": "2026-04-20",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada Day8- 20th April 2026",
@@ -1648,10 +1739,10 @@
     "view_count": 53,
     "is_new": false,
     "source": "streams",
-    "source_position": 111
+    "source_position": 113
   },
   {
-    "list_position": 128,
+    "list_position": 135,
     "date": "2026-04-20",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 20th April 2026",
@@ -1661,10 +1752,10 @@
     "view_count": 55,
     "is_new": false,
     "source": "streams",
-    "source_position": 112
+    "source_position": 114
   },
   {
-    "list_position": 129,
+    "list_position": 136,
     "date": "2026-04-17",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada Day7- 17th April 2026",
@@ -1674,10 +1765,10 @@
     "view_count": 108,
     "is_new": false,
     "source": "streams",
-    "source_position": 113
+    "source_position": 115
   },
   {
-    "list_position": 130,
+    "list_position": 137,
     "date": "2026-04-17",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 17th April 2026",
@@ -1687,23 +1778,23 @@
     "view_count": 56,
     "is_new": false,
     "source": "streams",
-    "source_position": 114
+    "source_position": 116
   },
   {
-    "list_position": 131,
+    "list_position": 138,
     "date": "2026-04-16",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari day6-16th April 2026",
     "video_id": "6xq3w2O0vWg",
     "url": "https://www.youtube.com/watch?v=6xq3w2O0vWg",
     "duration_min": 30.7,
-    "view_count": 96,
+    "view_count": 97,
     "is_new": false,
     "source": "streams",
-    "source_position": 115
+    "source_position": 117
   },
   {
-    "list_position": 132,
+    "list_position": 139,
     "date": "2026-04-16",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya marathi 16th April 2026",
@@ -1713,10 +1804,10 @@
     "view_count": 59,
     "is_new": false,
     "source": "streams",
-    "source_position": 116
+    "source_position": 118
   },
   {
-    "list_position": 133,
+    "list_position": 140,
     "date": "2026-04-10",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada- Day5 -10th April",
@@ -1726,10 +1817,10 @@
     "view_count": 72,
     "is_new": false,
     "source": "streams",
-    "source_position": 117
+    "source_position": 119
   },
   {
-    "list_position": 134,
+    "list_position": 141,
     "date": "2026-04-10",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 10th April 2026",
@@ -1739,10 +1830,10 @@
     "view_count": 41,
     "is_new": false,
     "source": "streams",
-    "source_position": 118
+    "source_position": 120
   },
   {
-    "list_position": 135,
+    "list_position": 142,
     "date": "2026-04-09",
     "category": "Manimanjari (Kannada)",
     "title": "manimanjari kannada Day4-9th April 2026",
@@ -1752,10 +1843,10 @@
     "view_count": 129,
     "is_new": false,
     "source": "streams",
-    "source_position": 119
+    "source_position": 121
   },
   {
-    "list_position": 136,
+    "list_position": 143,
     "date": "2026-04-09",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 9th April2026",
@@ -1765,10 +1856,10 @@
     "view_count": 40,
     "is_new": false,
     "source": "streams",
-    "source_position": 120
+    "source_position": 122
   },
   {
-    "list_position": 137,
+    "list_position": 144,
     "date": "2026-04-06",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada Day3 6th April 2026",
@@ -1778,10 +1869,10 @@
     "view_count": 161,
     "is_new": false,
     "source": "streams",
-    "source_position": 121
+    "source_position": 123
   },
   {
-    "list_position": 138,
+    "list_position": 145,
     "date": "2026-04-06",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 6th April 2026",
@@ -1791,10 +1882,10 @@
     "view_count": 57,
     "is_new": false,
     "source": "streams",
-    "source_position": 122
+    "source_position": 124
   },
   {
-    "list_position": 139,
+    "list_position": 146,
     "date": "2026-04-04",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada day2-4th April2026",
@@ -1804,10 +1895,10 @@
     "view_count": 122,
     "is_new": false,
     "source": "streams",
-    "source_position": 123
+    "source_position": 125
   },
   {
-    "list_position": 140,
+    "list_position": 147,
     "date": "2026-04-04",
     "category": "Bhagavata Saroddhara",
     "title": "Day 91 Bhagavata Saroddhara -04/Apr/2026 - ध्यानप्रकरण - 202-204-by Sri Vijayananda",
@@ -1817,10 +1908,10 @@
     "view_count": 13,
     "is_new": false,
     "source": "videos",
-    "source_position": 17
+    "source_position": 22
   },
   {
-    "list_position": 141,
+    "list_position": 148,
     "date": "2026-04-03",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari Kannada Day1-3rd April2026",
@@ -1830,10 +1921,10 @@
     "view_count": 260,
     "is_new": false,
     "source": "streams",
-    "source_position": 124
+    "source_position": 126
   },
   {
-    "list_position": 142,
+    "list_position": 149,
     "date": "2026-04-03",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 3rd April 2026",
@@ -1843,10 +1934,10 @@
     "view_count": 53,
     "is_new": false,
     "source": "streams",
-    "source_position": 125
+    "source_position": 127
   },
   {
-    "list_position": 143,
+    "list_position": 150,
     "date": "2026-04-02",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 2nd April 2026",
@@ -1856,10 +1947,10 @@
     "view_count": 49,
     "is_new": false,
     "source": "streams",
-    "source_position": 126
+    "source_position": 128
   },
   {
-    "list_position": 144,
+    "list_position": 151,
     "date": "2026-04-02",
     "category": "Sandhyavandana Satsanga",
     "title": "Sandhyavandana Satsanga Kondapur",
@@ -1869,23 +1960,23 @@
     "view_count": 87,
     "is_new": false,
     "source": "streams",
-    "source_position": 127
+    "source_position": 129
   },
   {
-    "list_position": 145,
+    "list_position": 152,
     "date": "2026-03-31",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 31March 2026",
     "video_id": "1dhfiOAAKFo",
     "url": "https://www.youtube.com/watch?v=1dhfiOAAKFo",
     "duration_min": 42.9,
-    "view_count": 35,
+    "view_count": 36,
     "is_new": false,
     "source": "streams",
-    "source_position": 128
+    "source_position": 130
   },
   {
-    "list_position": 146,
+    "list_position": 153,
     "date": "2026-03-30",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 30th March 2026",
@@ -1895,10 +1986,10 @@
     "view_count": 46,
     "is_new": false,
     "source": "streams",
-    "source_position": 129
+    "source_position": 131
   },
   {
-    "list_position": 147,
+    "list_position": 154,
     "date": "2026-03-27",
     "category": "Satyadhyana/Satyagnana Teertha Charitra",
     "title": "SriSatyadhyana Teertha Jeevan Charitra Mahima in Marathi-27thMarch 2026",
@@ -1908,10 +1999,10 @@
     "view_count": 112,
     "is_new": false,
     "source": "streams",
-    "source_position": 130
+    "source_position": 132
   },
   {
-    "list_position": 148,
+    "list_position": 155,
     "date": "2026-03-26",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 26th March 2026",
@@ -1921,23 +2012,23 @@
     "view_count": 29,
     "is_new": false,
     "source": "streams",
-    "source_position": 131
+    "source_position": 133
   },
   {
-    "list_position": 149,
+    "list_position": 156,
     "date": "2026-03-25",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 25th March 2026",
     "video_id": "dFlWoBARqMc",
     "url": "https://www.youtube.com/watch?v=dFlWoBARqMc",
     "duration_min": 38.7,
-    "view_count": 46,
+    "view_count": 47,
     "is_new": false,
     "source": "streams",
-    "source_position": 132
+    "source_position": 134
   },
   {
-    "list_position": 150,
+    "list_position": 157,
     "date": "2026-03-24",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 24th March 2026",
@@ -1947,10 +2038,10 @@
     "view_count": 27,
     "is_new": false,
     "source": "streams",
-    "source_position": 133
+    "source_position": 135
   },
   {
-    "list_position": 151,
+    "list_position": 158,
     "date": "2026-03-21",
     "category": "Bhagavata Saroddhara",
     "title": "Day 90 Bhagavata Saroddhara -21/Mar/2026 - ध्यानप्रकरण - 200-201-by Sri Vijayananda",
@@ -1960,10 +2051,10 @@
     "view_count": 21,
     "is_new": false,
     "source": "videos",
-    "source_position": 18
+    "source_position": 23
   },
   {
-    "list_position": 152,
+    "list_position": 159,
     "date": "2026-03-19",
     "category": "Panchanga Shravana",
     "title": "Parabhavanama Samvatsara Panchanga Shravana 19thMarch2026",
@@ -1973,10 +2064,10 @@
     "view_count": 468,
     "is_new": false,
     "source": "streams",
-    "source_position": 134
+    "source_position": 136
   },
   {
-    "list_position": 153,
+    "list_position": 160,
     "date": "2026-03-18",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 18th March 2026",
@@ -1986,10 +2077,10 @@
     "view_count": 40,
     "is_new": false,
     "source": "streams",
-    "source_position": 135
+    "source_position": 137
   },
   {
-    "list_position": 154,
+    "list_position": 161,
     "date": "2026-03-17",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "SuMadhwavijaya Marathi 17th March 2026",
@@ -1999,10 +2090,10 @@
     "view_count": 61,
     "is_new": false,
     "source": "streams",
-    "source_position": 136
+    "source_position": 138
   },
   {
-    "list_position": 155,
+    "list_position": 162,
     "date": "2026-03-16",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 16thMarch 2026",
@@ -2012,10 +2103,10 @@
     "view_count": 179,
     "is_new": false,
     "source": "streams",
-    "source_position": 137
+    "source_position": 139
   },
   {
-    "list_position": 156,
+    "list_position": 163,
     "date": "2026-03-13",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 13th March 2026",
@@ -2025,10 +2116,10 @@
     "view_count": 87,
     "is_new": false,
     "source": "streams",
-    "source_position": 138
+    "source_position": 140
   },
   {
-    "list_position": 157,
+    "list_position": 164,
     "date": "2026-03-12",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 12th March 2026",
@@ -2038,10 +2129,10 @@
     "view_count": 72,
     "is_new": false,
     "source": "streams",
-    "source_position": 139
+    "source_position": 141
   },
   {
-    "list_position": 158,
+    "list_position": 165,
     "date": "2026-03-12",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 12th March 2026",
@@ -2051,10 +2142,10 @@
     "view_count": 17,
     "is_new": false,
     "source": "streams",
-    "source_position": 140
+    "source_position": 142
   },
   {
-    "list_position": 159,
+    "list_position": 166,
     "date": "2026-03-11",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 11thMarch 2026",
@@ -2064,10 +2155,10 @@
     "view_count": 38,
     "is_new": false,
     "source": "streams",
-    "source_position": 141
+    "source_position": 143
   },
   {
-    "list_position": 160,
+    "list_position": 167,
     "date": "2026-03-10",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 10th March 2026",
@@ -2077,10 +2168,10 @@
     "view_count": 40,
     "is_new": false,
     "source": "streams",
-    "source_position": 142
+    "source_position": 144
   },
   {
-    "list_position": 161,
+    "list_position": 168,
     "date": "2026-03-06",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 6th March 2026",
@@ -2090,10 +2181,10 @@
     "view_count": 40,
     "is_new": false,
     "source": "streams",
-    "source_position": 143
+    "source_position": 145
   },
   {
-    "list_position": 162,
+    "list_position": 169,
     "date": "2026-03-06",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 6th March 2026",
@@ -2103,10 +2194,10 @@
     "view_count": 11,
     "is_new": false,
     "source": "streams",
-    "source_position": 144
+    "source_position": 146
   },
   {
-    "list_position": 163,
+    "list_position": 170,
     "date": "2026-03-05",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "SuMadhwavijaya Marathi 5th March 2026",
@@ -2116,10 +2207,10 @@
     "view_count": 38,
     "is_new": false,
     "source": "streams",
-    "source_position": 145
+    "source_position": 147
   },
   {
-    "list_position": 164,
+    "list_position": 171,
     "date": "2026-03-04",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 4th March 2026",
@@ -2129,10 +2220,10 @@
     "view_count": 29,
     "is_new": false,
     "source": "streams",
-    "source_position": 146
+    "source_position": 148
   },
   {
-    "list_position": 165,
+    "list_position": 172,
     "date": "2026-03-02",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 2nd March 2026",
@@ -2142,10 +2233,10 @@
     "view_count": 82,
     "is_new": false,
     "source": "streams",
-    "source_position": 147
+    "source_position": 149
   },
   {
-    "list_position": 166,
+    "list_position": 173,
     "date": "2026-03-01",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 1st March 2026",
@@ -2155,23 +2246,23 @@
     "view_count": 71,
     "is_new": false,
     "source": "streams",
-    "source_position": 148
+    "source_position": 150
   },
   {
-    "list_position": 167,
+    "list_position": 174,
     "date": "2026-02-28",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 28th Feb 2026",
     "video_id": "YoOzsbo5QHY",
     "url": "https://www.youtube.com/watch?v=YoOzsbo5QHY",
     "duration_min": 58.3,
-    "view_count": 58,
+    "view_count": 59,
     "is_new": false,
     "source": "streams",
-    "source_position": 149
+    "source_position": 151
   },
   {
-    "list_position": 168,
+    "list_position": 175,
     "date": "2026-02-28",
     "category": "Bhagavata Saroddhara",
     "title": "Day 89 Bhagavata Saroddhara -28/Feb/2026 - ध्यानप्रकरण - 200-by Sri Vijayananda",
@@ -2181,10 +2272,10 @@
     "view_count": 18,
     "is_new": false,
     "source": "videos",
-    "source_position": 19
+    "source_position": 24
   },
   {
-    "list_position": 169,
+    "list_position": 176,
     "date": "2026-02-26",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 26th Feb 2026",
@@ -2194,10 +2285,10 @@
     "view_count": 79,
     "is_new": false,
     "source": "streams",
-    "source_position": 150
+    "source_position": 152
   },
   {
-    "list_position": 170,
+    "list_position": 177,
     "date": "2026-02-23",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 23rd Feb 2026",
@@ -2207,10 +2298,10 @@
     "view_count": 72,
     "is_new": false,
     "source": "streams",
-    "source_position": 151
+    "source_position": 153
   },
   {
-    "list_position": 171,
+    "list_position": 178,
     "date": "2026-02-22",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "SuMadhwavijaya Marathi 22nd Feb 2026",
@@ -2220,10 +2311,10 @@
     "view_count": 110,
     "is_new": false,
     "source": "streams",
-    "source_position": 152
+    "source_position": 154
   },
   {
-    "list_position": 172,
+    "list_position": 179,
     "date": "2026-02-21",
     "category": "Bhagavata Saroddhara",
     "title": "Day 88 Bhagavata Saroddhara -21/Feb/2026 - देहप्रशंसाप्रकरणम् - 193-195-by Sri Vijayananda",
@@ -2233,10 +2324,10 @@
     "view_count": 31,
     "is_new": false,
     "source": "videos",
-    "source_position": 20
+    "source_position": 25
   },
   {
-    "list_position": 173,
+    "list_position": 180,
     "date": "2026-02-14",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 14th Feb 2026",
@@ -2246,10 +2337,10 @@
     "view_count": 45,
     "is_new": false,
     "source": "streams",
-    "source_position": 153
+    "source_position": 155
   },
   {
-    "list_position": 174,
+    "list_position": 181,
     "date": "2026-02-14",
     "category": "Bhagavata Saroddhara",
     "title": "Day 87 Bhagavata Saroddhara -14/Feb/2026 - कालप्रशंसाप्रकरणम् - 191-192-by Sri Vijayananda",
@@ -2259,10 +2350,10 @@
     "view_count": 20,
     "is_new": false,
     "source": "videos",
-    "source_position": 21
+    "source_position": 26
   },
   {
-    "list_position": 175,
+    "list_position": 182,
     "date": "2026-02-12",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 12th Feb 2026",
@@ -2272,10 +2363,10 @@
     "view_count": 84,
     "is_new": false,
     "source": "streams",
-    "source_position": 154
+    "source_position": 156
   },
   {
-    "list_position": 176,
+    "list_position": 183,
     "date": "2026-02-11",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi 11th Feb 2026",
@@ -2285,10 +2376,10 @@
     "view_count": 66,
     "is_new": false,
     "source": "streams",
-    "source_position": 155
+    "source_position": 157
   },
   {
-    "list_position": 177,
+    "list_position": 184,
     "date": "2026-02-09",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi Day14-9th Feb2026",
@@ -2298,10 +2389,10 @@
     "view_count": 90,
     "is_new": false,
     "source": "streams",
-    "source_position": 156
+    "source_position": 158
   },
   {
-    "list_position": 178,
+    "list_position": 185,
     "date": "2026-02-06",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi Day14 -6th Feb 26",
@@ -2311,10 +2402,10 @@
     "view_count": 71,
     "is_new": false,
     "source": "streams",
-    "source_position": 157
+    "source_position": 159
   },
   {
-    "list_position": 179,
+    "list_position": 186,
     "date": "2026-02-04",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "SuMadhwavijaya Marathi Day13-4th Feb2026",
@@ -2324,10 +2415,10 @@
     "view_count": 57,
     "is_new": false,
     "source": "streams",
-    "source_position": 158
+    "source_position": 160
   },
   {
-    "list_position": 180,
+    "list_position": 187,
     "date": "2026-02-02",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi Day12- 2nd Feb 2026",
@@ -2337,10 +2428,10 @@
     "view_count": 62,
     "is_new": false,
     "source": "streams",
-    "source_position": 159
+    "source_position": 161
   },
   {
-    "list_position": 181,
+    "list_position": 188,
     "date": "2026-02-01",
     "category": "Satyadhyana/Satyagnana Teertha Charitra",
     "title": "SriSatyagnanateertha Charitra MahimaMarathi -1st Feb mangala",
@@ -2350,10 +2441,10 @@
     "view_count": 191,
     "is_new": false,
     "source": "streams",
-    "source_position": 160
+    "source_position": 162
   },
   {
-    "list_position": 182,
+    "list_position": 189,
     "date": "2026-01-31",
     "category": "Satyadhyana/Satyagnana Teertha Charitra",
     "title": "SriSriSatyaGnanateertha Charitra Mahima in Marathi 31st Jan 2026",
@@ -2363,10 +2454,10 @@
     "view_count": 215,
     "is_new": false,
     "source": "streams",
-    "source_position": 161
+    "source_position": 163
   },
   {
-    "list_position": 183,
+    "list_position": 190,
     "date": "2026-01-30",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumdhwavijaya Marathi Sarga2-Day11-30Jan2026",
@@ -2376,36 +2467,36 @@
     "view_count": 41,
     "is_new": false,
     "source": "streams",
-    "source_position": 162
+    "source_position": 164
   },
   {
-    "list_position": 184,
+    "list_position": 191,
     "date": "2026-01-28",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "SuMadhwavijaya Day11-28th Jan 2026",
     "video_id": "TOum1wbnRq0",
     "url": "https://www.youtube.com/watch?v=TOum1wbnRq0",
     "duration_min": 56.9,
-    "view_count": 78,
+    "view_count": 79,
     "is_new": false,
     "source": "streams",
-    "source_position": 163
+    "source_position": 165
   },
   {
-    "list_position": 185,
+    "list_position": 192,
     "date": "2026-01-27",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi Day10-27th Jan 2026",
     "video_id": "-PNbzm29ARY",
     "url": "https://www.youtube.com/watch?v=-PNbzm29ARY",
     "duration_min": 51.2,
-    "view_count": 55,
+    "view_count": 56,
     "is_new": false,
     "source": "streams",
-    "source_position": 164
+    "source_position": 166
   },
   {
-    "list_position": 186,
+    "list_position": 193,
     "date": "2026-01-25",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi day9-25th Jan 2026",
@@ -2415,10 +2506,10 @@
     "view_count": 97,
     "is_new": false,
     "source": "streams",
-    "source_position": 165
+    "source_position": 167
   },
   {
-    "list_position": 187,
+    "list_position": 194,
     "date": "2026-01-25",
     "category": "Bhagavata Saroddhara",
     "title": "Day 86 Bhagavata Saroddhara -25/Jan/2026 - देशप्रशंसाप्रकरणम् - 187-189-by Sri Vijayananda",
@@ -2428,10 +2519,10 @@
     "view_count": 12,
     "is_new": false,
     "source": "videos",
-    "source_position": 22
+    "source_position": 27
   },
   {
-    "list_position": 188,
+    "list_position": 195,
     "date": "2026-01-24",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Day7- 24th Jan 2026",
@@ -2441,23 +2532,23 @@
     "view_count": 60,
     "is_new": false,
     "source": "streams",
-    "source_position": 166
+    "source_position": 168
   },
   {
-    "list_position": 189,
+    "list_position": 196,
     "date": "2026-01-21",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "SuMadhwavijaya Day7-21st Jan 2026",
     "video_id": "6Untz9cCGvM",
     "url": "https://www.youtube.com/watch?v=6Untz9cCGvM",
     "duration_min": 43.6,
-    "view_count": 117,
+    "view_count": 118,
     "is_new": false,
     "source": "streams",
-    "source_position": 167
+    "source_position": 169
   },
   {
-    "list_position": 190,
+    "list_position": 197,
     "date": "2026-01-19",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya marathi Day6-19th Jan26",
@@ -2467,10 +2558,10 @@
     "view_count": 64,
     "is_new": false,
     "source": "streams",
-    "source_position": 168
+    "source_position": 170
   },
   {
-    "list_position": 191,
+    "list_position": 198,
     "date": "2026-01-18",
     "category": "Bhagavata Saroddhara",
     "title": "Day 85 Bhagavata Saroddhara -18/Jan/2026 - निवृत्तकर्मकरण+देशप्रशंसा 184-186-by Sri Vijayananda",
@@ -2480,10 +2571,10 @@
     "view_count": 3,
     "is_new": false,
     "source": "videos",
-    "source_position": 23
+    "source_position": 28
   },
   {
-    "list_position": 192,
+    "list_position": 199,
     "date": "2026-01-16",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Day5 16th Jan 26",
@@ -2493,23 +2584,23 @@
     "view_count": 151,
     "is_new": false,
     "source": "streams",
-    "source_position": 169
+    "source_position": 171
   },
   {
-    "list_position": 193,
+    "list_position": 200,
     "date": "2026-01-15",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijay-Marathi-Day4-15thJan26",
     "video_id": "555zFWs6GGA",
     "url": "https://www.youtube.com/watch?v=555zFWs6GGA",
     "duration_min": 39.5,
-    "view_count": 68,
+    "view_count": 69,
     "is_new": false,
     "source": "streams",
-    "source_position": 170
+    "source_position": 172
   },
   {
-    "list_position": 194,
+    "list_position": 201,
     "date": "2026-01-14",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Day 3 -14th Jan26",
@@ -2519,49 +2610,49 @@
     "view_count": 82,
     "is_new": false,
     "source": "streams",
-    "source_position": 171
+    "source_position": 173
   },
   {
-    "list_position": 195,
+    "list_position": 202,
     "date": "2026-01-12",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhwavijaya Marathi-day2-12thJan26",
     "video_id": "O0Ghctl1VMA",
     "url": "https://www.youtube.com/watch?v=O0Ghctl1VMA",
     "duration_min": 46.4,
-    "view_count": 195,
+    "view_count": 199,
     "is_new": false,
     "source": "streams",
-    "source_position": 172
+    "source_position": 174
   },
   {
-    "list_position": 196,
+    "list_position": 203,
     "date": "2026-01-11",
     "category": "Sumadhwavijaya (Marathi)",
     "title": "Sumadhawavijaya Marathi Day1-11th Jan26",
     "video_id": "dPThhZyeH2I",
     "url": "https://www.youtube.com/watch?v=dPThhZyeH2I",
     "duration_min": 64.8,
-    "view_count": 364,
+    "view_count": 370,
     "is_new": false,
     "source": "streams",
-    "source_position": 173
+    "source_position": 175
   },
   {
-    "list_position": 197,
+    "list_position": 204,
     "date": "2025-12-27",
     "category": "Bhagavata Saroddhara",
     "title": "Day 84 Bhagavata Saroddhara -27/Dec/2025 - निवृत्तकर्मकरणप्रकरणं- 180-183-by Sri Vijayananda",
     "video_id": "yGPK9cD0DGk",
     "url": "https://www.youtube.com/watch?v=yGPK9cD0DGk",
     "duration_min": 58.4,
-    "view_count": 8,
+    "view_count": 9,
     "is_new": false,
     "source": "videos",
-    "source_position": 24
+    "source_position": 29
   },
   {
-    "list_position": 198,
+    "list_position": 205,
     "date": "2025-12-15",
     "category": "SriRaghoottama Teertha",
     "title": "NKHK SriRaghoottama Teertha Charitre + Parayana",
@@ -2571,10 +2662,10 @@
     "view_count": 73,
     "is_new": false,
     "source": "streams",
-    "source_position": 174
+    "source_position": 176
   },
   {
-    "list_position": 199,
+    "list_position": 206,
     "date": "2025-12-06",
     "category": "Bhagavata Saroddhara",
     "title": "Day 83 Bhagavata Saroddhara -06/Dec/2025 - निवृत्तकर्मकरणप्रकरणं- 178-179-by Sri Vijayananda",
@@ -2584,10 +2675,10 @@
     "view_count": 26,
     "is_new": false,
     "source": "videos",
-    "source_position": 25
+    "source_position": 30
   },
   {
-    "list_position": 200,
+    "list_position": 207,
     "date": "2025-11-29",
     "category": "Bhagavata Saroddhara",
     "title": "Day 82 Bhagavata Saroddhara -29/Nov/2025 - प्रवृत्तकर्मत्याग- 177-by Sri Vijayananda",
@@ -2597,10 +2688,10 @@
     "view_count": 17,
     "is_new": false,
     "source": "videos",
-    "source_position": 26
+    "source_position": 31
   },
   {
-    "list_position": 201,
+    "list_position": 208,
     "date": "2025-11-22",
     "category": "Bhagavata Saroddhara",
     "title": "Day 81- Bhagavata Saroddhara -22/Nov/2025 - प्रवृत्तकर्मत्याग- 174-176- by Sri Vijayananda",
@@ -2610,10 +2701,10 @@
     "view_count": 18,
     "is_new": false,
     "source": "videos",
-    "source_position": 27
+    "source_position": 32
   },
   {
-    "list_position": 202,
+    "list_position": 209,
     "date": "2025-11-16",
     "category": "Ekadashi Katha",
     "title": "Marathi - Utpatti Ekadashi katha - 16th Nov",
@@ -2623,10 +2714,10 @@
     "view_count": 132,
     "is_new": false,
     "source": "streams",
-    "source_position": 175
+    "source_position": 177
   },
   {
-    "list_position": 203,
+    "list_position": 210,
     "date": "2025-11-01",
     "category": "Bhagavata Saroddhara",
     "title": "Day 79- Bhagavata Saroddhara -1st Nov 2025 - ब्रह्मोपदेशप्रकरण- 169-171- by Sri Vijayananda",
@@ -2636,10 +2727,10 @@
     "view_count": 23,
     "is_new": false,
     "source": "videos",
-    "source_position": 28
+    "source_position": 33
   },
   {
-    "list_position": 204,
+    "list_position": 211,
     "date": "2025-11-15",
     "category": "Bhagavata Saroddhara",
     "title": "Day 80- Bhagavata Saroddhara -15/Nov/2025 - प्रवृत्तकर्मत्याग- 172-173- by Sri Vijayananda",
@@ -2649,10 +2740,10 @@
     "view_count": 23,
     "is_new": false,
     "source": "videos",
-    "source_position": 29
+    "source_position": 34
   },
   {
-    "list_position": 205,
+    "list_position": 212,
     "date": "2025-10-12",
     "category": "Dhyana & Anusandhana (NKHK)",
     "title": "Pranayama and Dhyana Marathi Satsanga 12th Oct 2025",
@@ -2662,10 +2753,10 @@
     "view_count": 230,
     "is_new": false,
     "source": "streams",
-    "source_position": 176
+    "source_position": 178
   },
   {
-    "list_position": 206,
+    "list_position": 213,
     "date": "2025-08-17",
     "category": "Sandhyavandana Online",
     "title": "Sandhyaonline -17th August 2025",
@@ -2675,10 +2766,10 @@
     "view_count": 516,
     "is_new": false,
     "source": "streams",
-    "source_position": 177
+    "source_position": 179
   },
   {
-    "list_position": 207,
+    "list_position": 214,
     "date": "2025-08-03",
     "category": "SriRaghavendra Swami",
     "title": "SriRaghavendra swamincha Charitra ,mahima - 3rd Aug 2025",
@@ -2688,10 +2779,10 @@
     "view_count": 273,
     "is_new": false,
     "source": "streams",
-    "source_position": 178
+    "source_position": 180
   },
   {
-    "list_position": 208,
+    "list_position": 215,
     "date": "2025-08-03",
     "category": "Sandhyavandana Online",
     "title": "Sandhyavandana-ONLINE-Kannada-3rd Aug 2025",
@@ -2701,10 +2792,10 @@
     "view_count": 515,
     "is_new": false,
     "source": "streams",
-    "source_position": 179
+    "source_position": 181
   },
   {
-    "list_position": 209,
+    "list_position": 216,
     "date": "2025-08-02",
     "category": "SriRaghavendra Swami",
     "title": "SriRaghavendra Swamincha Charitra ,Mahima-DakshiniMarathi 2nd Aug 2025",
@@ -2714,10 +2805,10 @@
     "view_count": 452,
     "is_new": false,
     "source": "streams",
-    "source_position": 180
+    "source_position": 182
   },
   {
-    "list_position": 210,
+    "list_position": 217,
     "date": "2025-07-28",
     "category": "SriJayateertha Stuti",
     "title": "SrijayateerthaStuti -Shloka 14,15,16-Artha-Marathi -28th July 2025 Mangala",
@@ -2727,10 +2818,10 @@
     "view_count": 83,
     "is_new": false,
     "source": "streams",
-    "source_position": 181
+    "source_position": 183
   },
   {
-    "list_position": 211,
+    "list_position": 218,
     "date": "2025-07-27",
     "category": "SriJayateertha (Teekacharya) Charitra & Mahima",
     "title": "SriJayateerthastiti-shloka12,13-Artha-Marathi",
@@ -2740,10 +2831,10 @@
     "view_count": 95,
     "is_new": false,
     "source": "streams",
-    "source_position": 182
+    "source_position": 184
   },
   {
-    "list_position": 212,
+    "list_position": 219,
     "date": "2025-07-25",
     "category": "SriJayateertha Stuti",
     "title": "SriJayateerthastuti-shloka10,11-Marathi-artha-25thJuly2025",
@@ -2753,10 +2844,10 @@
     "view_count": 78,
     "is_new": false,
     "source": "streams",
-    "source_position": 183
+    "source_position": 185
   },
   {
-    "list_position": 213,
+    "list_position": 220,
     "date": "2025-07-25",
     "category": "SriJayateertha Stuti",
     "title": "SriJayateerthastuti-shloka8,9-artha-Marathi",
@@ -2766,10 +2857,10 @@
     "view_count": 75,
     "is_new": false,
     "source": "streams",
-    "source_position": 184
+    "source_position": 186
   },
   {
-    "list_position": 214,
+    "list_position": 221,
     "date": "2025-07-23",
     "category": "SriJayateertha Stuti",
     "title": "SriJayateerthastuti -artha-marathi-shloka 6,7- 23July2025",
@@ -2779,10 +2870,10 @@
     "view_count": 109,
     "is_new": false,
     "source": "streams",
-    "source_position": 185
+    "source_position": 187
   },
   {
-    "list_position": 215,
+    "list_position": 222,
     "date": "2025-07-20",
     "category": "SriJayateertha Stuti",
     "title": "Srijayateerthastuti - marathi - artha -shloka 4,5-20th July 2025",
@@ -2792,10 +2883,10 @@
     "view_count": 135,
     "is_new": false,
     "source": "streams",
-    "source_position": 186
+    "source_position": 188
   },
   {
-    "list_position": 216,
+    "list_position": 223,
     "date": "2025-07-20",
     "category": "Sandhyavandana Online",
     "title": "Sandhyavandana-ONLINE- kannada-day2-20thJuly2025",
@@ -2805,10 +2896,10 @@
     "view_count": 1600,
     "is_new": false,
     "source": "streams",
-    "source_position": 187
+    "source_position": 189
   },
   {
-    "list_position": 217,
+    "list_position": 224,
     "date": "2025-07-18",
     "category": "SriJayateertha Stuti",
     "title": "Srijayateerthastuti-Shloka3 - Marathi artha-18th July 2025",
@@ -2818,23 +2909,23 @@
     "view_count": 85,
     "is_new": false,
     "source": "streams",
-    "source_position": 188
+    "source_position": 190
   },
   {
-    "list_position": 218,
+    "list_position": 225,
     "date": "2025-07-20",
     "category": "SriJayateertha Stuti",
     "title": "-Artha-Marathi-Shloka2-SriJayateerthastuti",
     "video_id": "nKuu16YNE-g",
     "url": "https://www.youtube.com/watch?v=nKuu16YNE-g",
     "duration_min": 21.0,
-    "view_count": 146,
+    "view_count": 147,
     "is_new": false,
     "source": "streams",
-    "source_position": 189
+    "source_position": 191
   },
   {
-    "list_position": 219,
+    "list_position": 226,
     "date": "2025-07-16",
     "category": "SriJayateertha Stuti",
     "title": "SriJayateerthastuti artha-Marathi-Shloka1-Day1-16th July 2025",
@@ -2844,10 +2935,10 @@
     "view_count": 282,
     "is_new": false,
     "source": "streams",
-    "source_position": 190
+    "source_position": 192
   },
   {
-    "list_position": 220,
+    "list_position": 227,
     "date": "2025-07-13",
     "category": "SriJayateertha (Teekacharya) Charitra & Mahima",
     "title": "Teekacharya's charitra in Marathi -Day2- 13th July 2025",
@@ -2857,10 +2948,10 @@
     "view_count": 411,
     "is_new": false,
     "source": "streams",
-    "source_position": 191
+    "source_position": 193
   },
   {
-    "list_position": 221,
+    "list_position": 228,
     "date": "2025-07-13",
     "category": "Sandhyavandana (Other)",
     "title": "NKHK-Sandhyavandanakannada Online-day1-13th July2025",
@@ -2870,10 +2961,10 @@
     "view_count": 1500,
     "is_new": false,
     "source": "streams",
-    "source_position": 192
+    "source_position": 194
   },
   {
-    "list_position": 222,
+    "list_position": 229,
     "date": "2025-07-12",
     "category": "SriJayateertha (Teekacharya) Charitra & Mahima",
     "title": "SriTeekacharya Charitra and mahima-Marathi-12th July2025",
@@ -2883,10 +2974,10 @@
     "view_count": 609,
     "is_new": false,
     "source": "streams",
-    "source_position": 193
+    "source_position": 195
   },
   {
-    "list_position": 223,
+    "list_position": 230,
     "date": "2025-06-28",
     "category": "Bhagavata Saroddhara",
     "title": "Day 78- Bhagavata Saroddhara -28th June 2025 - ब्रह्मोपदेशप्रकरण- 168-2- by Sri Vijayananda",
@@ -2896,10 +2987,10 @@
     "view_count": 50,
     "is_new": false,
     "source": "videos",
-    "source_position": 30
+    "source_position": 35
   },
   {
-    "list_position": 224,
+    "list_position": 231,
     "date": "2025-06-14",
     "category": "Bhagavata Saroddhara",
     "title": "Day 77- Bhagavata Saroddhara -14th June 2025 - ब्रह्मोपदेशप्रकरण- 168-1- by Sri Vijayananda",
@@ -2909,10 +3000,10 @@
     "view_count": 34,
     "is_new": false,
     "source": "videos",
-    "source_position": 31
+    "source_position": 36
   },
   {
-    "list_position": 225,
+    "list_position": 232,
     "date": "2025-06-08",
     "category": "Bhagavata Saroddhara",
     "title": "Day 76- Bhagavata Saroddhara -8th June 2025 - ब्रह्मोपदेशप्रकरण- 167- by Sri Vijayananda",
@@ -2922,10 +3013,10 @@
     "view_count": 49,
     "is_new": false,
     "source": "videos",
-    "source_position": 32
+    "source_position": 37
   },
   {
-    "list_position": 226,
+    "list_position": 233,
     "date": "2025-05-31",
     "category": "Bhagavata Saroddhara",
     "title": "Day 75- Bhagavata Saroddhara -31st May 2025 - ब्रह्मोपदेशप्रकरण- 166- by Sri Vijayananda",
@@ -2935,10 +3026,10 @@
     "view_count": 61,
     "is_new": false,
     "source": "videos",
-    "source_position": 33
+    "source_position": 38
   },
   {
-    "list_position": 227,
+    "list_position": 234,
     "date": "2025-05-18",
     "category": "Bhagavata Saroddhara",
     "title": "Day 74- Bhagavata Saroddhara -18th May 2025 - ब्रह्मोपदेशप्रकरण- 164-165- by Sri Vijayananda",
@@ -2948,10 +3039,10 @@
     "view_count": 39,
     "is_new": false,
     "source": "videos",
-    "source_position": 34
+    "source_position": 39
   },
   {
-    "list_position": 228,
+    "list_position": 235,
     "date": "2025-04-27",
     "category": "Bhagavata Saroddhara",
     "title": "Day 73- Bhagavata Saroddhara -27th April 2025 - ब्रह्मोपदेशप्रकरण- 163- by Sri Vijayananda",
@@ -2961,10 +3052,10 @@
     "view_count": 35,
     "is_new": false,
     "source": "videos",
-    "source_position": 35
+    "source_position": 40
   },
   {
-    "list_position": 229,
+    "list_position": 236,
     "date": "2025-04-05",
     "category": "Bhagavata Saroddhara",
     "title": "Day 73- Bhagavata Saroddhara - 5th April 2025 - ब्रह्मोपदेशप्रकरण- 163- by Sri Vijayananda",
@@ -2974,10 +3065,10 @@
     "view_count": 22,
     "is_new": false,
     "source": "videos",
-    "source_position": 36
+    "source_position": 41
   },
   {
-    "list_position": 230,
+    "list_position": 237,
     "date": "2025-04-01",
     "category": "SriRaghoottama Teertha",
     "title": "NKHK SriRaghoottamaTeertha stotra 1st April",
@@ -2987,10 +3078,10 @@
     "view_count": 52,
     "is_new": false,
     "source": "streams",
-    "source_position": 194
+    "source_position": 196
   },
   {
-    "list_position": 231,
+    "list_position": 238,
     "date": "2025-03-31",
     "category": "SriRaghoottama Teertha",
     "title": "NKHK SriRaghoottamastotra Kannada 31st March",
@@ -3000,10 +3091,10 @@
     "view_count": 59,
     "is_new": false,
     "source": "streams",
-    "source_position": 195
+    "source_position": 197
   },
   {
-    "list_position": 232,
+    "list_position": 239,
     "date": "2025-03-29",
     "category": "Bhagavata Saroddhara",
     "title": "Day 72- Bhagavata Saroddhara - 29th March 2025 - ब्रह्मोपदेशप्रकरण- 162- by Sri Vijayananda",
@@ -3013,10 +3104,10 @@
     "view_count": 34,
     "is_new": false,
     "source": "videos",
-    "source_position": 37
+    "source_position": 42
   },
   {
-    "list_position": 233,
+    "list_position": 240,
     "date": "2025-03-24",
     "category": "SriRaghoottama Teertha",
     "title": "SriRaghottamaTeertha stotra managala 24th March 2025",
@@ -3026,10 +3117,10 @@
     "view_count": 94,
     "is_new": false,
     "source": "streams",
-    "source_position": 196
+    "source_position": 198
   },
   {
-    "list_position": 234,
+    "list_position": 241,
     "date": "2025-03-24",
     "category": "SriRaghoottama Teertha",
     "title": "SriRaghoottamastotra artha",
@@ -3039,10 +3130,10 @@
     "view_count": 70,
     "is_new": false,
     "source": "streams",
-    "source_position": 197
+    "source_position": 199
   },
   {
-    "list_position": 235,
+    "list_position": 242,
     "date": "2025-03-17",
     "category": "SriRaghoottama Teertha",
     "title": "SriRaghoottamastotra Artha",
@@ -3052,10 +3143,10 @@
     "view_count": 158,
     "is_new": false,
     "source": "streams",
-    "source_position": 198
+    "source_position": 200
   },
   {
-    "list_position": 236,
+    "list_position": 243,
     "date": "2025-03-08",
     "category": "Bhagavata Saroddhara",
     "title": "Day 71- Bhagavata Saroddhara - 8th March 2025 - ब्रह्मोपदेशप्रकरण- 160-161 by Sri Vijayananda",
@@ -3065,10 +3156,10 @@
     "view_count": 17,
     "is_new": false,
     "source": "videos",
-    "source_position": 38
+    "source_position": 43
   },
   {
-    "list_position": 237,
+    "list_position": 244,
     "date": "2025-02-23",
     "category": "SriRaghoottama Teertha",
     "title": "SriSriRaghoottamateertha Stotra - Marathi class- 23rd Feb",
@@ -3078,10 +3169,10 @@
     "view_count": 164,
     "is_new": false,
     "source": "streams",
-    "source_position": 199
+    "source_position": 201
   },
   {
-    "list_position": 238,
+    "list_position": 245,
     "date": "2025-02-22",
     "category": "Bhagavata Saroddhara",
     "title": "Day 69- Bhagavata Saroddhara - 22nd Feb 2025 - ब्रह्मोपदेशप्रकरण- 158-2-by Sri Vijayananda",
@@ -3091,10 +3182,10 @@
     "view_count": 23,
     "is_new": false,
     "source": "videos",
-    "source_position": 39
+    "source_position": 44
   },
   {
-    "list_position": 239,
+    "list_position": 246,
     "date": "2025-03-01",
     "category": "Bhagavata Saroddhara",
     "title": "Day 70- Bhagavata Saroddhara - 1st March 2025 - ब्रह्मोपदेशप्रकरण- 159-1-by Sri Vijayananda",
@@ -3104,10 +3195,10 @@
     "view_count": 21,
     "is_new": false,
     "source": "videos",
-    "source_position": 40
+    "source_position": 45
   },
   {
-    "list_position": 240,
+    "list_position": 247,
     "date": "2025-02-09",
     "category": "SriRaghoottama Teertha",
     "title": "SriRaghoottama stotra -Marathi -09th Feb 2025",
@@ -3117,10 +3208,10 @@
     "view_count": 196,
     "is_new": false,
     "source": "streams",
-    "source_position": 200
+    "source_position": 202
   },
   {
-    "list_position": 241,
+    "list_position": 248,
     "date": "2025-01-05",
     "category": "Sandhyavandana Online",
     "title": "Sandhyaonline 5th Jan 2025",
@@ -3130,10 +3221,10 @@
     "view_count": 230,
     "is_new": false,
     "source": "streams",
-    "source_position": 201
+    "source_position": 203
   },
   {
-    "list_position": 242,
+    "list_position": 249,
     "date": "2024-12-29",
     "category": "Sandhyavandana Online",
     "title": "sandhyaonline 29th Dec 2024",
@@ -3143,10 +3234,10 @@
     "view_count": 158,
     "is_new": false,
     "source": "streams",
-    "source_position": 202
+    "source_position": 204
   },
   {
-    "list_position": 243,
+    "list_position": 250,
     "date": "2024-12-15",
     "category": "Sandhyavandana Online",
     "title": "Sandhyaonline 15th Dec",
@@ -3156,10 +3247,10 @@
     "view_count": 104,
     "is_new": false,
     "source": "streams",
-    "source_position": 203
+    "source_position": 205
   },
   {
-    "list_position": 244,
+    "list_position": 251,
     "date": "2024-12-08",
     "category": "Sandhyavandana Online",
     "title": "sandhyaonline 8th Dec 2024",
@@ -3169,10 +3260,10 @@
     "view_count": 140,
     "is_new": false,
     "source": "streams",
-    "source_position": 204
+    "source_position": 206
   },
   {
-    "list_position": 245,
+    "list_position": 252,
     "date": "2024-12-01",
     "category": "Sandhyavandana Online",
     "title": "Sandhyaonline 1st Dec 2024",
@@ -3182,10 +3273,10 @@
     "view_count": 917,
     "is_new": false,
     "source": "streams",
-    "source_position": 205
+    "source_position": 207
   },
   {
-    "list_position": 246,
+    "list_position": 253,
     "date": "2024-11-24",
     "category": "Sandhyavandana Online",
     "title": "Sandhyaonline 24th Nov",
@@ -3195,10 +3286,10 @@
     "view_count": 113,
     "is_new": false,
     "source": "streams",
-    "source_position": 206
+    "source_position": 208
   },
   {
-    "list_position": 247,
+    "list_position": 254,
     "date": "2024-11-17",
     "category": "Sandhyavandana Online",
     "title": "SandhyaOnline 17th Nov",
@@ -3208,10 +3299,10 @@
     "view_count": 101,
     "is_new": false,
     "source": "streams",
-    "source_position": 207
+    "source_position": 209
   },
   {
-    "list_position": 248,
+    "list_position": 255,
     "date": "2024-11-03",
     "category": "Sandhyavandana Online",
     "title": "sandhyaonline 3rd Nov",
@@ -3221,23 +3312,23 @@
     "view_count": 105,
     "is_new": false,
     "source": "streams",
-    "source_position": 208
+    "source_position": 210
   },
   {
-    "list_position": 249,
+    "list_position": 256,
     "date": "2024-10",
     "category": "Sandhyavandana Online",
     "title": "Sandhyavandana Online Oct 2024",
     "video_id": "UKSWDE-dpSE",
     "url": "https://www.youtube.com/watch?v=UKSWDE-dpSE",
     "duration_min": 87.7,
-    "view_count": 268,
+    "view_count": 269,
     "is_new": false,
     "source": "streams",
-    "source_position": 209
+    "source_position": 211
   },
   {
-    "list_position": 250,
+    "list_position": 257,
     "date": "2024-10",
     "category": "Sandhyavandana Online",
     "title": "Sandhyavandana online Oct 2024 -",
@@ -3247,10 +3338,10 @@
     "view_count": 64,
     "is_new": false,
     "source": "streams",
-    "source_position": 210
+    "source_position": 212
   },
   {
-    "list_position": 251,
+    "list_position": 258,
     "date": "2024-02-15",
     "category": "Bhagavata Saroddhara",
     "title": "Day 68- Bhagavata Saroddhara -15th Feb 2024 - ब्रह्मोपदेशप्रकरण- 158-1- by Sri Vijayananda",
@@ -3260,10 +3351,10 @@
     "view_count": 24,
     "is_new": false,
     "source": "videos",
-    "source_position": 41
+    "source_position": 46
   },
   {
-    "list_position": 252,
+    "list_position": 259,
     "date": "2024-12-28",
     "category": "Bhagavata Saroddhara",
     "title": "Day 67- Bhagavata Saroddhara -28th Dec 2024 - ब्रह्मोपदेशप्रकरण- 157- by Sri Vijayananda",
@@ -3273,10 +3364,10 @@
     "view_count": 30,
     "is_new": false,
     "source": "videos",
-    "source_position": 42
+    "source_position": 47
   },
   {
-    "list_position": 253,
+    "list_position": 260,
     "date": "2025-01-25",
     "category": "Bhagavata Saroddhara",
     "title": "Day 66- Bhagavata Saroddhara -25th Jan 2025 - ब्रह्मोपदेशप्रकरण- 154-156- by Sri Vijayananda",
@@ -3286,10 +3377,10 @@
     "view_count": 14,
     "is_new": false,
     "source": "videos",
-    "source_position": 43
+    "source_position": 48
   },
   {
-    "list_position": 254,
+    "list_position": 261,
     "date": "2024-12-28",
     "category": "Bhagavata Saroddhara",
     "title": "Day 65- Bhagavata Saroddhara -28th Dec 2024 - ब्रह्मोपदेशप्रकरण- 152-153- by Sri Vijayananda",
@@ -3299,10 +3390,10 @@
     "view_count": 66,
     "is_new": false,
     "source": "videos",
-    "source_position": 44
+    "source_position": 49
   },
   {
-    "list_position": 255,
+    "list_position": 262,
     "date": "2024-12-07",
     "category": "Bhagavata Saroddhara",
     "title": "Day 64- Bhagavata Saroddhara -7th Dec 2024 - ब्रह्मोपदेशप्रकरण- 150-151- by Sri Vijayananda",
@@ -3312,10 +3403,10 @@
     "view_count": 38,
     "is_new": false,
     "source": "videos",
-    "source_position": 45
+    "source_position": 50
   },
   {
-    "list_position": 256,
+    "list_position": 263,
     "date": "2024-11",
     "category": "Bhagavata Saroddhara",
     "title": "Day 63- Bhagavata Saroddhara -3oth Nov 2024 - ब्रह्मोपदेशप्रकरण- 149- by Sri Vijayananda",
@@ -3325,10 +3416,10 @@
     "view_count": 41,
     "is_new": false,
     "source": "videos",
-    "source_position": 46
+    "source_position": 51
   },
   {
-    "list_position": 257,
+    "list_position": 264,
     "date": "2024-11-23",
     "category": "Bhagavata Saroddhara",
     "title": "Day 62- Bhagavata Saroddhara -23rd Nov 2024 - ब्रह्मोपदेशप्रकरण- 148- by Sri Vijayananda",
@@ -3338,10 +3429,10 @@
     "view_count": 37,
     "is_new": false,
     "source": "videos",
-    "source_position": 47
+    "source_position": 52
   },
   {
-    "list_position": 258,
+    "list_position": 265,
     "date": "2024-11-09",
     "category": "Bhagavata Saroddhara",
     "title": "Day 61- Bhagavata Saroddhara -9th Nov 2024 - ब्रह्मोपदेशप्रकरण- 147- by Sri Vijayananda",
@@ -3351,10 +3442,10 @@
     "view_count": 37,
     "is_new": false,
     "source": "videos",
-    "source_position": 48
+    "source_position": 53
   },
   {
-    "list_position": 259,
+    "list_position": 266,
     "date": "2024-10-26",
     "category": "Bhagavata Saroddhara",
     "title": "Day 60- Bhagavata Saroddhara -26th Oct 2024 - इन्द्रियजयप्रकरण- 144-146- by Sri Vijayananda",
@@ -3364,10 +3455,10 @@
     "view_count": 22,
     "is_new": false,
     "source": "videos",
-    "source_position": 49
+    "source_position": 54
   },
   {
-    "list_position": 260,
+    "list_position": 267,
     "date": "2024-10-20",
     "category": "Bhagavata Saroddhara",
     "title": "Day 59- Bhagavata Saroddhara -20th Oct 2024 - इन्द्रियजयप्रकरण- 141-143- by Sri Vijayananda",
@@ -3377,10 +3468,10 @@
     "view_count": 60,
     "is_new": false,
     "source": "videos",
-    "source_position": 50
+    "source_position": 55
   },
   {
-    "list_position": 261,
+    "list_position": 268,
     "date": "2024-10-12",
     "category": "Bhagavata Saroddhara",
     "title": "Day 58- Bhagavata Saroddhara -12th Oct 2024 - इन्द्रियजयप्रकरण- 139-140- by Sri Vijayananda",
@@ -3390,10 +3481,10 @@
     "view_count": 55,
     "is_new": false,
     "source": "videos",
-    "source_position": 51
+    "source_position": 56
   },
   {
-    "list_position": 262,
+    "list_position": 269,
     "date": "2024-10-05",
     "category": "Bhagavata Saroddhara",
     "title": "Day 57- Bhagavata Saroddhara -5th Oct 2024 - इन्द्रियजयप्रकरण- 138-  by Sri Vijayananda",
@@ -3403,10 +3494,10 @@
     "view_count": 32,
     "is_new": false,
     "source": "videos",
-    "source_position": 52
+    "source_position": 57
   },
   {
-    "list_position": 263,
+    "list_position": 270,
     "date": "2024-09-28",
     "category": "Bhagavata Saroddhara",
     "title": "Day 56- Bhagavata Saroddhara -28th Sept 2024 - महन्निन्दावर्जनप्रकरण- 136-137-  by Sri Vijayananda",
@@ -3416,10 +3507,10 @@
     "view_count": 52,
     "is_new": false,
     "source": "videos",
-    "source_position": 53
+    "source_position": 58
   },
   {
-    "list_position": 264,
+    "list_position": 271,
     "date": "2024-08-15",
     "category": "Bhagavata Saroddhara",
     "title": "Day 55- Bhagavata Saroddhara -15th Aug 2024 - आत्मप्रशंसावर्जनम्- 133-135 -  by Sri Vijayananda",
@@ -3429,10 +3520,10 @@
     "view_count": 50,
     "is_new": false,
     "source": "videos",
-    "source_position": 54
+    "source_position": 59
   },
   {
-    "list_position": 265,
+    "list_position": 272,
     "date": "2024-06-29",
     "category": "Bhagavata Saroddhara",
     "title": "Day 53- Bhagavata Saroddhara -29th June 2024 - महन्निन्दावर्जनप्रकरण- 132(1) -  by Sri Vijayananda",
@@ -3442,10 +3533,10 @@
     "view_count": 36,
     "is_new": false,
     "source": "videos",
-    "source_position": 55
+    "source_position": 60
   },
   {
-    "list_position": 266,
+    "list_position": 273,
     "date": "2024-07-13",
     "category": "Bhagavata Saroddhara",
     "title": "Day 54- Bhagavata Saroddhara -13th July 2024 - महन्निन्दावर्जनप्रकरण- 132(2)-  by Sri Vijayananda",
@@ -3455,10 +3546,10 @@
     "view_count": 44,
     "is_new": false,
     "source": "videos",
-    "source_position": 56
+    "source_position": 61
   },
   {
-    "list_position": 267,
+    "list_position": 274,
     "date": "2024-06-22",
     "category": "Bhagavata Saroddhara",
     "title": "Day 52- Bhagavata Saroddhara -22nd June 2024 - महन्निन्दावर्जनप्रकरण- 129-131 -  by Sri Vijayananda",
@@ -3468,10 +3559,10 @@
     "view_count": 50,
     "is_new": false,
     "source": "videos",
-    "source_position": 57
+    "source_position": 62
   },
   {
-    "list_position": 268,
+    "list_position": 275,
     "date": "2024-06-01",
     "category": "Bhagavata Saroddhara",
     "title": "Day 51- Bhagavata Saroddhara -1st June 2024 - महन्निन्दावर्जनप्रकरण- 126-128 -  by Sri Vijayananda",
@@ -3481,10 +3572,10 @@
     "view_count": 45,
     "is_new": false,
     "source": "videos",
-    "source_position": 58
+    "source_position": 63
   },
   {
-    "list_position": 269,
+    "list_position": 276,
     "date": "2024-05-19",
     "category": "Bhagavata Saroddhara",
     "title": "Day 49- Bhagavata Saroddhara -19th May 2024 - महत्सेवाप्रशंसाप्रकरण- 119-121 -  by Sri Vijayananda",
@@ -3494,10 +3585,10 @@
     "view_count": 51,
     "is_new": false,
     "source": "videos",
-    "source_position": 59
+    "source_position": 64
   },
   {
-    "list_position": 270,
+    "list_position": 277,
     "date": "2024-05-26",
     "category": "Bhagavata Saroddhara",
     "title": "Day 50- Bhagavata Saroddhara -26th May 2024 - महन्निन्दावर्जनप्रकरण- 122-125 -  by Sri Vijayananda",
@@ -3507,10 +3598,10 @@
     "view_count": 74,
     "is_new": false,
     "source": "videos",
-    "source_position": 60
+    "source_position": 65
   },
   {
-    "list_position": 271,
+    "list_position": 278,
     "date": "2024-05-04",
     "category": "Bhagavata Saroddhara",
     "title": "Day 47- Bhagavata Saroddhara -4th May 2024 - महत्सेवाप्रशमशाप्ररण- 115-116 -  by Sri Vijayananda",
@@ -3520,10 +3611,10 @@
     "view_count": 46,
     "is_new": false,
     "source": "videos",
-    "source_position": 61
+    "source_position": 66
   },
   {
-    "list_position": 272,
+    "list_position": 279,
     "date": "2024-05-12",
     "category": "Bhagavata Saroddhara",
     "title": "Day 48- Bhagavata Saroddhara -12th May 2024 - महत्सेवाप्रशंसाप्रकरण- 117-118 -  by Sri Vijayananda",
@@ -3533,10 +3624,10 @@
     "view_count": 28,
     "is_new": false,
     "source": "videos",
-    "source_position": 62
+    "source_position": 67
   },
   {
-    "list_position": 273,
+    "list_position": 280,
     "date": "2024-04-20",
     "category": "Bhagavata Saroddhara",
     "title": "Day 46- Bhagavata Saroddhara -20th April 2024 - महत्सेवाप्रशमशाप्ररण- 112-114 -  by Sri Vijayananda",
@@ -3546,10 +3637,10 @@
     "view_count": 47,
     "is_new": false,
     "source": "videos",
-    "source_position": 63
+    "source_position": 68
   },
   {
-    "list_position": 274,
+    "list_position": 281,
     "date": "2024-04-13",
     "category": "Bhagavata Saroddhara",
     "title": "Day 45- Bhagavata Saroddhara -13th April 2024 - महत्समागमप्रकरण-Shloka 107-111 -  by Sri Vijayananda",
@@ -3559,10 +3650,10 @@
     "view_count": 28,
     "is_new": false,
     "source": "videos",
-    "source_position": 64
+    "source_position": 69
   },
   {
-    "list_position": 275,
+    "list_position": 282,
     "date": "2024-04-06",
     "category": "Bhagavata Saroddhara",
     "title": "Day 44- Bhagavata Saroddhara - 6th April 2024 - महत्समागमप्रकरण-Shloka 104-105 -  by Sri Vijayananda",
@@ -3572,10 +3663,10 @@
     "view_count": 30,
     "is_new": false,
     "source": "videos",
-    "source_position": 65
+    "source_position": 70
   },
   {
-    "list_position": 276,
+    "list_position": 283,
     "date": "2024-03-30",
     "category": "Bhagavata Saroddhara",
     "title": "Day 43- Bhagavata Saroddhara - 30th Mar 2024 - महत्समागमप्रकरण-Shloka 102-103 -  by Sri Vijayananda",
@@ -3585,10 +3676,10 @@
     "view_count": 29,
     "is_new": false,
     "source": "videos",
-    "source_position": 66
+    "source_position": 71
   },
   {
-    "list_position": 277,
+    "list_position": 284,
     "date": "2024-03-23",
     "category": "Bhagavata Saroddhara",
     "title": "Day 42- Bhagavata Saroddhara -23rdMar 2024 - Shloka 100-101 -  by Sri Vijayananda",
@@ -3598,10 +3689,10 @@
     "view_count": 25,
     "is_new": false,
     "source": "videos",
-    "source_position": 67
+    "source_position": 72
   },
   {
-    "list_position": 278,
+    "list_position": 285,
     "date": "2024-03-16",
     "category": "Bhagavata Saroddhara",
     "title": "Day 41- Bhagavata Saroddhara -16thMar 2024 - Shloka 98-99 -  by Sri Vijayananda",
@@ -3611,10 +3702,10 @@
     "view_count": 30,
     "is_new": false,
     "source": "videos",
-    "source_position": 68
+    "source_position": 73
   },
   {
-    "list_position": 279,
+    "list_position": 286,
     "date": "2024-02-24",
     "category": "Bhagavata Saroddhara",
     "title": "Day 40- Bhagavata Saroddhara -24thFeb  2024 - Shloka 96-97 -  by Sri Vijayananda",
@@ -3624,10 +3715,10 @@
     "view_count": 33,
     "is_new": false,
     "source": "videos",
-    "source_position": 69
+    "source_position": 74
   },
   {
-    "list_position": 280,
+    "list_position": 287,
     "date": "2024-02-17",
     "category": "Bhagavata Saroddhara",
     "title": "Day 39- Bhagavata Saroddhara -17thFeb  2024 - Shloka 94-95 -  by Sri Vijayananda",
@@ -3637,10 +3728,10 @@
     "view_count": 37,
     "is_new": false,
     "source": "videos",
-    "source_position": 70
+    "source_position": 75
   },
   {
-    "list_position": 281,
+    "list_position": 288,
     "date": "2024-02-10",
     "category": "Bhagavata Saroddhara",
     "title": "Day 38- Bhagavata Saroddhara -10thFeb  2024 - Shloka 92-93 -  by Sri Vijayananda",
@@ -3650,10 +3741,10 @@
     "view_count": 38,
     "is_new": false,
     "source": "videos",
-    "source_position": 71
+    "source_position": 76
   },
   {
-    "list_position": 282,
+    "list_position": 289,
     "date": "2024-02-03",
     "category": "Bhagavata Saroddhara",
     "title": "Day 37- Bhagavata Saroddhara -3rdFeb  2024 - Shloka 88-91 -  by Sri Vijayananda",
@@ -3663,23 +3754,23 @@
     "view_count": 70,
     "is_new": false,
     "source": "videos",
-    "source_position": 72
+    "source_position": 77
   },
   {
-    "list_position": 283,
+    "list_position": 290,
     "date": "2024-01-28",
     "category": "Bhagavata Saroddhara",
     "title": "Day 36- Bhagavata Saroddhara -28th Jan  2024 - Shloka 85-87 -  by Sri Vijayananda",
     "video_id": "m-Up2q__su8",
     "url": "https://www.youtube.com/watch?v=m-Up2q__su8",
     "duration_min": 46.6,
-    "view_count": 44,
+    "view_count": 45,
     "is_new": false,
     "source": "videos",
-    "source_position": 73
+    "source_position": 78
   },
   {
-    "list_position": 284,
+    "list_position": 291,
     "date": "2024-01-21",
     "category": "Bhagavata Saroddhara",
     "title": "Day 35- Bhagavata Saroddhara -21st Jan  2024 - Shloka 82-84 -  by Sri Vijayananda",
@@ -3689,10 +3780,10 @@
     "view_count": 32,
     "is_new": false,
     "source": "videos",
-    "source_position": 74
+    "source_position": 79
   },
   {
-    "list_position": 285,
+    "list_position": 292,
     "date": "2024-01-14",
     "category": "Bhagavata Saroddhara",
     "title": "Day 34- Bhagavata Saroddhara -14th Jan  2024 - Shloka 79-81 -  by Sri Vijayananda",
@@ -3702,23 +3793,23 @@
     "view_count": 55,
     "is_new": false,
     "source": "videos",
-    "source_position": 75
+    "source_position": 80
   },
   {
-    "list_position": 286,
+    "list_position": 293,
     "date": "2024-01-06",
     "category": "Bhagavata Saroddhara",
     "title": "Day 33- Bhagavata Saroddhara -6th Jan  2024 - Shloka 76-78 -  by Sri Vijayananda",
     "video_id": "_gHJd7Gc2Cs",
     "url": "https://www.youtube.com/watch?v=_gHJd7Gc2Cs",
     "duration_min": 56.0,
-    "view_count": 45,
+    "view_count": 49,
     "is_new": false,
     "source": "videos",
-    "source_position": 76
+    "source_position": 81
   },
   {
-    "list_position": 287,
+    "list_position": 294,
     "date": "2023-12-31",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya- Devapooja 31st Dec 2023",
@@ -3728,10 +3819,10 @@
     "view_count": 383,
     "is_new": false,
     "source": "streams",
-    "source_position": 211
+    "source_position": 213
   },
   {
-    "list_position": 288,
+    "list_position": 295,
     "date": "2023-12-23",
     "category": "Bhagavata Saroddhara",
     "title": "Day 32(2) - Bhagavata Saroddhara -23th Dec  2023 - Shloka 72- by Sri Vijayananda",
@@ -3741,49 +3832,49 @@
     "view_count": 31,
     "is_new": false,
     "source": "videos",
-    "source_position": 77
+    "source_position": 82
   },
   {
-    "list_position": 289,
+    "list_position": 296,
     "date": "2023-12-23",
     "category": "Bhagavata Saroddhara",
     "title": "Day 32(4) - Bhagavata Saroddhara -23th Dec  2023 - Shloka 74- by Sri Vijayananda",
     "video_id": "tZItsQ493Nw",
     "url": "https://www.youtube.com/watch?v=tZItsQ493Nw",
     "duration_min": 16.8,
-    "view_count": 30,
+    "view_count": 32,
     "is_new": false,
     "source": "videos",
-    "source_position": 78
+    "source_position": 83
   },
   {
-    "list_position": 290,
+    "list_position": 297,
     "date": "2023-12-23",
     "category": "Bhagavata Saroddhara",
     "title": "Day 32(5) - Bhagavata Saroddhara -23th Dec  2023 - Shloka 75- by Sri Vijayananda",
     "video_id": "Kv6_atigPL8",
     "url": "https://www.youtube.com/watch?v=Kv6_atigPL8",
     "duration_min": 8.8,
-    "view_count": 20,
+    "view_count": 24,
     "is_new": false,
     "source": "videos",
-    "source_position": 79
+    "source_position": 84
   },
   {
-    "list_position": 291,
+    "list_position": 298,
     "date": "2023-12-23",
     "category": "Bhagavata Saroddhara",
     "title": "Day 32(3) - Bhagavata Saroddhara -23th Dec  2023 - Shloka 73- by Sri Vijayananda",
     "video_id": "jDPLX0SDP-0",
     "url": "https://www.youtube.com/watch?v=jDPLX0SDP-0",
     "duration_min": 8.0,
-    "view_count": 22,
+    "view_count": 23,
     "is_new": false,
     "source": "videos",
-    "source_position": 80
+    "source_position": 85
   },
   {
-    "list_position": 292,
+    "list_position": 299,
     "date": "2023-12-23",
     "category": "Bhagavata Saroddhara",
     "title": "Day 32(1) - Bhagavata Saroddhara -23th Dec  2023 - Shloka 71- by Sri Vijayananda",
@@ -3793,10 +3884,10 @@
     "view_count": 34,
     "is_new": false,
     "source": "videos",
-    "source_position": 81
+    "source_position": 86
   },
   {
-    "list_position": 293,
+    "list_position": 300,
     "date": "2023-12-17",
     "category": "Deva Pooja (NKHK)",
     "title": "Satyatma Sandya Deva Pooja 17th Dec 2023",
@@ -3806,10 +3897,10 @@
     "view_count": 211,
     "is_new": false,
     "source": "streams",
-    "source_position": 212
+    "source_position": 214
   },
   {
-    "list_position": 294,
+    "list_position": 301,
     "date": "2023-12-16",
     "category": "Bhagavata Saroddhara",
     "title": "Day 31 - Bhagavata Saroddhara -16th Dec  2023 - Shloka 69-70 - by Sri Vijayananda",
@@ -3819,10 +3910,10 @@
     "view_count": 35,
     "is_new": false,
     "source": "videos",
-    "source_position": 82
+    "source_position": 87
   },
   {
-    "list_position": 295,
+    "list_position": 302,
     "date": "2023-12-09",
     "category": "Bhagavata Saroddhara",
     "title": "Day 30 - Bhagavata Saroddhara - 9th Dec  2023 - Shloka 66-68 - by Sri Vijayananda",
@@ -3832,10 +3923,10 @@
     "view_count": 34,
     "is_new": false,
     "source": "videos",
-    "source_position": 83
+    "source_position": 88
   },
   {
-    "list_position": 296,
+    "list_position": 303,
     "date": "2023-11-19",
     "category": "Bhagavata Saroddhara",
     "title": "Day 29 - Bhagavata Saroddhara - 19th Nov  2023 - Shloka 63-65 - by Sri Vijayananda",
@@ -3845,10 +3936,10 @@
     "view_count": 59,
     "is_new": false,
     "source": "videos",
-    "source_position": 84
+    "source_position": 89
   },
   {
-    "list_position": 297,
+    "list_position": 304,
     "date": "2023-11-11",
     "category": "Bhagavata Saroddhara",
     "title": "Day 28 - Bhagavata Saroddhara - 11th Nov  2023 - Shloka 60-62 - by Sri Vijayananda",
@@ -3858,10 +3949,10 @@
     "view_count": 62,
     "is_new": false,
     "source": "videos",
-    "source_position": 85
+    "source_position": 90
   },
   {
-    "list_position": 298,
+    "list_position": 305,
     "date": "2023-11-04",
     "category": "Bhagavata Saroddhara",
     "title": "Day 27 - Bhagavata Saroddhara - 4th Nov  2023 - Shloka 57-59 - by Sri Vijayananda",
@@ -3871,10 +3962,10 @@
     "view_count": 39,
     "is_new": false,
     "source": "videos",
-    "source_position": 86
+    "source_position": 91
   },
   {
-    "list_position": 299,
+    "list_position": 306,
     "date": "2023-10-28",
     "category": "Bhagavata Saroddhara",
     "title": "Day 26 - Bhagavata Saroddhara - 28th Oct  2023 - Shloka 56 - by Sri Vijayananda",
@@ -3884,10 +3975,10 @@
     "view_count": 49,
     "is_new": false,
     "source": "videos",
-    "source_position": 87
+    "source_position": 92
   },
   {
-    "list_position": 300,
+    "list_position": 307,
     "date": "2023-10-23",
     "category": "Bhagavata Saroddhara",
     "title": "Day 25 - Bhagavata Saroddhara - 23rd  Oct  2023 - Shloka 53-55 - by Sri Vijayananda",
@@ -3897,10 +3988,10 @@
     "view_count": 43,
     "is_new": false,
     "source": "videos",
-    "source_position": 88
+    "source_position": 93
   },
   {
-    "list_position": 301,
+    "list_position": 308,
     "date": "2023-10-22",
     "category": "Srinivasa Kalyana (NKHK)",
     "title": "NKHK Marathi Srinivasa Kalyana Mangala Day2 22nd Oct 2023",
@@ -3910,10 +4001,10 @@
     "view_count": 122,
     "is_new": false,
     "source": "streams",
-    "source_position": 213
+    "source_position": 215
   },
   {
-    "list_position": 302,
+    "list_position": 309,
     "date": "2023-10-22",
     "category": "Satyatma Sandhya",
     "title": "Satyatmasandhya Marathi day4 - 22nd Oct 2023",
@@ -3923,10 +4014,10 @@
     "view_count": 93,
     "is_new": false,
     "source": "streams",
-    "source_position": 214
+    "source_position": 216
   },
   {
-    "list_position": 303,
+    "list_position": 310,
     "date": "2023-10-21",
     "category": "Srinivasa Kalyana (NKHK)",
     "title": "NKHK marathi Srinivasa kalyana Day1- 21st Oct 2023",
@@ -3936,10 +4027,10 @@
     "view_count": 234,
     "is_new": false,
     "source": "streams",
-    "source_position": 215
+    "source_position": 217
   },
   {
-    "list_position": 304,
+    "list_position": 311,
     "date": "2023-10-14",
     "category": "Bhagavata Saroddhara",
     "title": "Day 24 - Bhagavata Saroddhara - 14th Oct  2023 - Shloka 51-52 - by Sri Vijayananda",
@@ -3949,10 +4040,10 @@
     "view_count": 50,
     "is_new": false,
     "source": "videos",
-    "source_position": 89
+    "source_position": 94
   },
   {
-    "list_position": 305,
+    "list_position": 312,
     "date": "2023-10-08",
     "category": "Deva Pooja (NKHK)",
     "title": "NKHK marathi DevaPooja Day 3 - 8th Oct 2023",
@@ -3962,10 +4053,10 @@
     "view_count": 183,
     "is_new": false,
     "source": "streams",
-    "source_position": 216
+    "source_position": 218
   },
   {
-    "list_position": 306,
+    "list_position": 313,
     "date": "2023-10-07",
     "category": "Bhagavata Saroddhara",
     "title": "Day 23 - Bhagavata Saroddhara - 7th Oct  2023 - Shloka 49-50 - by Sri Vijayananda",
@@ -3975,10 +4066,10 @@
     "view_count": 44,
     "is_new": false,
     "source": "videos",
-    "source_position": 90
+    "source_position": 95
   },
   {
-    "list_position": 307,
+    "list_position": 314,
     "date": "2023-10-02",
     "category": "Deva Pooja (NKHK)",
     "title": "NKHK DevaPooja Day2 - Oct 2nd 2023",
@@ -3988,10 +4079,10 @@
     "view_count": 305,
     "is_new": false,
     "source": "streams",
-    "source_position": 217
+    "source_position": 219
   },
   {
-    "list_position": 308,
+    "list_position": 315,
     "date": "2023-10-01",
     "category": "Bhagavata Saroddhara",
     "title": "Day 22 - Bhagavata Saroddhara - 1st Oct  2023 - Shloka 48(2)- by Sri Vijayananda",
@@ -4001,10 +4092,10 @@
     "view_count": 54,
     "is_new": false,
     "source": "videos",
-    "source_position": 91
+    "source_position": 96
   },
   {
-    "list_position": 309,
+    "list_position": 316,
     "date": "2023-09-24",
     "category": "Deva Pooja (NKHK)",
     "title": "NKHK Marathi DevaPooja day1-  24th Sept 2023",
@@ -4014,10 +4105,10 @@
     "view_count": 426,
     "is_new": false,
     "source": "streams",
-    "source_position": 218
+    "source_position": 220
   },
   {
-    "list_position": 310,
+    "list_position": 317,
     "date": "2023-09-24",
     "category": "Bhagavata Saroddhara",
     "title": "Day 21 - Bhagavata Saroddhara - 24th sep  2023 - Shloka 48(1)- by Sri Vijayananda",
@@ -4027,10 +4118,10 @@
     "view_count": 33,
     "is_new": false,
     "source": "videos",
-    "source_position": 92
+    "source_position": 97
   },
   {
-    "list_position": 311,
+    "list_position": 318,
     "date": "2023-09-19",
     "category": "Rushi Panchami",
     "title": "Rushi Panchami | 19th September 2023",
@@ -4040,10 +4131,10 @@
     "view_count": 471,
     "is_new": false,
     "source": "videos",
-    "source_position": 93
+    "source_position": 98
   },
   {
-    "list_position": 312,
+    "list_position": 319,
     "date": "2023-09-17",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya Marathi -sayam Sandhya 17th Sept",
@@ -4053,10 +4144,10 @@
     "view_count": 127,
     "is_new": false,
     "source": "streams",
-    "source_position": 219
+    "source_position": 221
   },
   {
-    "list_position": 313,
+    "list_position": 320,
     "date": "2023-09-17",
     "category": "Bhagavata Saroddhara",
     "title": "Day 20 - Bhagavata Saroddhara -17th sep  2023 - Shloka 45-47 - by Sri Vijayananda",
@@ -4066,10 +4157,10 @@
     "view_count": 38,
     "is_new": false,
     "source": "videos",
-    "source_position": 94
+    "source_position": 99
   },
   {
-    "list_position": 314,
+    "list_position": 321,
     "date": "2023-09-10",
     "category": "Satyatma Sandhya",
     "title": "SatyatmaSandhya Marathi 10th Sept 2023",
@@ -4079,10 +4170,10 @@
     "view_count": 136,
     "is_new": false,
     "source": "streams",
-    "source_position": 220
+    "source_position": 222
   },
   {
-    "list_position": 315,
+    "list_position": 322,
     "date": "2023-09-10",
     "category": "Bhagavata Saroddhara",
     "title": "Day 19- Bhagavata Saroddhara -10th sep  2023 - Shloka 43-44 - by Sri Vijayananda",
@@ -4092,10 +4183,10 @@
     "view_count": 38,
     "is_new": false,
     "source": "videos",
-    "source_position": 95
+    "source_position": 100
   },
   {
-    "list_position": 316,
+    "list_position": 323,
     "date": "2023-09-03",
     "category": "SriKrishna Stotra/Stuti",
     "title": "SriKrishnashtaka Stotra by Sri VadirajaTeertha - 3rd Sept",
@@ -4105,10 +4196,10 @@
     "view_count": 247,
     "is_new": false,
     "source": "streams",
-    "source_position": 221
+    "source_position": 223
   },
   {
-    "list_position": 317,
+    "list_position": 324,
     "date": "2023-08-26",
     "category": "Bhagavata Saroddhara",
     "title": "Day 18- Bhagavata Saroddhara -26th Aug  2023 - Shloka 40-42 - by Sri Vijayananda",
@@ -4118,10 +4209,10 @@
     "view_count": 55,
     "is_new": false,
     "source": "videos",
-    "source_position": 96
+    "source_position": 101
   },
   {
-    "list_position": 318,
+    "list_position": 325,
     "date": "2023-08-19",
     "category": "Bhagavata Saroddhara",
     "title": "Day 17- Bhagavata Saroddhara -19th Aug  2023 - Shloka 39 - by Sri Vijayananda",
@@ -4131,10 +4222,10 @@
     "view_count": 48,
     "is_new": false,
     "source": "videos",
-    "source_position": 97
+    "source_position": 102
   },
   {
-    "list_position": 319,
+    "list_position": 326,
     "date": "2023-08-12",
     "category": "Bhagavata Saroddhara",
     "title": "Day 16- Bhagavata Saroddhara -12th Aug  2023 - Shloka 34-38 - by Sri Vijayananda",
@@ -4144,10 +4235,10 @@
     "view_count": 68,
     "is_new": false,
     "source": "videos",
-    "source_position": 98
+    "source_position": 103
   },
   {
-    "list_position": 320,
+    "list_position": 327,
     "date": "2023-08-03",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya Marathi 3rd Aug",
@@ -4157,10 +4248,10 @@
     "view_count": 387,
     "is_new": false,
     "source": "streams",
-    "source_position": 222
+    "source_position": 224
   },
   {
-    "list_position": 321,
+    "list_position": 328,
     "date": "2023-08-27",
     "category": "Satyatma Sandhya",
     "title": "Satyatmasandhya Marathi 27Aug",
@@ -4170,10 +4261,10 @@
     "view_count": 184,
     "is_new": false,
     "source": "streams",
-    "source_position": 223
+    "source_position": 225
   },
   {
-    "list_position": 322,
+    "list_position": 329,
     "date": "2023-08-13",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya marathi 13th Aug 2023",
@@ -4183,10 +4274,10 @@
     "view_count": 540,
     "is_new": false,
     "source": "streams",
-    "source_position": 224
+    "source_position": 226
   },
   {
-    "list_position": 323,
+    "list_position": 330,
     "date": "2023-08-06",
     "category": "Ganesha Stotra",
     "title": "NKHK Marathi Ganesha Dwadashanama stotra",
@@ -4196,10 +4287,10 @@
     "view_count": 156,
     "is_new": false,
     "source": "streams",
-    "source_position": 225
+    "source_position": 227
   },
   {
-    "list_position": 324,
+    "list_position": 331,
     "date": "2023-07-30",
     "category": "Satyatma Sandhya",
     "title": "satyatmaSandhya Marathi 30th July 2023",
@@ -4209,10 +4300,10 @@
     "view_count": 206,
     "is_new": false,
     "source": "streams",
-    "source_position": 226
+    "source_position": 228
   },
   {
-    "list_position": 325,
+    "list_position": 332,
     "date": "2023-07-29",
     "category": "Bhagavata Saroddhara",
     "title": "Day 14- Bhagavata Saroddhara -29th July  2023 - Shloka 28-30 - by Sri Vijayananda",
@@ -4222,10 +4313,10 @@
     "view_count": 31,
     "is_new": false,
     "source": "videos",
-    "source_position": 99
+    "source_position": 104
   },
   {
-    "list_position": 326,
+    "list_position": 333,
     "date": "2023-08-05",
     "category": "Bhagavata Saroddhara",
     "title": "Day 15- Bhagavata Saroddhara -5th  Aug  2023 - Shloka 31-33 - by Sri Vijayananda",
@@ -4235,10 +4326,10 @@
     "view_count": 71,
     "is_new": false,
     "source": "videos",
-    "source_position": 100
+    "source_position": 105
   },
   {
-    "list_position": 327,
+    "list_position": 334,
     "date": "2023-07-16",
     "category": "Adhika Masa Mahatmya",
     "title": "NKHK Marathi AdhikaMasa Mahima 16th July 2023",
@@ -4248,10 +4339,10 @@
     "view_count": 440,
     "is_new": false,
     "source": "streams",
-    "source_position": 227
+    "source_position": 229
   },
   {
-    "list_position": 328,
+    "list_position": 335,
     "date": "2023-07-16",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya Marathi 16th July",
@@ -4261,10 +4352,10 @@
     "view_count": 452,
     "is_new": false,
     "source": "streams",
-    "source_position": 228
+    "source_position": 230
   },
   {
-    "list_position": 329,
+    "list_position": 336,
     "date": "2023-07-15",
     "category": "Bhagavata Saroddhara",
     "title": "Day 13- Bhagavata Saroddhara -15th July  2023 - Shloka 27 - by Sri Vijayananda",
@@ -4274,10 +4365,10 @@
     "view_count": 33,
     "is_new": false,
     "source": "videos",
-    "source_position": 101
+    "source_position": 106
   },
   {
-    "list_position": 330,
+    "list_position": 337,
     "date": "2023-07-12",
     "category": "Adhika Masa Mahatmya",
     "title": "NKHK Kannada Adhika masa Mahatmya Day1- 12th July",
@@ -4287,10 +4378,10 @@
     "view_count": 438,
     "is_new": false,
     "source": "streams",
-    "source_position": 229
+    "source_position": 231
   },
   {
-    "list_position": 331,
+    "list_position": 338,
     "date": "2023-07-09",
     "category": "Purushottama Stotra",
     "title": "NKHK marathi Satsanga Sri Purushottama Stotra 9th july 2023",
@@ -4300,36 +4391,36 @@
     "view_count": 192,
     "is_new": false,
     "source": "streams",
-    "source_position": 230
+    "source_position": 232
   },
   {
-    "list_position": 332,
+    "list_position": 339,
     "date": "2023-07-09",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya batch1 - Sri Vishnusahasranama 9th July 2023",
     "video_id": "FUPpFq172rk",
     "url": "https://www.youtube.com/watch?v=FUPpFq172rk",
     "duration_min": 71.7,
-    "view_count": 627,
+    "view_count": 629,
     "is_new": false,
     "source": "streams",
-    "source_position": 231
+    "source_position": 233
   },
   {
-    "list_position": 333,
+    "list_position": 340,
     "date": "2023-07-09",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya Marathi Day2 - 9th July 2023",
     "video_id": "dPoZbs6l2Ic",
     "url": "https://www.youtube.com/watch?v=dPoZbs6l2Ic",
     "duration_min": 80.0,
-    "view_count": 844,
+    "view_count": 853,
     "is_new": false,
     "source": "streams",
-    "source_position": 232
+    "source_position": 234
   },
   {
-    "list_position": 334,
+    "list_position": 341,
     "date": "2023-07-02",
     "category": "28 Moorthi Stuti (NKHK)",
     "title": "28Moorthi Marathi Mangala 2nd July",
@@ -4339,10 +4430,10 @@
     "view_count": 233,
     "is_new": false,
     "source": "streams",
-    "source_position": 233
+    "source_position": 235
   },
   {
-    "list_position": 335,
+    "list_position": 342,
     "date": "2023-07-02",
     "category": "Satyatma Sandhya",
     "title": "Satyatma sandhya Marathi Day1 -2nd July",
@@ -4352,10 +4443,10 @@
     "view_count": 1000,
     "is_new": false,
     "source": "streams",
-    "source_position": 234
+    "source_position": 236
   },
   {
-    "list_position": 336,
+    "list_position": 343,
     "date": "2023-06-27",
     "category": "28 Moorthi Stuti (NKHK)",
     "title": "28Moorti 27th June - Mangala",
@@ -4365,10 +4456,10 @@
     "view_count": 144,
     "is_new": false,
     "source": "streams",
-    "source_position": 235
+    "source_position": 237
   },
   {
-    "list_position": 337,
+    "list_position": 344,
     "date": "2023-06-25",
     "category": "28 Moorthi Stuti (NKHK)",
     "title": "28Moorthi Marathi Day3 - 25th June 2023",
@@ -4378,10 +4469,10 @@
     "view_count": 146,
     "is_new": false,
     "source": "streams",
-    "source_position": 236
+    "source_position": 238
   },
   {
-    "list_position": 338,
+    "list_position": 345,
     "date": "2023-06-25",
     "category": "NKHK Satsanga & Other Talks",
     "title": "NKHK Jamshedpur satsang 25th June 2023",
@@ -4391,10 +4482,10 @@
     "view_count": 248,
     "is_new": false,
     "source": "streams",
-    "source_position": 237
+    "source_position": 239
   },
   {
-    "list_position": 339,
+    "list_position": 346,
     "date": "2023-06-25",
     "category": "Bhagavata Saroddhara",
     "title": "Day 12- Bhagavata Saroddhara -25th June  2023 - Shloka 26 - by Sri Vijayananda",
@@ -4404,10 +4495,10 @@
     "view_count": 46,
     "is_new": false,
     "source": "videos",
-    "source_position": 102
+    "source_position": 107
   },
   {
-    "list_position": 340,
+    "list_position": 347,
     "date": "2023-07-15",
     "category": "Bhagavata Saroddhara",
     "title": "Day 13- Bhagavata Saroddhara -15th July  2023 - Shloka 27  - by Sri Vijayananda",
@@ -4417,10 +4508,10 @@
     "view_count": 50,
     "is_new": false,
     "source": "videos",
-    "source_position": 103
+    "source_position": 108
   },
   {
-    "list_position": 341,
+    "list_position": 348,
     "date": "2023-06-24",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya Kannada Final Day 24th June 2023",
@@ -4430,10 +4521,10 @@
     "view_count": 621,
     "is_new": false,
     "source": "streams",
-    "source_position": 238
+    "source_position": 240
   },
   {
-    "list_position": 342,
+    "list_position": 349,
     "date": "2023-06-21",
     "category": "28 Moorthi Stuti (NKHK)",
     "title": "28Moorthi kannada Day3 - 21 June 2023",
@@ -4443,10 +4534,10 @@
     "view_count": 83,
     "is_new": false,
     "source": "streams",
-    "source_position": 239
+    "source_position": 241
   },
   {
-    "list_position": 343,
+    "list_position": 350,
     "date": "2023-06-20",
     "category": "28 Moorthi Stuti (NKHK)",
     "title": "28Moorthi Kannada day2 -20th June 2023",
@@ -4456,10 +4547,10 @@
     "view_count": 112,
     "is_new": false,
     "source": "streams",
-    "source_position": 240
+    "source_position": 242
   },
   {
-    "list_position": 344,
+    "list_position": 351,
     "date": "2023-06-18",
     "category": "28 Moorthi Stuti (NKHK)",
     "title": "28Moorthi Marathi Day2 18th June",
@@ -4469,10 +4560,10 @@
     "view_count": 140,
     "is_new": false,
     "source": "streams",
-    "source_position": 241
+    "source_position": 243
   },
   {
-    "list_position": 345,
+    "list_position": 352,
     "date": "2023-06-18",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya Batch1 - 18th June 2023",
@@ -4482,10 +4573,10 @@
     "view_count": 342,
     "is_new": false,
     "source": "streams",
-    "source_position": 242
+    "source_position": 244
   },
   {
-    "list_position": 346,
+    "list_position": 353,
     "date": "2023-06-17",
     "category": "Bhagavata Saroddhara",
     "title": "Day 11- Bhagavata Saroddhara -17th June  2023 - Shloka 23 to 25 - by Sri Vijayananda",
@@ -4495,10 +4586,10 @@
     "view_count": 65,
     "is_new": false,
     "source": "videos",
-    "source_position": 104
+    "source_position": 109
   },
   {
-    "list_position": 347,
+    "list_position": 354,
     "date": "2023-06-13",
     "category": "NKHK Satsanga & Other Talks",
     "title": "NKHK kannada 28 Moorti stuti day1 13th June",
@@ -4508,10 +4599,10 @@
     "view_count": 222,
     "is_new": false,
     "source": "streams",
-    "source_position": 243
+    "source_position": 245
   },
   {
-    "list_position": 348,
+    "list_position": 355,
     "date": "2023-06-11",
     "category": "28 Moorthi Stuti (NKHK)",
     "title": "NKHK Marathi 28 Moorthi Session 1- 11Th June",
@@ -4521,10 +4612,10 @@
     "view_count": 465,
     "is_new": false,
     "source": "streams",
-    "source_position": 244
+    "source_position": 246
   },
   {
-    "list_position": 349,
+    "list_position": 356,
     "date": "2023-06-10",
     "category": "Bhagavata Saroddhara",
     "title": "Day 10- Bhagavata Saroddhara -10th June  2023 - Shloka 20 to 22 - by Sri Vijayananda",
@@ -4534,10 +4625,10 @@
     "view_count": 68,
     "is_new": false,
     "source": "videos",
-    "source_position": 105
+    "source_position": 110
   },
   {
-    "list_position": 350,
+    "list_position": 357,
     "date": "2023-06-04",
     "category": "Bhagavata Saroddhara",
     "title": "Day 9- Bhagavata Saroddhara -4th June  2023 - Shloka 17 to 19 - by Sri Vijayananda",
@@ -4547,10 +4638,10 @@
     "view_count": 78,
     "is_new": false,
     "source": "videos",
-    "source_position": 106
+    "source_position": 111
   },
   {
-    "list_position": 351,
+    "list_position": 358,
     "date": "2023-05-27",
     "category": "Bhagavata Saroddhara",
     "title": "Day 8- Bhagavata Saroddhara -27th May  2023 - Shloka 14 to 16 - by Sri Vijayananda",
@@ -4560,10 +4651,10 @@
     "view_count": 91,
     "is_new": false,
     "source": "videos",
-    "source_position": 107
+    "source_position": 112
   },
   {
-    "list_position": 352,
+    "list_position": 359,
     "date": "2023-05-20",
     "category": "Bhagavata Saroddhara",
     "title": "Day 7- Bhagavata Saroddhara -20th May  2023 - Shloka 10 to13 - by Sri Vijayananda",
@@ -4573,10 +4664,10 @@
     "view_count": 84,
     "is_new": false,
     "source": "videos",
-    "source_position": 108
+    "source_position": 113
   },
   {
-    "list_position": 353,
+    "list_position": 360,
     "date": "2023-05-13",
     "category": "Bhagavata Saroddhara",
     "title": "Day 6- Bhagavata Saroddhara - 13th May 2023 - Shloka 9 - by Sri Vijayananda",
@@ -4586,10 +4677,10 @@
     "view_count": 73,
     "is_new": false,
     "source": "videos",
-    "source_position": 109
+    "source_position": 114
   },
   {
-    "list_position": 354,
+    "list_position": 361,
     "date": "2023-04-29",
     "category": "Bhagavata Saroddhara",
     "title": "Day 5- Bhagavata Saroddhara - 29th April 2023 - Shloka 6 - by Sri Vijayananda",
@@ -4599,10 +4690,10 @@
     "view_count": 118,
     "is_new": false,
     "source": "videos",
-    "source_position": 110
+    "source_position": 115
   },
   {
-    "list_position": 355,
+    "list_position": 362,
     "date": "2023-04-22",
     "category": "Bhagavata Saroddhara",
     "title": "Day 4- Bhagavata Saroddhara - 22nd April 2023 - Shloka 4&5 - by Sri Vijayananda",
@@ -4612,10 +4703,10 @@
     "view_count": 118,
     "is_new": false,
     "source": "videos",
-    "source_position": 111
+    "source_position": 116
   },
   {
-    "list_position": 356,
+    "list_position": 363,
     "date": "2023-04-15",
     "category": "Bhagavata Saroddhara",
     "title": "Day 3- Bhagavata Saroddhara - 15th April 2023 - Shloka 3 - by Sri Vijayananda",
@@ -4625,10 +4716,10 @@
     "view_count": 189,
     "is_new": false,
     "source": "videos",
-    "source_position": 112
+    "source_position": 117
   },
   {
-    "list_position": 357,
+    "list_position": 364,
     "date": "2023-04-09",
     "category": "Bhagavata Saroddhara",
     "title": "Day 2- Bhagavata Saroddhara - 9th April 2023 - Shloka 1&2 - by Sri Vijayananda",
@@ -4638,23 +4729,23 @@
     "view_count": 225,
     "is_new": false,
     "source": "videos",
-    "source_position": 113
+    "source_position": 118
   },
   {
-    "list_position": 358,
+    "list_position": 365,
     "date": "2023-04-08",
     "category": "Bhagavata Saroddhara",
     "title": "Day 1- Bhagavata Saroddhara - 8th April 2023 - Shloka 1 - by Sri Vijayananda",
     "video_id": "VpkJRP7Vz2E",
     "url": "https://www.youtube.com/watch?v=VpkJRP7Vz2E",
     "duration_min": 47.6,
-    "view_count": 696,
+    "view_count": 703,
     "is_new": false,
     "source": "videos",
-    "source_position": 114
+    "source_position": 119
   },
   {
-    "list_position": 359,
+    "list_position": 366,
     "date": "2023-04-01",
     "category": "Pratah Sankalpa Gadya",
     "title": "Day 26- Pratahsankalpa gadya 1st April -  2023",
@@ -4664,10 +4755,10 @@
     "view_count": 247,
     "is_new": false,
     "source": "videos",
-    "source_position": 115
+    "source_position": 120
   },
   {
-    "list_position": 360,
+    "list_position": 367,
     "date": "2023-03-26",
     "category": "Satyatma Sandhya",
     "title": "Satyatma sandhya English - anusandhana in Sandhya -26th March 23",
@@ -4677,23 +4768,23 @@
     "view_count": 374,
     "is_new": false,
     "source": "streams",
-    "source_position": 245
+    "source_position": 247
   },
   {
-    "list_position": 361,
+    "list_position": 368,
     "date": "2023-03-25",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya Kannada anusandhana 25th March 23",
     "video_id": "b4aFJLtvyiM",
     "url": "https://www.youtube.com/watch?v=b4aFJLtvyiM",
     "duration_min": 70.1,
-    "view_count": 405,
+    "view_count": 416,
     "is_new": false,
     "source": "streams",
-    "source_position": 246
+    "source_position": 248
   },
   {
-    "list_position": 362,
+    "list_position": 369,
     "date": "2023-03-25",
     "category": "Pratah Sankalpa Gadya",
     "title": "Day 25- Pratahsankalpa gadya 25th March-  2023",
@@ -4703,10 +4794,10 @@
     "view_count": 127,
     "is_new": false,
     "source": "videos",
-    "source_position": 116
+    "source_position": 121
   },
   {
-    "list_position": 363,
+    "list_position": 370,
     "date": "2023-03-18",
     "category": "Pratah Sankalpa Gadya",
     "title": "Day 24- Pratahsankalpa gadya - 18th Mar 2023",
@@ -4716,10 +4807,10 @@
     "view_count": 149,
     "is_new": false,
     "source": "videos",
-    "source_position": 117
+    "source_position": 122
   },
   {
-    "list_position": 364,
+    "list_position": 371,
     "date": "2023-03-11",
     "category": "Pratah Sankalpa Gadya",
     "title": "pratah Sankalpa Gadya Day 23 - 11th Mar",
@@ -4729,10 +4820,10 @@
     "view_count": 145,
     "is_new": false,
     "source": "streams",
-    "source_position": 247
+    "source_position": 249
   },
   {
-    "list_position": 365,
+    "list_position": 372,
     "date": "2023-02-18",
     "category": "Pratah Sankalpa Gadya",
     "title": "Day 21 -Prathah Sankalpa Gadya -  Feb 18th",
@@ -4742,10 +4833,10 @@
     "view_count": 148,
     "is_new": false,
     "source": "videos",
-    "source_position": 118
+    "source_position": 123
   },
   {
-    "list_position": 366,
+    "list_position": 373,
     "date": "2023-03-04",
     "category": "Pratah Sankalpa Gadya",
     "title": "Day 22 Prathah Sankalpa Gadya - - Mar 4th",
@@ -4755,10 +4846,10 @@
     "view_count": 121,
     "is_new": false,
     "source": "videos",
-    "source_position": 119
+    "source_position": 124
   },
   {
-    "list_position": 367,
+    "list_position": 374,
     "date": "2023-02-11",
     "category": "Pratah Sankalpa Gadya",
     "title": "Day 20 - Prathah Sankalpa Gadya -- Feb 11th",
@@ -4768,10 +4859,10 @@
     "view_count": 113,
     "is_new": false,
     "source": "videos",
-    "source_position": 120
+    "source_position": 125
   },
   {
-    "list_position": 368,
+    "list_position": 375,
     "date": "2023-02-04",
     "category": "Pratah Sankalpa Gadya",
     "title": "Day 19 - Prathah Sankalpa Gadya - Feb 4th",
@@ -4781,10 +4872,10 @@
     "view_count": 108,
     "is_new": false,
     "source": "videos",
-    "source_position": 121
+    "source_position": 126
   },
   {
-    "list_position": 369,
+    "list_position": 376,
     "date": "2023-01-21",
     "category": "Pratah Sankalpa Gadya",
     "title": "Prathah Sankalpa Gadya - Day 18 - Jan 21st",
@@ -4794,10 +4885,10 @@
     "view_count": 163,
     "is_new": false,
     "source": "streams",
-    "source_position": 248
+    "source_position": 250
   },
   {
-    "list_position": 370,
+    "list_position": 377,
     "date": "2023-01-15",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya English - session 10 - 15th jan 2023",
@@ -4807,10 +4898,10 @@
     "view_count": 286,
     "is_new": false,
     "source": "streams",
-    "source_position": 249
+    "source_position": 251
   },
   {
-    "list_position": 371,
+    "list_position": 378,
     "date": "2023-01-14",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya Kannada session 14th Jan 2023",
@@ -4820,10 +4911,10 @@
     "view_count": 149,
     "is_new": false,
     "source": "streams",
-    "source_position": 250
+    "source_position": 252
   },
   {
-    "list_position": 372,
+    "list_position": 379,
     "date": "2023-01-14",
     "category": "Pratah Sankalpa Gadya",
     "title": "Prathah sankalpa Gadya - JAN 14th - Day 17",
@@ -4833,10 +4924,10 @@
     "view_count": 168,
     "is_new": false,
     "source": "streams",
-    "source_position": 251
+    "source_position": 253
   },
   {
-    "list_position": 373,
+    "list_position": 380,
     "date": "2023-01-07",
     "category": "Pratah Sankalpa Gadya",
     "title": "Day16 - Prathah Sankalpa Gadya - Jan7th",
@@ -4846,10 +4937,10 @@
     "view_count": 183,
     "is_new": false,
     "source": "videos",
-    "source_position": 122
+    "source_position": 127
   },
   {
-    "list_position": 374,
+    "list_position": 381,
     "date": "2022-12-31",
     "category": "Pratah Sankalpa Gadya",
     "title": "Day15 - Prathah Sankalpa Gadya - Dec 31st",
@@ -4859,75 +4950,75 @@
     "view_count": 145,
     "is_new": false,
     "source": "videos",
-    "source_position": 123
+    "source_position": 128
   },
   {
-    "list_position": 375,
+    "list_position": 382,
     "date": "2022-12-24",
     "category": "Pratah Sankalpa Gadya",
     "title": "Pratah Sankalpa Gadya - Day14 - Dec 24th",
     "video_id": "bult3oFcrjw",
     "url": "https://www.youtube.com/watch?v=bult3oFcrjw",
     "duration_min": 46.2,
-    "view_count": 207,
+    "view_count": 208,
     "is_new": false,
     "source": "streams",
-    "source_position": 252
+    "source_position": 254
   },
   {
-    "list_position": 376,
+    "list_position": 383,
     "date": "2022-12-17",
     "category": "Pratah Sankalpa Gadya",
     "title": "Pratah Sankalpa Gadya - Dec17th - Day13",
     "video_id": "tiYISoHt8w0",
     "url": "https://www.youtube.com/watch?v=tiYISoHt8w0",
     "duration_min": 48.2,
-    "view_count": 162,
+    "view_count": 163,
     "is_new": false,
     "source": "streams",
-    "source_position": 253
+    "source_position": 255
   },
   {
-    "list_position": 377,
+    "list_position": 384,
     "date": "2022-12-10",
     "category": "Pratah Sankalpa Gadya",
     "title": "Pratah Sankalpa Gadya - Dec 10th - Day 12",
     "video_id": "ioSWky5gNgY",
     "url": "https://www.youtube.com/watch?v=ioSWky5gNgY",
     "duration_min": 45.2,
-    "view_count": 209,
+    "view_count": 210,
     "is_new": false,
     "source": "streams",
-    "source_position": 254
+    "source_position": 256
   },
   {
-    "list_position": 378,
+    "list_position": 385,
     "date": "2022-12-03",
     "category": "Pratah Sankalpa Gadya",
     "title": "Prathah Sankalpa Gadya - Dec 3rd - Day 11",
     "video_id": "AwY8EDBUSNE",
     "url": "https://www.youtube.com/watch?v=AwY8EDBUSNE",
     "duration_min": 45.6,
-    "view_count": 196,
+    "view_count": 197,
     "is_new": false,
     "source": "streams",
-    "source_position": 255
+    "source_position": 257
   },
   {
-    "list_position": 379,
+    "list_position": 386,
     "date": "2022-11-27",
     "category": "Satyatma Sandhya",
     "title": "satyatma Sandhya English session 9 - 27th Nov 2022",
     "video_id": "gG_HVusoTDo",
     "url": "https://www.youtube.com/watch?v=gG_HVusoTDo",
     "duration_min": 87.9,
-    "view_count": 195,
+    "view_count": 196,
     "is_new": false,
     "source": "streams",
-    "source_position": 256
+    "source_position": 258
   },
   {
-    "list_position": 380,
+    "list_position": 387,
     "date": "2022-11-27",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya Kannada session 9",
@@ -4937,23 +5028,23 @@
     "view_count": 205,
     "is_new": false,
     "source": "streams",
-    "source_position": 257
+    "source_position": 259
   },
   {
-    "list_position": 381,
+    "list_position": 388,
     "date": "2022-11-26",
     "category": "Pratah Sankalpa Gadya",
     "title": "Prathah Sankalpa Gadya - Nov 26th - Day 10",
     "video_id": "P1h9G4Wh734",
     "url": "https://www.youtube.com/watch?v=P1h9G4Wh734",
     "duration_min": 50.2,
-    "view_count": 236,
+    "view_count": 238,
     "is_new": false,
     "source": "streams",
-    "source_position": 258
+    "source_position": 260
   },
   {
-    "list_position": 382,
+    "list_position": 389,
     "date": "2022-11-20",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya English 8 - 20th Nov 2022",
@@ -4963,10 +5054,10 @@
     "view_count": 212,
     "is_new": false,
     "source": "streams",
-    "source_position": 259
+    "source_position": 261
   },
   {
-    "list_position": 383,
+    "list_position": 390,
     "date": "2022-11-19",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya Kannada session 8 -19th Nov 2022",
@@ -4976,23 +5067,23 @@
     "view_count": 192,
     "is_new": false,
     "source": "streams",
-    "source_position": 260
+    "source_position": 262
   },
   {
-    "list_position": 384,
+    "list_position": 391,
     "date": "2022-11-19",
     "category": "Pratah Sankalpa Gadya",
     "title": "Prathak Sankalpa Gadya - Nov 19th - Day9",
     "video_id": "xauSaPisqzc",
     "url": "https://www.youtube.com/watch?v=xauSaPisqzc",
     "duration_min": 46.4,
-    "view_count": 223,
+    "view_count": 227,
     "is_new": false,
     "source": "streams",
-    "source_position": 261
+    "source_position": 263
   },
   {
-    "list_position": 385,
+    "list_position": 392,
     "date": "2022-11-12",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya Kannada 6th session 12th Nov",
@@ -5002,23 +5093,23 @@
     "view_count": 183,
     "is_new": false,
     "source": "streams",
-    "source_position": 262
+    "source_position": 264
   },
   {
-    "list_position": 386,
+    "list_position": 393,
     "date": "2022-11-12",
     "category": "Pratah Sankalpa Gadya",
     "title": "Day 8 - Prathah Sankalpa Gadya - Nov 12th",
     "video_id": "QsIRAnUITyE",
     "url": "https://www.youtube.com/watch?v=QsIRAnUITyE",
     "duration_min": 44.0,
-    "view_count": 250,
+    "view_count": 252,
     "is_new": false,
     "source": "videos",
-    "source_position": 124
+    "source_position": 129
   },
   {
-    "list_position": 387,
+    "list_position": 394,
     "date": "2022-11-06",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya English session 7 - 6th Nov 2022",
@@ -5028,23 +5119,23 @@
     "view_count": 232,
     "is_new": false,
     "source": "streams",
-    "source_position": 263
+    "source_position": 265
   },
   {
-    "list_position": 388,
+    "list_position": 395,
     "date": "2022-11-05",
     "category": "Pratah Sankalpa Gadya",
     "title": "Prataha Sankalpa Gadya 5th Nov - Day 7",
     "video_id": "UiA6-CnxJWo",
     "url": "https://www.youtube.com/watch?v=UiA6-CnxJWo",
     "duration_min": 40.1,
-    "view_count": 293,
+    "view_count": 303,
     "is_new": false,
     "source": "streams",
-    "source_position": 264
+    "source_position": 266
   },
   {
-    "list_position": 389,
+    "list_position": 396,
     "date": "2022-10-30",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya English session 6 - 30th October 2022",
@@ -5054,10 +5145,10 @@
     "view_count": 183,
     "is_new": false,
     "source": "streams",
-    "source_position": 265
+    "source_position": 267
   },
   {
-    "list_position": 390,
+    "list_position": 397,
     "date": "2022-10-29",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya kannada session 5 - 29th October",
@@ -5067,23 +5158,23 @@
     "view_count": 344,
     "is_new": false,
     "source": "streams",
-    "source_position": 266
+    "source_position": 268
   },
   {
-    "list_position": 391,
+    "list_position": 398,
     "date": "2022-10-29",
     "category": "Pratah Sankalpa Gadya",
     "title": "Day 6 - Pratah Sankalpa Gadya - October 29th 2022 -",
     "video_id": "pMfJk7mm6vM",
     "url": "https://www.youtube.com/watch?v=pMfJk7mm6vM",
     "duration_min": 39.8,
-    "view_count": 395,
+    "view_count": 406,
     "is_new": false,
     "source": "videos",
-    "source_position": 125
+    "source_position": 130
   },
   {
-    "list_position": 392,
+    "list_position": 399,
     "date": "2022-10-23",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya English session 5 - 23 Oct 2022",
@@ -5093,10 +5184,10 @@
     "view_count": 305,
     "is_new": false,
     "source": "streams",
-    "source_position": 267
+    "source_position": 269
   },
   {
-    "list_position": 393,
+    "list_position": 400,
     "date": "2022-10-22",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya Session 4 - 22nd Oct",
@@ -5106,10 +5197,10 @@
     "view_count": 349,
     "is_new": false,
     "source": "streams",
-    "source_position": 268
+    "source_position": 270
   },
   {
-    "list_position": 394,
+    "list_position": 401,
     "date": "2022-10-16",
     "category": "Satyatma Sandhya",
     "title": "Satyatma sandhya English Session 4 - 16th Oct",
@@ -5119,10 +5210,10 @@
     "view_count": 277,
     "is_new": false,
     "source": "streams",
-    "source_position": 269
+    "source_position": 271
   },
   {
-    "list_position": 395,
+    "list_position": 402,
     "date": "2022-10-15",
     "category": "Satyatma Sandhya",
     "title": "satyatma sandhya kannada day4 15th Oct",
@@ -5132,36 +5223,36 @@
     "view_count": 148,
     "is_new": false,
     "source": "streams",
-    "source_position": 270
+    "source_position": 272
   },
   {
-    "list_position": 396,
+    "list_position": 403,
     "date": "2022-10-15",
     "category": "Pratah Sankalpa Gadya",
     "title": "Pratah Sankalpa Gadya Day 4 - 15th Oct",
     "video_id": "geWtLnCFXvo",
     "url": "https://www.youtube.com/watch?v=geWtLnCFXvo",
     "duration_min": 42.0,
-    "view_count": 634,
+    "view_count": 643,
     "is_new": false,
     "source": "streams",
-    "source_position": 271
+    "source_position": 273
   },
   {
-    "list_position": 397,
+    "list_position": 404,
     "date": "2022-10-09",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya English Session 3- 9th October",
     "video_id": "dv5uXY4mbPI",
     "url": "https://www.youtube.com/watch?v=dv5uXY4mbPI",
     "duration_min": 106.5,
-    "view_count": 584,
+    "view_count": 586,
     "is_new": false,
     "source": "streams",
-    "source_position": 272
+    "source_position": 274
   },
   {
-    "list_position": 398,
+    "list_position": 405,
     "date": "2022-10-08",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya kannada Day3 - 8th Oct 2022",
@@ -5171,36 +5262,36 @@
     "view_count": 352,
     "is_new": false,
     "source": "streams",
-    "source_position": 273
+    "source_position": 275
   },
   {
-    "list_position": 399,
+    "list_position": 406,
     "date": "2022-10-08",
     "category": "Pratah Sankalpa Gadya",
     "title": "Pratah Sankalpa Gadya Day3- 8th Oct",
     "video_id": "EaTq9lzhTj8",
     "url": "https://www.youtube.com/watch?v=EaTq9lzhTj8",
     "duration_min": 39.8,
-    "view_count": 788,
+    "view_count": 792,
     "is_new": false,
     "source": "streams",
-    "source_position": 274
+    "source_position": 276
   },
   {
-    "list_position": 400,
+    "list_position": 407,
     "date": "2022-10-06",
     "category": "Pratah Sankalpa Gadya",
     "title": "Prataha sankalpa Gadya Day2 - 6th Oct 2022",
     "video_id": "wO_sONZDn3o",
     "url": "https://www.youtube.com/watch?v=wO_sONZDn3o",
     "duration_min": 16.9,
-    "view_count": 824,
+    "view_count": 834,
     "is_new": false,
     "source": "streams",
-    "source_position": 275
+    "source_position": 277
   },
   {
-    "list_position": 401,
+    "list_position": 408,
     "date": "2022-10-05",
     "category": "Pratah Sankalpa Gadya",
     "title": "Prataha Sankalpa Gadya - Day1- 5th Oct",
@@ -5210,10 +5301,10 @@
     "view_count": 1800,
     "is_new": false,
     "source": "streams",
-    "source_position": 276
+    "source_position": 278
   },
   {
-    "list_position": 402,
+    "list_position": 409,
     "date": "2022-10-02",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya English Day 2/  2nd October",
@@ -5223,10 +5314,10 @@
     "view_count": 646,
     "is_new": false,
     "source": "streams",
-    "source_position": 277
+    "source_position": 279
   },
   {
-    "list_position": 403,
+    "list_position": 410,
     "date": "2022-10-01",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya Kannada day 3  --- 1 th Oct",
@@ -5236,23 +5327,23 @@
     "view_count": 430,
     "is_new": false,
     "source": "streams",
-    "source_position": 278
+    "source_position": 280
   },
   {
-    "list_position": 404,
+    "list_position": 411,
     "date": "2022-10-01",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya Kannada Friday batch Day1",
     "video_id": "wEFfQeYprEQ",
     "url": "https://www.youtube.com/watch?v=wEFfQeYprEQ",
     "duration_min": 93.1,
-    "view_count": 943,
+    "view_count": 944,
     "is_new": false,
     "source": "streams",
-    "source_position": 279
+    "source_position": 281
   },
   {
-    "list_position": 405,
+    "list_position": 412,
     "date": "2022-09-28",
     "category": "Srinivasa Kalyana (NKHK)",
     "title": "NKHK kannada Srinivasakalyana Tatwagalu SriVadirajacharya Karanam 28th Sept",
@@ -5262,10 +5353,10 @@
     "view_count": 111,
     "is_new": false,
     "source": "streams",
-    "source_position": 280
+    "source_position": 282
   },
   {
-    "list_position": 406,
+    "list_position": 413,
     "date": "2022-09-27",
     "category": "Srinivasa Kalyana (NKHK)",
     "title": "NKHK kannada Srinivasa kalyana dalli tatwagalu 27th Sep",
@@ -5275,10 +5366,10 @@
     "view_count": 102,
     "is_new": false,
     "source": "streams",
-    "source_position": 281
+    "source_position": 283
   },
   {
-    "list_position": 407,
+    "list_position": 414,
     "date": "2022-09-25",
     "category": "Satyatma Sandhya",
     "title": "Satyatma Sandhya English Day1 25th Sept",
@@ -5288,10 +5379,10 @@
     "view_count": 576,
     "is_new": false,
     "source": "streams",
-    "source_position": 282
+    "source_position": 284
   },
   {
-    "list_position": 408,
+    "list_position": 415,
     "date": "2022-09-25",
     "category": "Vighnesha Sandhi (NKHK)",
     "title": "NKHK Marathi Vighnesh sandhi 25th Sept",
@@ -5301,23 +5392,23 @@
     "view_count": 60,
     "is_new": false,
     "source": "streams",
-    "source_position": 283
+    "source_position": 285
   },
   {
-    "list_position": 409,
+    "list_position": 416,
     "date": "2022-09-24",
     "category": "Satyatma Sandhya",
     "title": "Satyatma sandhya kannada Day2 24th Sept 2022",
     "video_id": "xp-jjD8ZOTY",
     "url": "https://www.youtube.com/watch?v=xp-jjD8ZOTY",
     "duration_min": 90.5,
-    "view_count": 618,
+    "view_count": 621,
     "is_new": false,
     "source": "streams",
-    "source_position": 284
+    "source_position": 286
   },
   {
-    "list_position": 410,
+    "list_position": 417,
     "date": "2022-09-17",
     "category": "Satyatma Sandhya",
     "title": "SatyatmaSandhya kannada Saturday 17th Sept 2022",
@@ -5327,10 +5418,10 @@
     "view_count": 349,
     "is_new": false,
     "source": "streams",
-    "source_position": 285
+    "source_position": 287
   },
   {
-    "list_position": 411,
+    "list_position": 418,
     "date": "2022-09-11",
     "category": "Vighnesha Sandhi (NKHK)",
     "title": "NKHK marathi Vighnesha sandhi 11th Sept 2022",
@@ -5340,10 +5431,10 @@
     "view_count": 73,
     "is_new": false,
     "source": "streams",
-    "source_position": 286
+    "source_position": 288
   },
   {
-    "list_position": 412,
+    "list_position": 419,
     "date": "2022-09-10",
     "category": "Satyatma Sandhya",
     "title": "satyatma batch 2 & 3 - 10th Sept",
@@ -5353,10 +5444,10 @@
     "view_count": 271,
     "is_new": false,
     "source": "streams",
-    "source_position": 287
+    "source_position": 289
   },
   {
-    "list_position": 413,
+    "list_position": 420,
     "date": "2022-09-04",
     "category": "Vighnesha Sandhi (NKHK)",
     "title": "NKHK marathi Vighnesha sandhi 4th sept",
@@ -5366,10 +5457,10 @@
     "view_count": 50,
     "is_new": false,
     "source": "streams",
-    "source_position": 288
+    "source_position": 290
   },
   {
-    "list_position": 414,
+    "list_position": 421,
     "date": "2022-08-21",
     "category": "Vighnesha Sandhi (NKHK)",
     "title": "NKHK marathi Vighnesha sandhi 21Aug 2022",
@@ -5379,10 +5470,10 @@
     "view_count": 50,
     "is_new": false,
     "source": "streams",
-    "source_position": 289
+    "source_position": 291
   },
   {
-    "list_position": 415,
+    "list_position": 422,
     "date": "2022-08-17",
     "category": "SriKrishna Stotra/Stuti",
     "title": "NKHK kannada KrishnaStotra day2 17th Aug",
@@ -5392,10 +5483,10 @@
     "view_count": 42,
     "is_new": false,
     "source": "streams",
-    "source_position": 290
+    "source_position": 292
   },
   {
-    "list_position": 416,
+    "list_position": 423,
     "date": "2022-08-16",
     "category": "SriKrishna Stotra/Stuti",
     "title": "NKHK kannada SriKrishna Stotra 16th Aug",
@@ -5405,10 +5496,10 @@
     "view_count": 108,
     "is_new": false,
     "source": "streams",
-    "source_position": 291
+    "source_position": 293
   },
   {
-    "list_position": 417,
+    "list_position": 424,
     "date": "2022-08-09",
     "category": "Vighnesha Sandhi (NKHK)",
     "title": "NKHK Kannada Vighnesha Sandhi Mangala 9th Aug 2022",
@@ -5418,10 +5509,10 @@
     "view_count": 72,
     "is_new": false,
     "source": "streams",
-    "source_position": 292
+    "source_position": 294
   },
   {
-    "list_position": 418,
+    "list_position": 425,
     "date": "2022-07-31",
     "category": "Vighnesha Sandhi (NKHK)",
     "title": "NKHK marathi Vighnesha sandhi 31st July 2022",
@@ -5431,10 +5522,10 @@
     "view_count": 63,
     "is_new": false,
     "source": "streams",
-    "source_position": 293
+    "source_position": 295
   },
   {
-    "list_position": 419,
+    "list_position": 426,
     "date": "2022-07-27",
     "category": "Vighnesha Sandhi (NKHK)",
     "title": "NKHK kannada Vighnesha Sandhi 27th July 2022",
@@ -5444,10 +5535,10 @@
     "view_count": 60,
     "is_new": false,
     "source": "streams",
-    "source_position": 294
+    "source_position": 296
   },
   {
-    "list_position": 420,
+    "list_position": 427,
     "date": "2022-07-26",
     "category": "Vighnesha Sandhi (NKHK)",
     "title": "NKHK Kannada SriVighnesha sandhi 26th July",
@@ -5457,23 +5548,23 @@
     "view_count": 65,
     "is_new": false,
     "source": "streams",
-    "source_position": 295
+    "source_position": 297
   },
   {
-    "list_position": 421,
+    "list_position": 428,
     "date": "2022-07-24",
     "category": "NKHK Satsanga & Other Talks",
     "title": "NKHK Marathi Dwadasha Stotra day1",
     "video_id": "8JnMcAX0JRw",
     "url": "https://www.youtube.com/watch?v=8JnMcAX0JRw",
     "duration_min": 51.9,
-    "view_count": 77,
+    "view_count": 78,
     "is_new": false,
     "source": "streams",
-    "source_position": 296
+    "source_position": 298
   },
   {
-    "list_position": 422,
+    "list_position": 429,
     "date": "2022-07-06",
     "category": "Vighnesha Sandhi (NKHK)",
     "title": "NKHK kannada Vighnesh sandhi shloka 13.14 - 6th July",
@@ -5483,10 +5574,10 @@
     "view_count": 49,
     "is_new": false,
     "source": "streams",
-    "source_position": 297
+    "source_position": 299
   },
   {
-    "list_position": 423,
+    "list_position": 430,
     "date": "2022-07-05",
     "category": "Vighnesha Sandhi (NKHK)",
     "title": "NKHK Kannada Vighnesh Sandhi 5th July",
@@ -5496,10 +5587,10 @@
     "view_count": 41,
     "is_new": false,
     "source": "streams",
-    "source_position": 298
+    "source_position": 300
   },
   {
-    "list_position": 424,
+    "list_position": 431,
     "date": "2022-07-03",
     "category": "Vighnesha Sandhi (NKHK)",
     "title": "NKHK marathi SriVighnesha Sandhi 3rd July",
@@ -5509,10 +5600,10 @@
     "view_count": 105,
     "is_new": false,
     "source": "streams",
-    "source_position": 299
+    "source_position": 301
   },
   {
-    "list_position": 425,
+    "list_position": 432,
     "date": "2022-06-02",
     "category": "NKHK Satsanga & Other Talks",
     "title": "NKHK marathi 2nd June 2022",
@@ -5522,10 +5613,10 @@
     "view_count": 71,
     "is_new": false,
     "source": "streams",
-    "source_position": 300
+    "source_position": 302
   },
   {
-    "list_position": 426,
+    "list_position": 433,
     "date": "2022-06-25",
     "category": "Narasimha Stuti/Stotra",
     "title": "NKHK Marathi 25th June Narasimhastuti",
@@ -5535,10 +5626,10 @@
     "view_count": 66,
     "is_new": false,
     "source": "streams",
-    "source_position": 301
+    "source_position": 303
   },
   {
-    "list_position": 427,
+    "list_position": 434,
     "date": "2022-06-22",
     "category": "Vighnesha Sandhi (NKHK)",
     "title": "NKHK Kannada Vighnesha Sandhi 22nd June",
@@ -5548,10 +5639,10 @@
     "view_count": 102,
     "is_new": false,
     "source": "streams",
-    "source_position": 302
+    "source_position": 304
   },
   {
-    "list_position": 428,
+    "list_position": 435,
     "date": "2022-06-19",
     "category": "Navabrindavana Mahima (NKHK)",
     "title": "NKHK Marathi Navabrindavana Chintana 19th June",
@@ -5561,10 +5652,10 @@
     "view_count": 61,
     "is_new": false,
     "source": "streams",
-    "source_position": 303
+    "source_position": 305
   },
   {
-    "list_position": 429,
+    "list_position": 436,
     "date": "2022-06-15",
     "category": "Vighnesha Sandhi (NKHK)",
     "title": "NKHK VighneshSandhi Day4 15 June",
@@ -5574,10 +5665,10 @@
     "view_count": 22,
     "is_new": false,
     "source": "streams",
-    "source_position": 304
+    "source_position": 306
   },
   {
-    "list_position": 430,
+    "list_position": 437,
     "date": "2022-06-14",
     "category": "Vighnesha Sandhi (NKHK)",
     "title": "NKHK Vighnesh Sandhi Day 3 14 June",
@@ -5587,10 +5678,10 @@
     "view_count": 50,
     "is_new": false,
     "source": "streams",
-    "source_position": 305
+    "source_position": 307
   },
   {
-    "list_position": 431,
+    "list_position": 438,
     "date": "2022-06-12",
     "category": "NKHK Satsanga & Other Talks",
     "title": "NKHK Marathi Sri Sri  Raghuvaryateertha Stuti 12June",
@@ -5600,10 +5691,10 @@
     "view_count": 117,
     "is_new": false,
     "source": "streams",
-    "source_position": 306
+    "source_position": 308
   },
   {
-    "list_position": 432,
+    "list_position": 439,
     "date": "2022-06-11",
     "category": "Narasimha Stuti/Stotra",
     "title": "NKHK Marathi narasimha Stuti 11June",
@@ -5613,10 +5704,10 @@
     "view_count": 58,
     "is_new": false,
     "source": "streams",
-    "source_position": 307
+    "source_position": 309
   },
   {
-    "list_position": 433,
+    "list_position": 440,
     "date": "2022-06-08",
     "category": "Harikathamruta Sara",
     "title": "NKHK Kannada Harikathamruta sara Day 2-  8th June",
@@ -5626,10 +5717,10 @@
     "view_count": 62,
     "is_new": false,
     "source": "streams",
-    "source_position": 308
+    "source_position": 310
   },
   {
-    "list_position": 434,
+    "list_position": 441,
     "date": "2022-06-08",
     "category": "Vighnesha Sandhi (NKHK)",
     "title": "NKHK Kannada Vighnesh Sandhi",
@@ -5639,10 +5730,10 @@
     "view_count": 120,
     "is_new": false,
     "source": "streams",
-    "source_position": 309
+    "source_position": 311
   },
   {
-    "list_position": 435,
+    "list_position": 442,
     "date": "2022-05-29",
     "category": "Tulasi Stotra",
     "title": "NKHK Marathi Tulasi Stotra Day2 29 may",
@@ -5652,10 +5743,10 @@
     "view_count": 43,
     "is_new": false,
     "source": "streams",
-    "source_position": 310
+    "source_position": 312
   },
   {
-    "list_position": 436,
+    "list_position": 443,
     "date": "2022-05-22",
     "category": "Tulasi Stotra",
     "title": "NKHK marati Tulasi 22nd May",
@@ -5665,10 +5756,10 @@
     "view_count": 54,
     "is_new": false,
     "source": "streams",
-    "source_position": 311
+    "source_position": 313
   },
   {
-    "list_position": 437,
+    "list_position": 444,
     "date": "2022-02-06",
     "category": "Navabrindavana Mahima (NKHK)",
     "title": "NKHK marathi Navavrindavana 6th Feb",
@@ -5678,10 +5769,10 @@
     "view_count": 59,
     "is_new": false,
     "source": "streams",
-    "source_position": 312
+    "source_position": 314
   },
   {
-    "list_position": 438,
+    "list_position": 445,
     "date": "2022-01-31",
     "category": "Navabrindavana Mahima (NKHK)",
     "title": "NKHK Marathi Navavrindavana part1",
@@ -5691,23 +5782,23 @@
     "view_count": 97,
     "is_new": false,
     "source": "streams",
-    "source_position": 313
+    "source_position": 315
   },
   {
-    "list_position": 439,
+    "list_position": 446,
     "date": "2022-01-20",
     "category": "Navabrindavana Mahima (NKHK)",
     "title": "NKHK Kannada Navabrindavana mahima Part2",
     "video_id": "LPtUz18bLtQ",
     "url": "https://www.youtube.com/watch?v=LPtUz18bLtQ",
     "duration_min": 78.2,
-    "view_count": 93,
+    "view_count": 94,
     "is_new": false,
     "source": "streams",
-    "source_position": 314
+    "source_position": 316
   },
   {
-    "list_position": 440,
+    "list_position": 447,
     "date": "2022-01-19",
     "category": "Navabrindavana Mahima (NKHK)",
     "title": "NKHK Kannada navabrindavana Kshetra mahima",
@@ -5717,10 +5808,10 @@
     "view_count": 147,
     "is_new": false,
     "source": "streams",
-    "source_position": 315
+    "source_position": 317
   },
   {
-    "list_position": 441,
+    "list_position": 448,
     "date": "2021-12-09",
     "category": "Dhyana & Anusandhana (NKHK)",
     "title": "NKHK kannada Anusandhana+Dhyana",
@@ -5730,10 +5821,10 @@
     "view_count": 116,
     "is_new": false,
     "source": "streams",
-    "source_position": 316
+    "source_position": 318
   },
   {
-    "list_position": 442,
+    "list_position": 449,
     "date": "2021-12-19",
     "category": "Dhyana & Anusandhana (NKHK)",
     "title": "NKHK Anusandhana+Dhyana 19th Dec",
@@ -5743,23 +5834,23 @@
     "view_count": 152,
     "is_new": false,
     "source": "streams",
-    "source_position": 317
+    "source_position": 319
   },
   {
-    "list_position": 443,
+    "list_position": 450,
     "date": "2021-11-28",
     "category": "Taratamya (NKHK)",
     "title": "NKHK marathi - taratamya - 28th Nov",
     "video_id": "20GMDmvFzz8",
     "url": "https://www.youtube.com/watch?v=20GMDmvFzz8",
     "duration_min": 72.3,
-    "view_count": 104,
+    "view_count": 105,
     "is_new": false,
     "source": "streams",
-    "source_position": 318
+    "source_position": 320
   },
   {
-    "list_position": 444,
+    "list_position": 451,
     "date": "2021-11-21",
     "category": "Taratamya (NKHK)",
     "title": "NKHK Marathi - on Taratamya 21Nov 2021",
@@ -5769,10 +5860,10 @@
     "view_count": 109,
     "is_new": false,
     "source": "streams",
-    "source_position": 319
+    "source_position": 321
   },
   {
-    "list_position": 445,
+    "list_position": 452,
     "date": "2021-10-20",
     "category": "Srinivasa Kalyana (NKHK)",
     "title": "NKHK kannada Srinivasa kalyana mangala 20th Oct 2021",
@@ -5782,10 +5873,10 @@
     "view_count": 104,
     "is_new": false,
     "source": "streams",
-    "source_position": 320
+    "source_position": 322
   },
   {
-    "list_position": 446,
+    "list_position": 453,
     "date": "2021-10-19",
     "category": "Srinivasa Kalyana (NKHK)",
     "title": "NKHK Kannada Srinivasa Kalyana Day3 mangala 19th Oct",
@@ -5795,10 +5886,10 @@
     "view_count": 66,
     "is_new": false,
     "source": "streams",
-    "source_position": 321
+    "source_position": 323
   },
   {
-    "list_position": 447,
+    "list_position": 454,
     "date": "2021-10-17",
     "category": "Srinivasa Kalyana (NKHK)",
     "title": "NKHK marathi Srinivasa kalyana mangala 17th Oct",
@@ -5808,10 +5899,10 @@
     "view_count": 71,
     "is_new": false,
     "source": "streams",
-    "source_position": 322
+    "source_position": 324
   },
   {
-    "list_position": 448,
+    "list_position": 455,
     "date": "2021-10-13",
     "category": "Srinivasa Kalyana (NKHK)",
     "title": "NKHK Kannada Srinivasa Kalyana Day2 13th Oct",
@@ -5821,10 +5912,10 @@
     "view_count": 80,
     "is_new": false,
     "source": "streams",
-    "source_position": 323
+    "source_position": 325
   },
   {
-    "list_position": 449,
+    "list_position": 456,
     "date": "2021-10-12",
     "category": "Srinivasa Kalyana (NKHK)",
     "title": "NKHK Kannada Srinivasa Kalyana 12th Oct",
@@ -5834,10 +5925,10 @@
     "view_count": 128,
     "is_new": false,
     "source": "streams",
-    "source_position": 324
+    "source_position": 326
   },
   {
-    "list_position": 450,
+    "list_position": 457,
     "date": "2021-10-11",
     "category": "Srinivasa Kalyana (NKHK)",
     "title": "NKHK marathi Srinivasa Kalyana",
@@ -5847,10 +5938,10 @@
     "view_count": 250,
     "is_new": false,
     "source": "streams",
-    "source_position": 325
+    "source_position": 327
   },
   {
-    "list_position": 451,
+    "list_position": 458,
     "date": "2021-09-12",
     "category": "Pushpahasa Satsanga",
     "title": "NKHK Satsanga Pushpahasa 12th Sept 2021",
@@ -5860,10 +5951,10 @@
     "view_count": 78,
     "is_new": false,
     "source": "streams",
-    "source_position": 326
+    "source_position": 328
   },
   {
-    "list_position": 452,
+    "list_position": 459,
     "date": "2021-09-11",
     "category": "NKHK Satsanga & Other Talks",
     "title": "NKHK Marathi 11th Sept.2021",
@@ -5873,10 +5964,10 @@
     "view_count": 52,
     "is_new": false,
     "source": "streams",
-    "source_position": 327
+    "source_position": 329
   },
   {
-    "list_position": 453,
+    "list_position": 460,
     "date": "2021-08-22",
     "category": "Pushpahasa Satsanga",
     "title": "NKHK Marathi Pushpahasa 22nd Aug",
@@ -5886,10 +5977,10 @@
     "view_count": 107,
     "is_new": false,
     "source": "streams",
-    "source_position": 328
+    "source_position": 330
   },
   {
-    "list_position": 454,
+    "list_position": 461,
     "date": "2021-08-15",
     "category": "Paranjyothi Satsanga",
     "title": "NKHK Marathi Satsanga \"Paranjyothi\" Part 2- 15th Aug 2021",
@@ -5899,23 +5990,23 @@
     "view_count": 95,
     "is_new": false,
     "source": "streams",
-    "source_position": 329
+    "source_position": 331
   },
   {
-    "list_position": 455,
+    "list_position": 462,
     "date": "2021-08-14",
     "category": "NKHK Satsanga & Other Talks",
     "title": "NKHK Sandhya Marathi 14th Aug",
     "video_id": "c6lVtLM22x4",
     "url": "https://www.youtube.com/watch?v=c6lVtLM22x4",
     "duration_min": 31.6,
-    "view_count": 81,
+    "view_count": 82,
     "is_new": false,
     "source": "streams",
-    "source_position": 330
+    "source_position": 332
   },
   {
-    "list_position": 456,
+    "list_position": 463,
     "date": "2021-08-08",
     "category": "Paranjyothi Satsanga",
     "title": "NKHK Marathi Paranjyothi 8th Aug 2021",
@@ -5925,10 +6016,10 @@
     "view_count": 197,
     "is_new": false,
     "source": "streams",
-    "source_position": 331
+    "source_position": 333
   },
   {
-    "list_position": 457,
+    "list_position": 464,
     "date": "2021-08-03",
     "category": "SriJayateertha (Teekacharya) Charitra & Mahima",
     "title": "NKHK Kannada SriTeekachrayara Charitre Day3 3rd Aug 2021",
@@ -5938,10 +6029,10 @@
     "view_count": 134,
     "is_new": false,
     "source": "streams",
-    "source_position": 332
+    "source_position": 334
   },
   {
-    "list_position": 458,
+    "list_position": 465,
     "date": "2021-08-01",
     "category": "SriJayateertha (Teekacharya) Charitra & Mahima",
     "title": "NKHK Marathi SriTeekacharya Charitra 1st Aug 2021",
@@ -5951,10 +6042,10 @@
     "view_count": 126,
     "is_new": false,
     "source": "streams",
-    "source_position": 333
+    "source_position": 335
   },
   {
-    "list_position": 459,
+    "list_position": 466,
     "date": "2021-07-29",
     "category": "SriJayateertha (Teekacharya) Charitra & Mahima",
     "title": "NKHK Kannada SriTeekacharyara charitre Day2",
@@ -5964,10 +6055,10 @@
     "view_count": 93,
     "is_new": false,
     "source": "streams",
-    "source_position": 334
+    "source_position": 336
   },
   {
-    "list_position": 460,
+    "list_position": 467,
     "date": "2021-07-28",
     "category": "SriJayateertha (Teekacharya) Charitra & Mahima",
     "title": "NKHK Kannada Sri Teekacharyara Charitre Day2 28th July",
@@ -5977,10 +6068,10 @@
     "view_count": 36,
     "is_new": false,
     "source": "streams",
-    "source_position": 335
+    "source_position": 337
   },
   {
-    "list_position": 461,
+    "list_position": 468,
     "date": "2021-07-27",
     "category": "SriJayateertha (Teekacharya) Charitra & Mahima",
     "title": "NKHK Kannada SriTeekacharyara charitre mahima 27th July",
@@ -5990,10 +6081,10 @@
     "view_count": 255,
     "is_new": false,
     "source": "streams",
-    "source_position": 336
+    "source_position": 338
   },
   {
-    "list_position": 462,
+    "list_position": 469,
     "date": "2021-07-17",
     "category": "NKHK Satsanga & Other Talks",
     "title": "NKHK marathi 17th July 2021",
@@ -6003,10 +6094,10 @@
     "view_count": 53,
     "is_new": false,
     "source": "streams",
-    "source_position": 337
+    "source_position": 339
   },
   {
-    "list_position": 463,
+    "list_position": 470,
     "date": "2021-07-11",
     "category": "NKHK Satsanga & Other Talks",
     "title": "NKHK kannada karyashala 11th July 2021",
@@ -6016,10 +6107,10 @@
     "view_count": 99,
     "is_new": false,
     "source": "streams",
-    "source_position": 338
+    "source_position": 340
   },
   {
-    "list_position": 464,
+    "list_position": 471,
     "date": "2021-07-03",
     "category": "Dhyana & Anusandhana (NKHK)",
     "title": "Marathi Sandhya Anusandhana 3rd July 2021",
@@ -6029,10 +6120,10 @@
     "view_count": 113,
     "is_new": false,
     "source": "streams",
-    "source_position": 339
+    "source_position": 341
   },
   {
-    "list_position": 465,
+    "list_position": 472,
     "date": "2021-06-27",
     "category": "Sripadaraja/Satyabhinava Teertha",
     "title": "NKHK Marathi Satsanga Sri Sripadarajara charitra 27th June 2021",
@@ -6042,10 +6133,10 @@
     "view_count": 141,
     "is_new": false,
     "source": "streams",
-    "source_position": 340
+    "source_position": 342
   },
   {
-    "list_position": 466,
+    "list_position": 473,
     "date": "2021-06-27",
     "category": "Sandhyavandana (Other)",
     "title": "sandhyavandana Part2 NKHK 27June 2021",
@@ -6055,10 +6146,10 @@
     "view_count": 112,
     "is_new": false,
     "source": "streams",
-    "source_position": 341
+    "source_position": 343
   },
   {
-    "list_position": 467,
+    "list_position": 474,
     "date": "2021-06-25",
     "category": "Sripadaraja/Satyabhinava Teertha",
     "title": "NKHK Kannada Satsanga Sri Sri Satyabhinava Teerthara Charitre/Mahima",
@@ -6068,10 +6159,10 @@
     "view_count": 217,
     "is_new": false,
     "source": "streams",
-    "source_position": 342
+    "source_position": 344
   },
   {
-    "list_position": 468,
+    "list_position": 475,
     "date": "2021-06-23",
     "category": "Sripadaraja/Satyabhinava Teertha",
     "title": "NKHK Satsanga Sri Sripadarajara Mahima 23June2021",
@@ -6081,10 +6172,10 @@
     "view_count": 245,
     "is_new": false,
     "source": "streams",
-    "source_position": 343
+    "source_position": 345
   },
   {
-    "list_position": 469,
+    "list_position": 476,
     "date": "2021-06-16",
     "category": "NKHK Satsanga & Other Talks",
     "title": "NKHK-Spl.Satsanga -GO Mahima-Pt.Sri Sanjeevaacharya 16th June",
@@ -6094,10 +6185,10 @@
     "view_count": 351,
     "is_new": false,
     "source": "streams",
-    "source_position": 344
+    "source_position": 346
   },
   {
-    "list_position": 470,
+    "list_position": 477,
     "date": "2021-06-13",
     "category": "NKHK Satsanga & Other Talks",
     "title": "Marathi Satsanga 13th June Ramapanchakam",
@@ -6107,10 +6198,10 @@
     "view_count": 112,
     "is_new": false,
     "source": "streams",
-    "source_position": 345
+    "source_position": 347
   },
   {
-    "list_position": 471,
+    "list_position": 478,
     "date": "2021-05-30",
     "category": "NKHK Satsanga & Other Talks",
     "title": "Marathi Satsanga 30th May",
@@ -6120,10 +6211,10 @@
     "view_count": 152,
     "is_new": false,
     "source": "streams",
-    "source_position": 346
+    "source_position": 348
   },
   {
-    "list_position": 472,
+    "list_position": 479,
     "date": "2021-05-16",
     "category": "Dhyana & Anusandhana (NKHK)",
     "title": "NKHK Dhyana Day1 Marathi 16th May 2021",
@@ -6133,10 +6224,10 @@
     "view_count": 721,
     "is_new": false,
     "source": "streams",
-    "source_position": 347
+    "source_position": 349
   },
   {
-    "list_position": 473,
+    "list_position": 480,
     "date": "2021-05-14",
     "category": "Dhyana & Anusandhana (NKHK)",
     "title": "NKHK Dhyana Day2 14th May 2021",
@@ -6146,10 +6237,10 @@
     "view_count": 109,
     "is_new": false,
     "source": "streams",
-    "source_position": 348
+    "source_position": 350
   },
   {
-    "list_position": 474,
+    "list_position": 481,
     "date": "2021-05-13",
     "category": "Dhyana & Anusandhana (NKHK)",
     "title": "NKHK Dhyana day1 13th May 2021",
@@ -6159,10 +6250,10 @@
     "view_count": 167,
     "is_new": false,
     "source": "streams",
-    "source_position": 349
+    "source_position": 351
   },
   {
-    "list_position": 475,
+    "list_position": 482,
     "date": "2021-05-12",
     "category": "NKHK Satsanga & Other Talks",
     "title": "NKHK Satsanga 12th May",
@@ -6172,23 +6263,23 @@
     "view_count": 54,
     "is_new": false,
     "source": "streams",
-    "source_position": 350
+    "source_position": 352
   },
   {
-    "list_position": 476,
+    "list_position": 483,
     "date": "2021-05-10",
     "category": "Naham Karta Hari Karta (Meeting Room)",
     "title": "Naham Karta Hari Karta's Personal Meeting Room",
     "video_id": "qOYke65V12Q",
     "url": "https://www.youtube.com/watch?v=qOYke65V12Q",
     "duration_min": 77.6,
-    "view_count": 450,
+    "view_count": 451,
     "is_new": false,
     "source": "streams",
-    "source_position": 351
+    "source_position": 353
   },
   {
-    "list_position": 477,
+    "list_position": 484,
     "date": "2021-04-14",
     "category": "NKHK Satsanga & Other Talks",
     "title": "kannada satsanga 14th April",
@@ -6198,10 +6289,10 @@
     "view_count": 53,
     "is_new": false,
     "source": "streams",
-    "source_position": 352
+    "source_position": 354
   },
   {
-    "list_position": 478,
+    "list_position": 485,
     "date": "2021-04-10",
     "category": "Uncategorized / Other",
     "title": "Marathi saturday 10th April",
@@ -6211,10 +6302,10 @@
     "view_count": 43,
     "is_new": false,
     "source": "streams",
-    "source_position": 353
+    "source_position": 355
   },
   {
-    "list_position": 479,
+    "list_position": 486,
     "date": "2021-04-07",
     "category": "Manimanjari (Kannada)",
     "title": "Manimanjari 7th April Kannada",
@@ -6224,10 +6315,10 @@
     "view_count": 389,
     "is_new": false,
     "source": "streams",
-    "source_position": 354
+    "source_position": 356
   },
   {
-    "list_position": 480,
+    "list_position": 487,
     "date": "2021-04-04",
     "category": "Deva Pooja (NKHK)",
     "title": "Devapooja 4th April Kannada",
@@ -6237,10 +6328,10 @@
     "view_count": 324,
     "is_new": false,
     "source": "streams",
-    "source_position": 355
+    "source_position": 357
   },
   {
-    "list_position": 481,
+    "list_position": 488,
     "date": "2021-03-28",
     "category": "Deva Pooja (NKHK)",
     "title": "Devara Pooja -Kannada- Mangala -28th March",
@@ -6250,10 +6341,10 @@
     "view_count": 2000,
     "is_new": false,
     "source": "streams",
-    "source_position": 356
+    "source_position": 358
   },
   {
-    "list_position": 482,
+    "list_position": 489,
     "date": "2021-03-27",
     "category": "Deva Pooja (NKHK)",
     "title": "DevaPooja 27th March Marathi",
@@ -6263,10 +6354,10 @@
     "view_count": 99,
     "is_new": false,
     "source": "streams",
-    "source_position": 357
+    "source_position": 359
   },
   {
-    "list_position": 483,
+    "list_position": 490,
     "date": "2021-03-24",
     "category": "NKHK Satsanga & Other Talks",
     "title": "Kannada satsanga 24th March 2021",
@@ -6276,10 +6367,10 @@
     "view_count": 62,
     "is_new": false,
     "source": "streams",
-    "source_position": 358
+    "source_position": 360
   },
   {
-    "list_position": 484,
+    "list_position": 491,
     "date": "2021-03-21",
     "category": "NKHK Satsanga & Other Talks",
     "title": "Marathi satsanga 21st March",
@@ -6289,10 +6380,10 @@
     "view_count": 198,
     "is_new": false,
     "source": "streams",
-    "source_position": 359
+    "source_position": 361
   },
   {
-    "list_position": 485,
+    "list_position": 492,
     "date": "2021-03-21",
     "category": "Deva Pooja (NKHK)",
     "title": "Deva Pooja 21st March -Kannada",
@@ -6302,10 +6393,10 @@
     "view_count": 397,
     "is_new": false,
     "source": "streams",
-    "source_position": 360
+    "source_position": 362
   },
   {
-    "list_position": 486,
+    "list_position": 493,
     "date": "2021-03-20",
     "category": "Deva Pooja (NKHK)",
     "title": "Devapooja March 20th Marathi",
@@ -6315,10 +6406,10 @@
     "view_count": 44,
     "is_new": false,
     "source": "streams",
-    "source_position": 361
+    "source_position": 363
   },
   {
-    "list_position": 487,
+    "list_position": 494,
     "date": "2021-03-20",
     "category": "Deva Pooja (NKHK)",
     "title": "Deva Pooja 20th March Marathi",
@@ -6328,10 +6419,10 @@
     "view_count": 46,
     "is_new": false,
     "source": "streams",
-    "source_position": 362
+    "source_position": 364
   },
   {
-    "list_position": 488,
+    "list_position": 495,
     "date": "2021-03-14",
     "category": "Deva Pooja (NKHK)",
     "title": "Deva Pooja - kannada - 14th March 2021",
@@ -6341,10 +6432,10 @@
     "view_count": 2100,
     "is_new": false,
     "source": "streams",
-    "source_position": 363
+    "source_position": 365
   },
   {
-    "list_position": 489,
+    "list_position": 496,
     "date": "2021-03-13",
     "category": "Deva Pooja (NKHK)",
     "title": "Devapooja 13th march -Marathi",
@@ -6354,10 +6445,10 @@
     "view_count": 107,
     "is_new": false,
     "source": "streams",
-    "source_position": 364
+    "source_position": 366
   },
   {
-    "list_position": 490,
+    "list_position": 497,
     "date": "2021-03-07",
     "category": "Deva Pooja (NKHK)",
     "title": "Devapooja -7th March -Kannada",
@@ -6367,49 +6458,49 @@
     "view_count": 255,
     "is_new": false,
     "source": "streams",
-    "source_position": 365
+    "source_position": 367
   },
   {
-    "list_position": 491,
+    "list_position": 498,
     "date": "2021-02-14",
     "category": "Naham Karta Hari Karta (Meeting Room)",
     "title": "Naham Karta Hari Karta's Personal Meeting Room",
     "video_id": "m6lbFZHTHCU",
     "url": "https://www.youtube.com/watch?v=m6lbFZHTHCU",
     "duration_min": 102.3,
-    "view_count": 278,
+    "view_count": 280,
     "is_new": false,
     "source": "streams",
-    "source_position": 366
+    "source_position": 368
   },
   {
-    "list_position": 492,
+    "list_position": 499,
     "date": "2021-02-07",
     "category": "Naham Karta Hari Karta (Meeting Room)",
     "title": "Naham Karta Hari Karta's Personal Meeting Room",
     "video_id": "qs-YnFL_vFA",
     "url": "https://www.youtube.com/watch?v=qs-YnFL_vFA",
     "duration_min": 131.1,
-    "view_count": 295,
+    "view_count": 296,
     "is_new": false,
     "source": "streams",
-    "source_position": 367
+    "source_position": 369
   },
   {
-    "list_position": 493,
+    "list_position": 500,
     "date": "2021-02-07",
     "category": "Naham Karta Hari Karta (Meeting Room)",
     "title": "Naham Karta Hari Karta's Personal Meeting Room",
     "video_id": "3cSDLKHnJYw",
     "url": "https://www.youtube.com/watch?v=3cSDLKHnJYw",
     "duration_min": 103.5,
-    "view_count": 200,
+    "view_count": 201,
     "is_new": false,
     "source": "streams",
-    "source_position": 368
+    "source_position": 370
   },
   {
-    "list_position": 494,
+    "list_position": 501,
     "date": "2021-02-05",
     "category": "Sri Gopaladasara Charitre",
     "title": "Sri Gopaladasara Charitre Day3 -Mangala",
@@ -6419,10 +6510,10 @@
     "view_count": 84,
     "is_new": false,
     "source": "streams",
-    "source_position": 369
+    "source_position": 371
   },
   {
-    "list_position": 495,
+    "list_position": 502,
     "date": "2021-02-03",
     "category": "Sri Gopaladasara Charitre",
     "title": "Sri Gopaladasara Charitre Day 2 Feb 3rd.",
@@ -6432,10 +6523,10 @@
     "view_count": 164,
     "is_new": false,
     "source": "streams",
-    "source_position": 370
+    "source_position": 372
   },
   {
-    "list_position": 496,
+    "list_position": 503,
     "date": "2021-02-02",
     "category": "Sri Gopaladasara Charitre",
     "title": "Sri Gopaladasara Jeevana Charitre 2nd Feb",
@@ -6445,10 +6536,10 @@
     "view_count": 171,
     "is_new": false,
     "source": "streams",
-    "source_position": 371
+    "source_position": 373
   },
   {
-    "list_position": 497,
+    "list_position": 504,
     "date": "2015-03-30",
     "category": "SriSatyatma Teertha (Darshana/Mangalarati)",
     "title": "Satyatmatheertharu - Mahamangalarati - 1",
@@ -6458,10 +6549,10 @@
     "view_count": 92,
     "is_new": false,
     "source": "videos",
-    "source_position": 126
+    "source_position": 131
   },
   {
-    "list_position": 498,
+    "list_position": 505,
     "date": "2015-03-30",
     "category": "SriSatyatma Teertha (Darshana/Mangalarati)",
     "title": "Satyatmatheertharu",
@@ -6471,10 +6562,10 @@
     "view_count": 114,
     "is_new": false,
     "source": "videos",
-    "source_position": 127
+    "source_position": 132
   },
   {
-    "list_position": 499,
+    "list_position": 506,
     "date": "2015-03-30",
     "category": "Mutt Utsava / Puja",
     "title": "Vedavyasa Puja at Uttaradi Mutt",
@@ -6484,6 +6575,6 @@
     "view_count": 2500,
     "is_new": false,
     "source": "videos",
-    "source_position": 128
+    "source_position": 133
   }
 ]

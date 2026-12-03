@@ -2,14 +2,14 @@
   "channel": "Sripad K",
   "channel_url": "https://www.youtube.com/channel/UC06VQ5SSISjb-QI0iE0OWag",
   "tabs": {
-    "streams": 371,
-    "videos": 128
+    "streams": 373,
+    "videos": 133
   },
-  "scanned_on": "2026-11-22",
+  "scanned_on": "2026-12-03",
   "refresh_interval_days": 14,
-  "next_scan_due": "2026-12-06",
-  "video_count": 499,
+  "next_scan_due": "2026-12-17",
+  "video_count": 506,
   "category_count": 41,
-  "newest_video_date": "2026-11-19",
+  "newest_video_date": "2026-11-28",
   "oldest_video_date": "2015-03-30"
 }

@@ -1,8 +1,8 @@
 # Sripad K — Video Catalogue
 
 Auto-generated from the channel's /streams and /videos tabs (**Sripad K**, 1650 subscribers).
-Total videos: **499** across **41** categories.
-Channel last scanned **2026-11-22**; next scan due 2026-12-06.
+Total videos: **506** across **41** categories.
+Channel last scanned **2026-12-03**; next scan due 2026-12-17.
 
 Categorization is by title-keyword matching (see `src/categorize.py`) — it groups
 recurring series by name rather than by manually reviewing each video. A
@@ -17,8 +17,8 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 
 | Category | Count |
 |---|---|
-| [Bhagavata Saroddhara](#bhagavata-saroddhara) | 113 |
-| [Sumadhwavijaya (Marathi)](#sumadhwavijaya-marathi) | 103 |
+| [Bhagavata Saroddhara](#bhagavata-saroddhara) | 118 |
+| [Sumadhwavijaya (Marathi)](#sumadhwavijaya-marathi) | 105 |
 | [Satyatma Sandhya](#satyatma-sandhya) | 39 |
 | [Manimanjari (Kannada)](#manimanjari-kannada) | 38 |
 | [Pratah Sankalpa Gadya](#pratah-sankalpa-gadya) | 25 |
@@ -63,9 +63,14 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 
 | Date | Title | Duration | Views | Link |
 |---|---|---|---|---|
+| 2026-11-28 | Day 112 Bhagavata Saroddhara -28/Nov/2026 - धर्मोपदेशप्रकरण ---by Sri Vijayananda | 55.8m | 8 | [watch](https://www.youtube.com/watch?v=TN-12l-uEw4) |
+| 2026-11-21 | Day 111 Bhagavata Saroddhara -21/Nov/2026 - धर्मोपदेशप्रकरण ---by Sri Vijayananda | 48.1m | 3 | [watch](https://www.youtube.com/watch?v=Kv-kAEXPGSc) |
+| 2026-11-14 | Day 110 Bhagavata Saroddhara -14/Nov/2026 - धर्मोपदेशप्रकरण ---by Sri Vijayananda | 33.9m | 1 | [watch](https://www.youtube.com/watch?v=14qjDnwK9BU) |
+| 2026-11-07 | Day 109 Bhagavata Saroddhara -7/Nov/2026 - धर्मोपदेशप्रकरण ---by Sri Vijayananda | 51.8m | 2 | [watch](https://www.youtube.com/watch?v=F7l3U7GRBb4) |
+| 2026-10-31 | Day 108 Bhagavata Saroddhara -31/Oct/2026 - धर्मोपदेशप्रकरण ---by Sri Vijayananda | 45.3m | 4 | [watch](https://www.youtube.com/watch?v=vJMUclPrD4Y) |
 | 2026-09-19 | Day 107 Bhagavata Saroddhara -19/Sept/2026 - धर्मोपदेशप्रकरण ---239_2--by Sri Vijayananda | 41.5m | 27 | [watch](https://www.youtube.com/watch?v=fxOblHhXu1U) |
 | 2026-09-12 | Day 106 Bhagavata Saroddhara -12/Sept/2026 - धर्मोपदेशप्रकरण --238-239--by Sri Vijayananda | 54.9m | 11 | [watch](https://www.youtube.com/watch?v=1juuw_fcacw) |
-| 2026-09-09 | Day 105 Bhagavata Saroddhara -09/Sept/2026 - धर्मोपदेशप्रकरण - 236-237---by Sri Vijayananda | 59.9m | 11 | [watch](https://www.youtube.com/watch?v=XTIJCZUX13A) |
+| 2026-09-09 | Day 105 Bhagavata Saroddhara -09/Sept/2026 - धर्मोपदेशप्रकरण - 236-237---by Sri Vijayananda | 59.9m | 12 | [watch](https://www.youtube.com/watch?v=XTIJCZUX13A) |
 | 2026-08-24 | Day 104 Bhagavata Saroddhara -24/Aug/2026 - अध्यात्मप्रकरण - 234---by Sri Vijayananda | 63.6m | 12 | [watch](https://www.youtube.com/watch?v=tapFhXLaAUA) |
 | 2026-09-08 | Day 103 Bhagavata Saroddhara -8/Sept/2026 - अध्यात्मप्रकरण - 230---by Sri Vijayananda | 58.4m | 6 | [watch](https://www.youtube.com/watch?v=0_xuEqMte4U) |
 | 2026-07-25 | Day 102 Bhagavata Saroddhara -25/Jul/2026 - अध्यात्मप्रकरण - 227-229--by Sri Vijayananda | 61.0m | 43 | [watch](https://www.youtube.com/watch?v=EqclQ17Hlzs) |
@@ -86,7 +91,7 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2026-02-14 | Day 87 Bhagavata Saroddhara -14/Feb/2026 - कालप्रशंसाप्रकरणम् - 191-192-by Sri Vijayananda | 59.5m | 20 | [watch](https://www.youtube.com/watch?v=RzUsRaUba-A) |
 | 2026-01-25 | Day 86 Bhagavata Saroddhara -25/Jan/2026 - देशप्रशंसाप्रकरणम् - 187-189-by Sri Vijayananda | 57.2m | 12 | [watch](https://www.youtube.com/watch?v=_i6bGauW4HE) |
 | 2026-01-18 | Day 85 Bhagavata Saroddhara -18/Jan/2026 - निवृत्तकर्मकरण+देशप्रशंसा 184-186-by Sri Vijayananda | 55.1m | 3 | [watch](https://www.youtube.com/watch?v=ecvvjW09iPA) |
-| 2025-12-27 | Day 84 Bhagavata Saroddhara -27/Dec/2025 - निवृत्तकर्मकरणप्रकरणं- 180-183-by Sri Vijayananda | 58.4m | 8 | [watch](https://www.youtube.com/watch?v=yGPK9cD0DGk) |
+| 2025-12-27 | Day 84 Bhagavata Saroddhara -27/Dec/2025 - निवृत्तकर्मकरणप्रकरणं- 180-183-by Sri Vijayananda | 58.4m | 9 | [watch](https://www.youtube.com/watch?v=yGPK9cD0DGk) |
 | 2025-12-06 | Day 83 Bhagavata Saroddhara -06/Dec/2025 - निवृत्तकर्मकरणप्रकरणं- 178-179-by Sri Vijayananda | 48.5m | 26 | [watch](https://www.youtube.com/watch?v=mqry44WMhlk) |
 | 2025-11-29 | Day 82 Bhagavata Saroddhara -29/Nov/2025 - प्रवृत्तकर्मत्याग- 177-by Sri Vijayananda | 47.9m | 17 | [watch](https://www.youtube.com/watch?v=mtu4HmP-xfw) |
 | 2025-11-22 | Day 81- Bhagavata Saroddhara -22/Nov/2025 - प्रवृत्तकर्मत्याग- 174-176- by Sri Vijayananda | 60.2m | 18 | [watch](https://www.youtube.com/watch?v=S5H6cQt21GE) |
@@ -135,14 +140,14 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2024-02-17 | Day 39- Bhagavata Saroddhara -17thFeb  2024 - Shloka 94-95 -  by Sri Vijayananda | 40.4m | 37 | [watch](https://www.youtube.com/watch?v=Ty6sIcC1vD8) |
 | 2024-02-10 | Day 38- Bhagavata Saroddhara -10thFeb  2024 - Shloka 92-93 -  by Sri Vijayananda | 49.9m | 38 | [watch](https://www.youtube.com/watch?v=njwziALGsjA) |
 | 2024-02-03 | Day 37- Bhagavata Saroddhara -3rdFeb  2024 - Shloka 88-91 -  by Sri Vijayananda | 46.6m | 70 | [watch](https://www.youtube.com/watch?v=jDOxVPyvbaU) |
-| 2024-01-28 | Day 36- Bhagavata Saroddhara -28th Jan  2024 - Shloka 85-87 -  by Sri Vijayananda | 46.6m | 44 | [watch](https://www.youtube.com/watch?v=m-Up2q__su8) |
+| 2024-01-28 | Day 36- Bhagavata Saroddhara -28th Jan  2024 - Shloka 85-87 -  by Sri Vijayananda | 46.6m | 45 | [watch](https://www.youtube.com/watch?v=m-Up2q__su8) |
 | 2024-01-21 | Day 35- Bhagavata Saroddhara -21st Jan  2024 - Shloka 82-84 -  by Sri Vijayananda | 48.7m | 32 | [watch](https://www.youtube.com/watch?v=8vJATAjQEFQ) |
 | 2024-01-14 | Day 34- Bhagavata Saroddhara -14th Jan  2024 - Shloka 79-81 -  by Sri Vijayananda | 46.7m | 55 | [watch](https://www.youtube.com/watch?v=OF4FjEUQaHc) |
-| 2024-01-06 | Day 33- Bhagavata Saroddhara -6th Jan  2024 - Shloka 76-78 -  by Sri Vijayananda | 56.0m | 45 | [watch](https://www.youtube.com/watch?v=_gHJd7Gc2Cs) |
+| 2024-01-06 | Day 33- Bhagavata Saroddhara -6th Jan  2024 - Shloka 76-78 -  by Sri Vijayananda | 56.0m | 49 | [watch](https://www.youtube.com/watch?v=_gHJd7Gc2Cs) |
 | 2023-12-23 | Day 32(2) - Bhagavata Saroddhara -23th Dec  2023 - Shloka 72- by Sri Vijayananda | 7.1m | 31 | [watch](https://www.youtube.com/watch?v=kNBwZwdg8ek) |
-| 2023-12-23 | Day 32(4) - Bhagavata Saroddhara -23th Dec  2023 - Shloka 74- by Sri Vijayananda | 16.8m | 30 | [watch](https://www.youtube.com/watch?v=tZItsQ493Nw) |
-| 2023-12-23 | Day 32(5) - Bhagavata Saroddhara -23th Dec  2023 - Shloka 75- by Sri Vijayananda | 8.8m | 20 | [watch](https://www.youtube.com/watch?v=Kv6_atigPL8) |
-| 2023-12-23 | Day 32(3) - Bhagavata Saroddhara -23th Dec  2023 - Shloka 73- by Sri Vijayananda | 8.0m | 22 | [watch](https://www.youtube.com/watch?v=jDPLX0SDP-0) |
+| 2023-12-23 | Day 32(4) - Bhagavata Saroddhara -23th Dec  2023 - Shloka 74- by Sri Vijayananda | 16.8m | 32 | [watch](https://www.youtube.com/watch?v=tZItsQ493Nw) |
+| 2023-12-23 | Day 32(5) - Bhagavata Saroddhara -23th Dec  2023 - Shloka 75- by Sri Vijayananda | 8.8m | 24 | [watch](https://www.youtube.com/watch?v=Kv6_atigPL8) |
+| 2023-12-23 | Day 32(3) - Bhagavata Saroddhara -23th Dec  2023 - Shloka 73- by Sri Vijayananda | 8.0m | 23 | [watch](https://www.youtube.com/watch?v=jDPLX0SDP-0) |
 | 2023-12-23 | Day 32(1) - Bhagavata Saroddhara -23th Dec  2023 - Shloka 71- by Sri Vijayananda | 14.9m | 34 | [watch](https://www.youtube.com/watch?v=CayhiC4J_Js) |
 | 2023-12-16 | Day 31 - Bhagavata Saroddhara -16th Dec  2023 - Shloka 69-70 - by Sri Vijayananda | 55.6m | 35 | [watch](https://www.youtube.com/watch?v=yTAti5sqdP8) |
 | 2023-12-09 | Day 30 - Bhagavata Saroddhara - 9th Dec  2023 - Shloka 66-68 - by Sri Vijayananda | 54.8m | 34 | [watch](https://www.youtube.com/watch?v=ESPJCTDgsHE) |
@@ -175,29 +180,31 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2023-04-22 | Day 4- Bhagavata Saroddhara - 22nd April 2023 - Shloka 4&5 - by Sri Vijayananda | 48.9m | 118 | [watch](https://www.youtube.com/watch?v=-2XEzHhcwws) |
 | 2023-04-15 | Day 3- Bhagavata Saroddhara - 15th April 2023 - Shloka 3 - by Sri Vijayananda | 46.8m | 189 | [watch](https://www.youtube.com/watch?v=iq0lO3Qqujk) |
 | 2023-04-09 | Day 2- Bhagavata Saroddhara - 9th April 2023 - Shloka 1&2 - by Sri Vijayananda | 46.7m | 225 | [watch](https://www.youtube.com/watch?v=X3bhrM0isog) |
-| 2023-04-08 | Day 1- Bhagavata Saroddhara - 8th April 2023 - Shloka 1 - by Sri Vijayananda | 47.6m | 696 | [watch](https://www.youtube.com/watch?v=VpkJRP7Vz2E) |
+| 2023-04-08 | Day 1- Bhagavata Saroddhara - 8th April 2023 - Shloka 1 - by Sri Vijayananda | 47.6m | 703 | [watch](https://www.youtube.com/watch?v=VpkJRP7Vz2E) |
 
 ## Sumadhwavijaya (Marathi)
 
 | Date | Title | Duration | Views | Link |
 |---|---|---|---|---|
-| 2026-11-19 | Sumadhwavijaya Marathi 19th Nov 2026 | 42.6m | 127 | [watch](https://www.youtube.com/watch?v=Lg9c4YTLMwc) |
-| 2026-11-15 | Sumadhwavijaya Marathi 15th Nov 2026 | 49.2m | 198 | [watch](https://www.youtube.com/watch?v=ntm8c9TyJM4) |
-| 2026-11-12 | Sumadhwavijaya Marathi 12th Nov 2026 | 42.9m | 783 | [watch](https://www.youtube.com/watch?v=pinfZ682JVc) |
+| 2026-11-24 | Sumadhwavijaya Marathi 24th Nov 2026 -7th Sarga mangala. | 58.9m | 159 | [watch](https://www.youtube.com/watch?v=h-60MYH48ec) |
+| 2026-11-22 | Sumadhwavijaya Marathi 22nd Nov 2026 | 51.0m | 188 | [watch](https://www.youtube.com/watch?v=lvNbjgOyxLo) |
+| 2026-11-19 | Sumadhwavijaya Marathi 19th Nov 2026 | 42.6m | 138 | [watch](https://www.youtube.com/watch?v=Lg9c4YTLMwc) |
+| 2026-11-15 | Sumadhwavijaya Marathi 15th Nov 2026 | 49.2m | 201 | [watch](https://www.youtube.com/watch?v=ntm8c9TyJM4) |
+| 2026-11-12 | Sumadhwavijaya Marathi 12th Nov 2026 | 42.9m | 798 | [watch](https://www.youtube.com/watch?v=pinfZ682JVc) |
 | 2026-11-06 | Sumadhwavijaya Marathi 6thNov 2026 | 32.7m | 136 | [watch](https://www.youtube.com/watch?v=W5oRpzlcr-0) |
 | 2026-11-03 | Sumadhwavijaya Marathi 3rd Nov 2026 | 34.5m | 153 | [watch](https://www.youtube.com/watch?v=Llkls-J-CfU) |
 | 2026-10-28 | Sumadhwavijaya Marathi 28th Oct 2026 | 22.9m | 119 | [watch](https://www.youtube.com/watch?v=k0EpEfxGkhA) |
-| 2026-10-27 | Sumadhwavijaya Marathi 27th Oct 2026 | 32.8m | 175 | [watch](https://www.youtube.com/watch?v=1e4zuGlaRkI) |
+| 2026-10-27 | Sumadhwavijaya Marathi 27th Oct 2026 | 32.8m | 177 | [watch](https://www.youtube.com/watch?v=1e4zuGlaRkI) |
 | 2026-10-23 | Sumadhwavijaya Marathi 23rd Oct 2026 | 32.5m | 132 | [watch](https://www.youtube.com/watch?v=KxtnhhDk2Go) |
 | 2026-10-21 | Sumadhwavijaya Marathi 21st Oct 2026 | 76.9m | 169 | [watch](https://www.youtube.com/watch?v=jEZuiXIxnZI) |
-| 2026-10-21 | Sumadhwavijaya Marathi 21st Oct 2026 | 0.4m | 30 | [watch](https://www.youtube.com/watch?v=1bza0f00wMc) |
+| 2026-10-21 | Sumadhwavijaya Marathi 21st Oct 2026 | 0.4m | 31 | [watch](https://www.youtube.com/watch?v=1bza0f00wMc) |
 | 2026-10-11 | Sumadhwavijaya Marathu 11th Oct 2026 | 42.8m | 243 | [watch](https://www.youtube.com/watch?v=bEP5xLsKYfI) |
 | 2026-10-09 | Sumadhwavijaya Marathi 9th Oct 2026 | 34.4m | 192 | [watch](https://www.youtube.com/watch?v=UejeqMNPPZs) |
 | 2026-10-04 | Sumadhwavijaya Marathi 4th Oct 2026 | 41.0m | 234 | [watch](https://www.youtube.com/watch?v=kyLSIq3jAPY) |
-| 2026-09-30 | Sumadhwavijaya Marathi 30th Sep 2026 | 23.4m | 177 | [watch](https://www.youtube.com/watch?v=vCcmKLGVgJI) |
+| 2026-09-30 | Sumadhwavijaya Marathi 30th Sep 2026 | 23.4m | 178 | [watch](https://www.youtube.com/watch?v=vCcmKLGVgJI) |
 | 2026-09-28 | Sumadhwavijaya Marathi 28thSep2026 | 35.5m | 226 | [watch](https://www.youtube.com/watch?v=DQRZ7BJ3sI0) |
 | 2026-09-25 | Sumadhwavijaya Marathi 25Sep2026 | 34.3m | 283 | [watch](https://www.youtube.com/watch?v=hs8K4Qs674w) |
-| 2026-09-23 | Sumadhwavijaya Marathi 23rd Sep 2026 | 35.3m | 218 | [watch](https://www.youtube.com/watch?v=BJdRN0FubC8) |
+| 2026-09-23 | Sumadhwavijaya Marathi 23rd Sep 2026 | 35.3m | 219 | [watch](https://www.youtube.com/watch?v=BJdRN0FubC8) |
 | 2026-09-11 | Sumadhwavijaya Marathi 11th Sep2026 | 26.3m | 237 | [watch](https://www.youtube.com/watch?v=wyubixFnl-s) |
 | 2026-09-10 | Sumadhwavijaya Marathi 10th Sep2026 | 38.8m | 236 | [watch](https://www.youtube.com/watch?v=44P9enPaz7I) |
 | 2026-09-03 | Sumadhwavijaya Marathi - 3rd Sep2026 | 37.0m | 290 | [watch](https://www.youtube.com/watch?v=CUIrNKGnVNY) |
@@ -230,7 +237,7 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2026-05-21 | Sumadhwavijaya Marathi 21st May 2026 | 30.7m | 68 | [watch](https://www.youtube.com/watch?v=pMmYdPtBWPo) |
 | 2026-05-08 | Sumadhwavijaya marathi-8th May2026 | 34.9m | 26 | [watch](https://www.youtube.com/watch?v=db_r2gjxfqc) |
 | 2026-05-07 | Sumadhwavijaya Marathi 7th May 2026 | 33.7m | 36 | [watch](https://www.youtube.com/watch?v=ubSWIGudwxA) |
-| 2026-04-04 | Sumadhwavijaya Marathi 4th April 2026 | 41.5m | 34 | [watch](https://www.youtube.com/watch?v=k5i2GIR8TOI) |
+| 2026-04-04 | Sumadhwavijaya Marathi 4th April 2026 | 41.5m | 35 | [watch](https://www.youtube.com/watch?v=k5i2GIR8TOI) |
 | 2026-04-29 | Sumadhwavijaya Marathi 29th April 2026 | 34.6m | 42 | [watch](https://www.youtube.com/watch?v=QXRpcQ2pnI8) |
 | 2026-04-28 | Sumadhwavijaya Marathi 28th April 2026 | 34.2m | 62 | [watch](https://www.youtube.com/watch?v=KQdRv6OB0O8) |
 | 2026-04-21 | Sumadhwavijaya Marathi 21st April 2026 | 34.6m | 62 | [watch](https://www.youtube.com/watch?v=0DQWgLUzVno) |
@@ -242,10 +249,10 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2026-04-06 | Sumadhwavijaya Marathi 6th April 2026 | 36.5m | 57 | [watch](https://www.youtube.com/watch?v=IiedKe97GC4) |
 | 2026-04-03 | Sumadhwavijaya Marathi 3rd April 2026 | 47.0m | 53 | [watch](https://www.youtube.com/watch?v=zHuxBF-HqKg) |
 | 2026-04-02 | Sumadhwavijaya Marathi 2nd April 2026 | 49.9m | 49 | [watch](https://www.youtube.com/watch?v=WjPUJVYJOSc) |
-| 2026-03-31 | Sumadhwavijaya Marathi 31March 2026 | 42.9m | 35 | [watch](https://www.youtube.com/watch?v=1dhfiOAAKFo) |
+| 2026-03-31 | Sumadhwavijaya Marathi 31March 2026 | 42.9m | 36 | [watch](https://www.youtube.com/watch?v=1dhfiOAAKFo) |
 | 2026-03-30 | Sumadhwavijaya Marathi 30th March 2026 | 43.0m | 46 | [watch](https://www.youtube.com/watch?v=PQmiLLyTPWY) |
 | 2026-03-26 | Sumadhwavijaya Marathi 26th March 2026 | 49.6m | 29 | [watch](https://www.youtube.com/watch?v=3hd-ev3xj78) |
-| 2026-03-25 | Sumadhwavijaya Marathi 25th March 2026 | 38.7m | 46 | [watch](https://www.youtube.com/watch?v=dFlWoBARqMc) |
+| 2026-03-25 | Sumadhwavijaya Marathi 25th March 2026 | 38.7m | 47 | [watch](https://www.youtube.com/watch?v=dFlWoBARqMc) |
 | 2026-03-24 | Sumadhwavijaya Marathi 24th March 2026 | 37.8m | 27 | [watch](https://www.youtube.com/watch?v=jMYvVTZvoG0) |
 | 2026-03-18 | Sumadhwavijaya Marathi 18th March 2026 | 47.9m | 40 | [watch](https://www.youtube.com/watch?v=HHIN6p1jkXo) |
 | 2026-03-17 | SuMadhwavijaya Marathi 17th March 2026 | 44.6m | 61 | [watch](https://www.youtube.com/watch?v=nNFaNi1uGsQ) |
@@ -261,7 +268,7 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2026-03-04 | Sumadhwavijaya Marathi 4th March 2026 | 41.3m | 29 | [watch](https://www.youtube.com/watch?v=ijDQnbqGIhY) |
 | 2026-03-02 | Sumadhwavijaya Marathi 2nd March 2026 | 41.6m | 82 | [watch](https://www.youtube.com/watch?v=oS2i-l6IOLc) |
 | 2026-03-01 | Sumadhwavijaya Marathi 1st March 2026 | 67.6m | 71 | [watch](https://www.youtube.com/watch?v=ZzV4Xm-Sf-o) |
-| 2026-02-28 | Sumadhwavijaya Marathi 28th Feb 2026 | 58.3m | 58 | [watch](https://www.youtube.com/watch?v=YoOzsbo5QHY) |
+| 2026-02-28 | Sumadhwavijaya Marathi 28th Feb 2026 | 58.3m | 59 | [watch](https://www.youtube.com/watch?v=YoOzsbo5QHY) |
 | 2026-02-26 | Sumadhwavijaya Marathi 26th Feb 2026 | 30.6m | 79 | [watch](https://www.youtube.com/watch?v=Vc88VIufL0E) |
 | 2026-02-23 | Sumadhwavijaya Marathi 23rd Feb 2026 | 46.2m | 72 | [watch](https://www.youtube.com/watch?v=yMU-MljIpdw) |
 | 2026-02-22 | SuMadhwavijaya Marathi 22nd Feb 2026 | 62.3m | 110 | [watch](https://www.youtube.com/watch?v=gjYGAw1RIKI) |
@@ -273,17 +280,17 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2026-02-04 | SuMadhwavijaya Marathi Day13-4th Feb2026 | 45.9m | 57 | [watch](https://www.youtube.com/watch?v=5UpotJxmYdg) |
 | 2026-02-02 | Sumadhwavijaya Marathi Day12- 2nd Feb 2026 | 41.0m | 62 | [watch](https://www.youtube.com/watch?v=9Sc1eqf9kjM) |
 | 2026-01-30 | Sumdhwavijaya Marathi Sarga2-Day11-30Jan2026 | 49.9m | 41 | [watch](https://www.youtube.com/watch?v=O9KOVBKgQjE) |
-| 2026-01-28 | SuMadhwavijaya Day11-28th Jan 2026 | 56.9m | 78 | [watch](https://www.youtube.com/watch?v=TOum1wbnRq0) |
-| 2026-01-27 | Sumadhwavijaya Marathi Day10-27th Jan 2026 | 51.2m | 55 | [watch](https://www.youtube.com/watch?v=-PNbzm29ARY) |
+| 2026-01-28 | SuMadhwavijaya Day11-28th Jan 2026 | 56.9m | 79 | [watch](https://www.youtube.com/watch?v=TOum1wbnRq0) |
+| 2026-01-27 | Sumadhwavijaya Marathi Day10-27th Jan 2026 | 51.2m | 56 | [watch](https://www.youtube.com/watch?v=-PNbzm29ARY) |
 | 2026-01-25 | Sumadhwavijaya Marathi day9-25th Jan 2026 | 67.3m | 97 | [watch](https://www.youtube.com/watch?v=qxpwM-idOVA) |
 | 2026-01-24 | Sumadhwavijaya Day7- 24th Jan 2026 | 68.1m | 60 | [watch](https://www.youtube.com/watch?v=HoN97YzfSUc) |
-| 2026-01-21 | SuMadhwavijaya Day7-21st Jan 2026 | 43.6m | 117 | [watch](https://www.youtube.com/watch?v=6Untz9cCGvM) |
+| 2026-01-21 | SuMadhwavijaya Day7-21st Jan 2026 | 43.6m | 118 | [watch](https://www.youtube.com/watch?v=6Untz9cCGvM) |
 | 2026-01-19 | Sumadhwavijaya marathi Day6-19th Jan26 | 41.9m | 64 | [watch](https://www.youtube.com/watch?v=hn0-Np6atXE) |
 | 2026-01-16 | Sumadhwavijaya Day5 16th Jan 26 | 42.6m | 151 | [watch](https://www.youtube.com/watch?v=pf_M-AEN99E) |
-| 2026-01-15 | Sumadhwavijay-Marathi-Day4-15thJan26 | 39.5m | 68 | [watch](https://www.youtube.com/watch?v=555zFWs6GGA) |
+| 2026-01-15 | Sumadhwavijay-Marathi-Day4-15thJan26 | 39.5m | 69 | [watch](https://www.youtube.com/watch?v=555zFWs6GGA) |
 | 2026-01-14 | Sumadhwavijaya Day 3 -14th Jan26 | 46.2m | 82 | [watch](https://www.youtube.com/watch?v=zUgmj0vKSw8) |
-| 2026-01-12 | Sumadhwavijaya Marathi-day2-12thJan26 | 46.4m | 195 | [watch](https://www.youtube.com/watch?v=O0Ghctl1VMA) |
-| 2026-01-11 | Sumadhawavijaya Marathi Day1-11th Jan26 | 64.8m | 364 | [watch](https://www.youtube.com/watch?v=dPThhZyeH2I) |
+| 2026-01-12 | Sumadhwavijaya Marathi-day2-12thJan26 | 46.4m | 199 | [watch](https://www.youtube.com/watch?v=O0Ghctl1VMA) |
+| 2026-01-11 | Sumadhawavijaya Marathi Day1-11th Jan26 | 64.8m | 370 | [watch](https://www.youtube.com/watch?v=dPThhZyeH2I) |
 
 ## Satyatma Sandhya
 
@@ -298,16 +305,16 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2023-08-13 | Satyatma Sandhya marathi 13th Aug 2023 | 117.6m | 540 | [watch](https://www.youtube.com/watch?v=ZcAZJi7E2JA) |
 | 2023-07-30 | satyatmaSandhya Marathi 30th July 2023 | 104.3m | 206 | [watch](https://www.youtube.com/watch?v=wD7xDIlcaoM) |
 | 2023-07-16 | Satyatma Sandhya Marathi 16th July | 105.1m | 452 | [watch](https://www.youtube.com/watch?v=H44HOgn1g40) |
-| 2023-07-09 | Satyatma Sandhya batch1 - Sri Vishnusahasranama 9th July 2023 | 71.7m | 627 | [watch](https://www.youtube.com/watch?v=FUPpFq172rk) |
-| 2023-07-09 | Satyatma Sandhya Marathi Day2 - 9th July 2023 | 80.0m | 844 | [watch](https://www.youtube.com/watch?v=dPoZbs6l2Ic) |
+| 2023-07-09 | Satyatma Sandhya batch1 - Sri Vishnusahasranama 9th July 2023 | 71.7m | 629 | [watch](https://www.youtube.com/watch?v=FUPpFq172rk) |
+| 2023-07-09 | Satyatma Sandhya Marathi Day2 - 9th July 2023 | 80.0m | 853 | [watch](https://www.youtube.com/watch?v=dPoZbs6l2Ic) |
 | 2023-07-02 | Satyatma sandhya Marathi Day1 -2nd July | 84.3m | 1000 | [watch](https://www.youtube.com/watch?v=p-TP9cWB1Kc) |
 | 2023-06-24 | Satyatma Sandhya Kannada Final Day 24th June 2023 | 22.2m | 621 | [watch](https://www.youtube.com/watch?v=zngLVgpavXA) |
 | 2023-06-18 | Satyatma Sandhya Batch1 - 18th June 2023 | 61.9m | 342 | [watch](https://www.youtube.com/watch?v=6-5ume6DZn8) |
 | 2023-03-26 | Satyatma sandhya English - anusandhana in Sandhya -26th March 23 | 75.4m | 374 | [watch](https://www.youtube.com/watch?v=ypU_yIP3U2I) |
-| 2023-03-25 | Satyatma Sandhya Kannada anusandhana 25th March 23 | 70.1m | 405 | [watch](https://www.youtube.com/watch?v=b4aFJLtvyiM) |
+| 2023-03-25 | Satyatma Sandhya Kannada anusandhana 25th March 23 | 70.1m | 416 | [watch](https://www.youtube.com/watch?v=b4aFJLtvyiM) |
 | 2023-01-15 | Satyatma Sandhya English - session 10 - 15th jan 2023 | 51.9m | 286 | [watch](https://www.youtube.com/watch?v=YolyjEzLp-E) |
 | 2023-01-14 | Satyatma Sandhya Kannada session 14th Jan 2023 | 37.8m | 149 | [watch](https://www.youtube.com/watch?v=TckmFbbimzk) |
-| 2022-11-27 | satyatma Sandhya English session 9 - 27th Nov 2022 | 87.9m | 195 | [watch](https://www.youtube.com/watch?v=gG_HVusoTDo) |
+| 2022-11-27 | satyatma Sandhya English session 9 - 27th Nov 2022 | 87.9m | 196 | [watch](https://www.youtube.com/watch?v=gG_HVusoTDo) |
 | 2022-11-27 | Satyatma Sandhya Kannada session 9 | 71.2m | 205 | [watch](https://www.youtube.com/watch?v=quuWrWdD7VU) |
 | 2022-11-20 | Satyatma Sandhya English 8 - 20th Nov 2022 | 73.9m | 212 | [watch](https://www.youtube.com/watch?v=E5x2EiQwRFM) |
 | 2022-11-19 | Satyatma Sandhya Kannada session 8 -19th Nov 2022 | 80.8m | 192 | [watch](https://www.youtube.com/watch?v=JVv3dw7VTZU) |
@@ -319,13 +326,13 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2022-10-22 | Satyatma Sandhya Session 4 - 22nd Oct | 46.0m | 349 | [watch](https://www.youtube.com/watch?v=wYKTo6WUVoM) |
 | 2022-10-16 | Satyatma sandhya English Session 4 - 16th Oct | 84.0m | 277 | [watch](https://www.youtube.com/watch?v=cXRq1Fms2mw) |
 | 2022-10-15 | satyatma sandhya kannada day4 15th Oct | 36.3m | 148 | [watch](https://www.youtube.com/watch?v=qHVhssaaMVI) |
-| 2022-10-09 | Satyatma Sandhya English Session 3- 9th October | 106.5m | 584 | [watch](https://www.youtube.com/watch?v=dv5uXY4mbPI) |
+| 2022-10-09 | Satyatma Sandhya English Session 3- 9th October | 106.5m | 586 | [watch](https://www.youtube.com/watch?v=dv5uXY4mbPI) |
 | 2022-10-08 | Satyatma Sandhya kannada Day3 - 8th Oct 2022 | 109.0m | 352 | [watch](https://www.youtube.com/watch?v=zM6OHBGqMFs) |
 | 2022-10-02 | Satyatma Sandhya English Day 2/  2nd October | 84.2m | 646 | [watch](https://www.youtube.com/watch?v=wIp1dIa787c) |
 | 2022-10-01 | Satyatma Sandhya Kannada day 3  --- 1 th Oct | 93.3m | 430 | [watch](https://www.youtube.com/watch?v=oq2Fkv1_RSk) |
-| 2022-10-01 | Satyatma Sandhya Kannada Friday batch Day1 | 93.1m | 943 | [watch](https://www.youtube.com/watch?v=wEFfQeYprEQ) |
+| 2022-10-01 | Satyatma Sandhya Kannada Friday batch Day1 | 93.1m | 944 | [watch](https://www.youtube.com/watch?v=wEFfQeYprEQ) |
 | 2022-09-25 | Satyatma Sandhya English Day1 25th Sept | 87.0m | 576 | [watch](https://www.youtube.com/watch?v=QL-LY2r1HeQ) |
-| 2022-09-24 | Satyatma sandhya kannada Day2 24th Sept 2022 | 90.5m | 618 | [watch](https://www.youtube.com/watch?v=xp-jjD8ZOTY) |
+| 2022-09-24 | Satyatma sandhya kannada Day2 24th Sept 2022 | 90.5m | 621 | [watch](https://www.youtube.com/watch?v=xp-jjD8ZOTY) |
 | 2022-09-17 | SatyatmaSandhya kannada Saturday 17th Sept 2022 | 85.5m | 349 | [watch](https://www.youtube.com/watch?v=UqO6wtiVWug) |
 | 2022-09-10 | satyatma batch 2 & 3 - 10th Sept | 92.0m | 271 | [watch](https://www.youtube.com/watch?v=KBINRXyD9Yg) |
 
@@ -339,8 +346,8 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2026-07-07 | Manimanjari Kannada 7th July 2026 | 28.8m | 62 | [watch](https://www.youtube.com/watch?v=pixBidHgYFQ) |
 | 2026-07-06 | Manimanjari Kannada 6th July 2026 | 31.9m | 48 | [watch](https://www.youtube.com/watch?v=gRN8WvSlEBg) |
 | 2026-07-02 | Manimanjari Kannada 2nd July 2026 | 35.7m | 52 | [watch](https://www.youtube.com/watch?v=x24uEoCIyd4) |
-| 2026-06-30 | Manimanjari Kannada 30th June 2026 | 40.7m | 169 | [watch](https://www.youtube.com/watch?v=ahoU6cp3kR0) |
-| 2026-06-29 | Manimanjari Kannada 29th June2026 | 39.8m | 146 | [watch](https://www.youtube.com/watch?v=0GAkY8XYdDg) |
+| 2026-06-30 | Manimanjari Kannada 30th June 2026 | 40.7m | 170 | [watch](https://www.youtube.com/watch?v=ahoU6cp3kR0) |
+| 2026-06-29 | Manimanjari Kannada 29th June2026 | 39.8m | 147 | [watch](https://www.youtube.com/watch?v=0GAkY8XYdDg) |
 | 2026-06-26 | Manimanjari Kannada 26th June 2026 | 34.5m | 99 | [watch](https://www.youtube.com/watch?v=L5zlOOCe7lQ) |
 | 2026-06-24 | Manimanjari Kannada 24th June 2026 | 38.5m | 234 | [watch](https://www.youtube.com/watch?v=EdbYS0IPZk8) |
 | 2026-06-23 | Manimanjari Kannada 23rd June 2026 | 38.8m | 147 | [watch](https://www.youtube.com/watch?v=s_J_fbSbGaY) |
@@ -348,7 +355,7 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2026-06-18 | Manimanjari Kannada Day 24 -18th June 2026 | 34.0m | 167 | [watch](https://www.youtube.com/watch?v=YCD3x5tg7hc) |
 | 2026-06-17 | Manimanjari Kannada Day 23 , 17th June 2026 | 38.5m | 193 | [watch](https://www.youtube.com/watch?v=KFOMIgqsj7Q) |
 | 2026-05-28 | manimanjari Day 22-28th May 2026 | 24.6m | 16 | [watch](https://www.youtube.com/watch?v=sNepLgLpJYo) |
-| 2026-05-25 | Manimanjari Day21 - 25May2026 | 23.7m | 25 | [watch](https://www.youtube.com/watch?v=0w2WgLVyHtc) |
+| 2026-05-25 | Manimanjari Day21 - 25May2026 | 23.7m | 27 | [watch](https://www.youtube.com/watch?v=0w2WgLVyHtc) |
 | 2026-05-22 | Manimanjari kannada Day20 - 22nd May 2026 | 33.1m | 86 | [watch](https://www.youtube.com/watch?v=64iSquskqWs) |
 | 2026-05-20 | Manimanjari Day20 -20th May 2026 | 20.0m | 27 | [watch](https://www.youtube.com/watch?v=rdlM7R582Rk) |
 | 2026-05-18 | manimanjariDay19-18th May 2026 | 38.0m | 25 | [watch](https://www.youtube.com/watch?v=yJJaATuKaoI) |
@@ -364,7 +371,7 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2026-04-21 | Manimanjari Kannada Day9 -21st April 2026 | 37.6m | 132 | [watch](https://www.youtube.com/watch?v=qpVwA3rD70I) |
 | 2026-04-20 | Manimanjari Kannada Day8- 20th April 2026 | 32.8m | 53 | [watch](https://www.youtube.com/watch?v=IdESzpzXaFc) |
 | 2026-04-17 | Manimanjari Kannada Day7- 17th April 2026 | 27.7m | 108 | [watch](https://www.youtube.com/watch?v=i1qin5cZL_w) |
-| 2026-04-16 | Manimanjari day6-16th April 2026 | 30.7m | 96 | [watch](https://www.youtube.com/watch?v=6xq3w2O0vWg) |
+| 2026-04-16 | Manimanjari day6-16th April 2026 | 30.7m | 97 | [watch](https://www.youtube.com/watch?v=6xq3w2O0vWg) |
 | 2026-04-10 | Manimanjari Kannada- Day5 -10th April | 32.8m | 72 | [watch](https://www.youtube.com/watch?v=8isrt9ldeQo) |
 | 2026-04-09 | manimanjari kannada Day4-9th April 2026 | 31.5m | 129 | [watch](https://www.youtube.com/watch?v=Au1VPWNlbIE) |
 | 2026-04-06 | Manimanjari Kannada Day3 6th April 2026 | 32.9m | 161 | [watch](https://www.youtube.com/watch?v=ymqPqSX25lQ) |
@@ -388,29 +395,29 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2023-01-14 | Prathah sankalpa Gadya - JAN 14th - Day 17 | 46.7m | 168 | [watch](https://www.youtube.com/watch?v=1yrUce1Zc-I) |
 | 2023-01-07 | Day16 - Prathah Sankalpa Gadya - Jan7th | 43.9m | 183 | [watch](https://www.youtube.com/watch?v=oyoAp0PeY2o) |
 | 2022-12-31 | Day15 - Prathah Sankalpa Gadya - Dec 31st | 35.9m | 145 | [watch](https://www.youtube.com/watch?v=pPtyXFBMHns) |
-| 2022-12-24 | Pratah Sankalpa Gadya - Day14 - Dec 24th | 46.2m | 207 | [watch](https://www.youtube.com/watch?v=bult3oFcrjw) |
-| 2022-12-17 | Pratah Sankalpa Gadya - Dec17th - Day13 | 48.2m | 162 | [watch](https://www.youtube.com/watch?v=tiYISoHt8w0) |
-| 2022-12-10 | Pratah Sankalpa Gadya - Dec 10th - Day 12 | 45.2m | 209 | [watch](https://www.youtube.com/watch?v=ioSWky5gNgY) |
-| 2022-12-03 | Prathah Sankalpa Gadya - Dec 3rd - Day 11 | 45.6m | 196 | [watch](https://www.youtube.com/watch?v=AwY8EDBUSNE) |
-| 2022-11-26 | Prathah Sankalpa Gadya - Nov 26th - Day 10 | 50.2m | 236 | [watch](https://www.youtube.com/watch?v=P1h9G4Wh734) |
-| 2022-11-19 | Prathak Sankalpa Gadya - Nov 19th - Day9 | 46.4m | 223 | [watch](https://www.youtube.com/watch?v=xauSaPisqzc) |
-| 2022-11-12 | Day 8 - Prathah Sankalpa Gadya - Nov 12th | 44.0m | 250 | [watch](https://www.youtube.com/watch?v=QsIRAnUITyE) |
-| 2022-11-05 | Prataha Sankalpa Gadya 5th Nov - Day 7 | 40.1m | 293 | [watch](https://www.youtube.com/watch?v=UiA6-CnxJWo) |
-| 2022-10-29 | Day 6 - Pratah Sankalpa Gadya - October 29th 2022 - | 39.8m | 395 | [watch](https://www.youtube.com/watch?v=pMfJk7mm6vM) |
-| 2022-10-15 | Pratah Sankalpa Gadya Day 4 - 15th Oct | 42.0m | 634 | [watch](https://www.youtube.com/watch?v=geWtLnCFXvo) |
-| 2022-10-08 | Pratah Sankalpa Gadya Day3- 8th Oct | 39.8m | 788 | [watch](https://www.youtube.com/watch?v=EaTq9lzhTj8) |
-| 2022-10-06 | Prataha sankalpa Gadya Day2 - 6th Oct 2022 | 16.9m | 824 | [watch](https://www.youtube.com/watch?v=wO_sONZDn3o) |
+| 2022-12-24 | Pratah Sankalpa Gadya - Day14 - Dec 24th | 46.2m | 208 | [watch](https://www.youtube.com/watch?v=bult3oFcrjw) |
+| 2022-12-17 | Pratah Sankalpa Gadya - Dec17th - Day13 | 48.2m | 163 | [watch](https://www.youtube.com/watch?v=tiYISoHt8w0) |
+| 2022-12-10 | Pratah Sankalpa Gadya - Dec 10th - Day 12 | 45.2m | 210 | [watch](https://www.youtube.com/watch?v=ioSWky5gNgY) |
+| 2022-12-03 | Prathah Sankalpa Gadya - Dec 3rd - Day 11 | 45.6m | 197 | [watch](https://www.youtube.com/watch?v=AwY8EDBUSNE) |
+| 2022-11-26 | Prathah Sankalpa Gadya - Nov 26th - Day 10 | 50.2m | 238 | [watch](https://www.youtube.com/watch?v=P1h9G4Wh734) |
+| 2022-11-19 | Prathak Sankalpa Gadya - Nov 19th - Day9 | 46.4m | 227 | [watch](https://www.youtube.com/watch?v=xauSaPisqzc) |
+| 2022-11-12 | Day 8 - Prathah Sankalpa Gadya - Nov 12th | 44.0m | 252 | [watch](https://www.youtube.com/watch?v=QsIRAnUITyE) |
+| 2022-11-05 | Prataha Sankalpa Gadya 5th Nov - Day 7 | 40.1m | 303 | [watch](https://www.youtube.com/watch?v=UiA6-CnxJWo) |
+| 2022-10-29 | Day 6 - Pratah Sankalpa Gadya - October 29th 2022 - | 39.8m | 406 | [watch](https://www.youtube.com/watch?v=pMfJk7mm6vM) |
+| 2022-10-15 | Pratah Sankalpa Gadya Day 4 - 15th Oct | 42.0m | 643 | [watch](https://www.youtube.com/watch?v=geWtLnCFXvo) |
+| 2022-10-08 | Pratah Sankalpa Gadya Day3- 8th Oct | 39.8m | 792 | [watch](https://www.youtube.com/watch?v=EaTq9lzhTj8) |
+| 2022-10-06 | Prataha sankalpa Gadya Day2 - 6th Oct 2022 | 16.9m | 834 | [watch](https://www.youtube.com/watch?v=wO_sONZDn3o) |
 | 2022-10-05 | Prataha Sankalpa Gadya - Day1- 5th Oct | 25.1m | 1800 | [watch](https://www.youtube.com/watch?v=mdEw4fcmyWk) |
 
 ## Sandhya Shala (Onboarding/Classes)
 
 | Date | Title | Duration | Views | Link |
 |---|---|---|---|---|
-| 2026-11-14 | Sandhya Shala Exam Prep 14th Nov2026 | 85.3m | 528 | [watch](https://www.youtube.com/watch?v=bhiL7uQp6y8) |
-| 2026-11-01 | Sandhya Shala Sayam Sandhya Practicals 1st Nov 2026 | 113.8m | 1600 | [watch](https://www.youtube.com/watch?v=BmO8V-AR59Y) |
-| 2026-10-24 | SandhyaShala 24th Oct 2026 | 86.4m | 695 | [watch](https://www.youtube.com/watch?v=lJw0pBVI7bM) |
-| 2026-10-10 | Sandhya Shala Class 6 - 10Oct 2026 | 107.2m | 704 | [watch](https://www.youtube.com/watch?v=AHi1jQ4H6DM) |
-| 2026-10-03 | SandhyaShala Class 5 / 3rd Oct 2026 | 104.1m | 735 | [watch](https://www.youtube.com/watch?v=QBGIIcs1fZ8) |
+| 2026-11-14 | Sandhya Shala Exam Prep 14th Nov2026 | 85.3m | 567 | [watch](https://www.youtube.com/watch?v=bhiL7uQp6y8) |
+| 2026-11-01 | Sandhya Shala Sayam Sandhya Practicals 1st Nov 2026 | 113.8m | 1700 | [watch](https://www.youtube.com/watch?v=BmO8V-AR59Y) |
+| 2026-10-24 | SandhyaShala 24th Oct 2026 | 86.4m | 705 | [watch](https://www.youtube.com/watch?v=lJw0pBVI7bM) |
+| 2026-10-10 | Sandhya Shala Class 6 - 10Oct 2026 | 107.2m | 715 | [watch](https://www.youtube.com/watch?v=AHi1jQ4H6DM) |
+| 2026-10-03 | SandhyaShala Class 5 / 3rd Oct 2026 | 104.1m | 745 | [watch](https://www.youtube.com/watch?v=QBGIIcs1fZ8) |
 | 2026-09-26 | SandhyaShala Class 4 26th Sep 2026 | 103.2m | 5200 | [watch](https://www.youtube.com/watch?v=3fiARgK7kTY) |
 | 2026-09-12 | Sandhya Shala Class4 12th Sep2026 | 91.7m | 2800 | [watch](https://www.youtube.com/watch?v=mh9ksJ1Lzog) |
 | 2026-09-06 | Sandhya Shala Class3(slot2) 6th Sep2026 | 100.6m | 1600 | [watch](https://www.youtube.com/watch?v=6810aNatEy0) |
@@ -419,7 +426,7 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2026-08-27 | Sandhya Shala Class2 - 27th Aug 2026 | 109.3m | 7300 | [watch](https://www.youtube.com/watch?v=Ud8W8NBAlAM) |
 | 2026-08-22 | Sandhya Shala Module1 Class1- 22nd Aug 2026 | 107.5m | 1900 | [watch](https://www.youtube.com/watch?v=kDJDS2RZZqU) |
 | 2026-08-21 | Sandhya Shala Module1-Class1-21st Aug 2026 | 108.4m | 2200 | [watch](https://www.youtube.com/watch?v=eofsHe6Vuxk) |
-| 2026-08-12 | Sandhyavandana Shala Onboarding session 12th Aug 2026 | 59.5m | 401 | [watch](https://www.youtube.com/watch?v=1d5ZCFUGiT8) |
+| 2026-08-12 | Sandhyavandana Shala Onboarding session 12th Aug 2026 | 59.5m | 404 | [watch](https://www.youtube.com/watch?v=1d5ZCFUGiT8) |
 | 2026-08-12 | Sandhyavandana Shala Onboarding session -12th Aug 2026 | 70.1m | 1000 | [watch](https://www.youtube.com/watch?v=cQvHGTAp-qE) |
 | 2026-08-11 | Sandhyavandana Shala -Onboarding session1 -11th Aug 2026 | 53.1m | 1500 | [watch](https://www.youtube.com/watch?v=OLEOCYxZz2g) |
 
@@ -429,11 +436,11 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 |---|---|---|---|---|
 | 2023-06-25 | NKHK Jamshedpur satsang 25th June 2023 | 20.6m | 248 | [watch](https://www.youtube.com/watch?v=cwog-PtWY2s) |
 | 2023-06-13 | NKHK kannada 28 Moorti stuti day1 13th June | 85.2m | 222 | [watch](https://www.youtube.com/watch?v=bdEAwaHNda8) |
-| 2022-07-24 | NKHK Marathi Dwadasha Stotra day1 | 51.9m | 77 | [watch](https://www.youtube.com/watch?v=8JnMcAX0JRw) |
+| 2022-07-24 | NKHK Marathi Dwadasha Stotra day1 | 51.9m | 78 | [watch](https://www.youtube.com/watch?v=8JnMcAX0JRw) |
 | 2022-06-02 | NKHK marathi 2nd June 2022 | 53.8m | 71 | [watch](https://www.youtube.com/watch?v=U_3bX9JCBFw) |
 | 2022-06-12 | NKHK Marathi Sri Sri  Raghuvaryateertha Stuti 12June | 76.8m | 117 | [watch](https://www.youtube.com/watch?v=FpkvtK-4gcY) |
 | 2021-09-11 | NKHK Marathi 11th Sept.2021 | 48.4m | 52 | [watch](https://www.youtube.com/watch?v=jOO3eBCr7iE) |
-| 2021-08-14 | NKHK Sandhya Marathi 14th Aug | 31.6m | 81 | [watch](https://www.youtube.com/watch?v=c6lVtLM22x4) |
+| 2021-08-14 | NKHK Sandhya Marathi 14th Aug | 31.6m | 82 | [watch](https://www.youtube.com/watch?v=c6lVtLM22x4) |
 | 2021-07-17 | NKHK marathi 17th July 2021 | 1.3m | 53 | [watch](https://www.youtube.com/watch?v=6PHWExuS2b4) |
 | 2021-07-11 | NKHK kannada karyashala 11th July 2021 | 76.5m | 99 | [watch](https://www.youtube.com/watch?v=GnbFc8sh804) |
 | 2021-06-16 | NKHK-Spl.Satsanga -GO Mahima-Pt.Sri Sanjeevaacharya 16th June | 96.3m | 351 | [watch](https://www.youtube.com/watch?v=xdoNNw_m6HE) |
@@ -479,7 +486,7 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2024-11-24 | Sandhyaonline 24th Nov | 73.7m | 113 | [watch](https://www.youtube.com/watch?v=dzBqdBf-dEY) |
 | 2024-11-17 | SandhyaOnline 17th Nov | 78.9m | 101 | [watch](https://www.youtube.com/watch?v=ZArZUFSNhaU) |
 | 2024-11-03 | sandhyaonline 3rd Nov | 80.5m | 105 | [watch](https://www.youtube.com/watch?v=4DMautED52c) |
-| 2024-10 | Sandhyavandana Online Oct 2024 | 87.7m | 268 | [watch](https://www.youtube.com/watch?v=UKSWDE-dpSE) |
+| 2024-10 | Sandhyavandana Online Oct 2024 | 87.7m | 269 | [watch](https://www.youtube.com/watch?v=UKSWDE-dpSE) |
 | 2024-10 | Sandhyavandana online Oct 2024 - | 1.4m | 64 | [watch](https://www.youtube.com/watch?v=BLF9TaukiFs) |
 
 ## Deva Pooja (NKHK)
@@ -513,7 +520,7 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2025-07-23 | SriJayateerthastuti -artha-marathi-shloka 6,7- 23July2025 | 42.5m | 109 | [watch](https://www.youtube.com/watch?v=cDMyqRXOn8s) |
 | 2025-07-20 | Srijayateerthastuti - marathi - artha -shloka 4,5-20th July 2025 | 51.7m | 135 | [watch](https://www.youtube.com/watch?v=s3E0tqWAKT0) |
 | 2025-07-18 | Srijayateerthastuti-Shloka3 - Marathi artha-18th July 2025 | 16.2m | 85 | [watch](https://www.youtube.com/watch?v=ICoS_Xb7Er0) |
-| 2025-07-20 | -Artha-Marathi-Shloka2-SriJayateerthastuti | 21.0m | 146 | [watch](https://www.youtube.com/watch?v=nKuu16YNE-g) |
+| 2025-07-20 | -Artha-Marathi-Shloka2-SriJayateerthastuti | 21.0m | 147 | [watch](https://www.youtube.com/watch?v=nKuu16YNE-g) |
 | 2025-07-16 | SriJayateerthastuti artha-Marathi-Shloka1-Day1-16th July 2025 | 18.5m | 282 | [watch](https://www.youtube.com/watch?v=mQt31SV3Ytw) |
 
 ## SriJayateertha (Teekacharya) Charitra & Mahima
@@ -601,7 +608,7 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2022-06-19 | NKHK Marathi Navabrindavana Chintana 19th June | 61.8m | 61 | [watch](https://www.youtube.com/watch?v=6Tpu2c1AmNQ) |
 | 2022-02-06 | NKHK marathi Navavrindavana 6th Feb | 76.9m | 59 | [watch](https://www.youtube.com/watch?v=KrVPozAd9no) |
 | 2022-01-31 | NKHK Marathi Navavrindavana part1 | 69.8m | 97 | [watch](https://www.youtube.com/watch?v=7zL6bZqzcZ4) |
-| 2022-01-20 | NKHK Kannada Navabrindavana mahima Part2 | 78.2m | 93 | [watch](https://www.youtube.com/watch?v=LPtUz18bLtQ) |
+| 2022-01-20 | NKHK Kannada Navabrindavana mahima Part2 | 78.2m | 94 | [watch](https://www.youtube.com/watch?v=LPtUz18bLtQ) |
 | 2022-01-19 | NKHK Kannada navabrindavana Kshetra mahima | 55.6m | 147 | [watch](https://www.youtube.com/watch?v=AIj2xZ4hzco) |
 
 ## Sripadaraja/Satyabhinava Teertha
@@ -617,10 +624,10 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 
 | Date | Title | Duration | Views | Link |
 |---|---|---|---|---|
-| 2021-05-10 | Naham Karta Hari Karta's Personal Meeting Room | 77.6m | 450 | [watch](https://www.youtube.com/watch?v=qOYke65V12Q) |
-| 2021-02-14 | Naham Karta Hari Karta's Personal Meeting Room | 102.3m | 278 | [watch](https://www.youtube.com/watch?v=m6lbFZHTHCU) |
-| 2021-02-07 | Naham Karta Hari Karta's Personal Meeting Room | 131.1m | 295 | [watch](https://www.youtube.com/watch?v=qs-YnFL_vFA) |
-| 2021-02-07 | Naham Karta Hari Karta's Personal Meeting Room | 103.5m | 200 | [watch](https://www.youtube.com/watch?v=3cSDLKHnJYw) |
+| 2021-05-10 | Naham Karta Hari Karta's Personal Meeting Room | 77.6m | 451 | [watch](https://www.youtube.com/watch?v=qOYke65V12Q) |
+| 2021-02-14 | Naham Karta Hari Karta's Personal Meeting Room | 102.3m | 280 | [watch](https://www.youtube.com/watch?v=m6lbFZHTHCU) |
+| 2021-02-07 | Naham Karta Hari Karta's Personal Meeting Room | 131.1m | 296 | [watch](https://www.youtube.com/watch?v=qs-YnFL_vFA) |
+| 2021-02-07 | Naham Karta Hari Karta's Personal Meeting Room | 103.5m | 201 | [watch](https://www.youtube.com/watch?v=3cSDLKHnJYw) |
 
 ## Mangalashtaka
 
@@ -628,7 +635,7 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 |---|---|---|---|---|
 | 2026-09-28 | mangalshtaka Day3 28 Sep 2026 | 25.4m | 204 | [watch](https://www.youtube.com/watch?v=q3tvGeWoYqU) |
 | 2026-09-25 | Mangalashtaka Day2 25Sep2026 | 31.6m | 251 | [watch](https://www.youtube.com/watch?v=HaEL0W_hSyc) |
-| 2026-09-24 | Mangalashtaka Day1 24Sep2026 | 31.9m | 662 | [watch](https://www.youtube.com/watch?v=jvHyCly45F4) |
+| 2026-09-24 | Mangalashtaka Day1 24Sep2026 | 31.9m | 663 | [watch](https://www.youtube.com/watch?v=jvHyCly45F4) |
 
 ## Satyadhyana/Satyagnana Teertha Charitra
 
@@ -685,7 +692,7 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 
 | Date | Title | Duration | Views | Link |
 |---|---|---|---|---|
-| 2021-11-28 | NKHK marathi - taratamya - 28th Nov | 72.3m | 104 | [watch](https://www.youtube.com/watch?v=20GMDmvFzz8) |
+| 2021-11-28 | NKHK marathi - taratamya - 28th Nov | 72.3m | 105 | [watch](https://www.youtube.com/watch?v=20GMDmvFzz8) |
 | 2021-11-21 | NKHK Marathi - on Taratamya 21Nov 2021 | 80.9m | 109 | [watch](https://www.youtube.com/watch?v=PbO8S1NRSuM) |
 
 ## Pushpahasa Satsanga
