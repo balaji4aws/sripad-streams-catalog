@@ -186,7 +186,7 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 
 | Date | Title | Duration | Views | Link |
 |---|---|---|---|---|
-| 2026-12-25 | Sumadhwavijaya - Parayana -Marathi -25th Dec2026 | 24.1m | 159 | [watch](https://www.youtube.com/watch?v=ltwtYP6yVqo) |
+| 2026-12-25 | Sumadhwavijaya - Parayana -Marathi -25th Dec2026 | 24.1m | 160 | [watch](https://www.youtube.com/watch?v=ltwtYP6yVqo) |
 | 2026-12-19 | Sumadhwavijaya -Marathi grp- Parayana 19th Dec 2026 | 36.0m | 158 | [watch](https://www.youtube.com/watch?v=u7yxIhDviqc) |
 | 2026-12-17 | Sumadhwavijaya Marathi - Parayana - 17th Dec 2026 | 30.9m | 171 | [watch](https://www.youtube.com/watch?v=wvE5bAvtCtw) |
 | 2026-12-15 | Sumadhwavijaya Marathi 15th Dec 2026 | 33.0m | 106 | [watch](https://www.youtube.com/watch?v=st2obJPmyTs) |
@@ -317,7 +317,7 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2023-06-24 | Satyatma Sandhya Kannada Final Day 24th June 2023 | 22.2m | 621 | [watch](https://www.youtube.com/watch?v=zngLVgpavXA) |
 | 2023-06-18 | Satyatma Sandhya Batch1 - 18th June 2023 | 61.9m | 342 | [watch](https://www.youtube.com/watch?v=6-5ume6DZn8) |
 | 2023-03-26 | Satyatma sandhya English - anusandhana in Sandhya -26th March 23 | 75.4m | 374 | [watch](https://www.youtube.com/watch?v=ypU_yIP3U2I) |
-| 2023-03-25 | Satyatma Sandhya Kannada anusandhana 25th March 23 | 70.1m | 419 | [watch](https://www.youtube.com/watch?v=b4aFJLtvyiM) |
+| 2023-03-25 | Satyatma Sandhya Kannada anusandhana 25th March 23 | 70.1m | 420 | [watch](https://www.youtube.com/watch?v=b4aFJLtvyiM) |
 | 2023-01-15 | Satyatma Sandhya English - session 10 - 15th jan 2023 | 51.9m | 286 | [watch](https://www.youtube.com/watch?v=YolyjEzLp-E) |
 | 2023-01-14 | Satyatma Sandhya Kannada session 14th Jan 2023 | 37.8m | 149 | [watch](https://www.youtube.com/watch?v=TckmFbbimzk) |
 | 2022-11-27 | satyatma Sandhya English session 9 - 27th Nov 2022 | 87.9m | 196 | [watch](https://www.youtube.com/watch?v=gG_HVusoTDo) |
@@ -541,7 +541,7 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 | 2021-08-03 | NKHK Kannada SriTeekachrayara Charitre Day3 3rd Aug 2021 | 56.8m | 134 | [watch](https://www.youtube.com/watch?v=LFxw5wTnsto) |
 | 2021-08-01 | NKHK Marathi SriTeekacharya Charitra 1st Aug 2021 | 96.7m | 126 | [watch](https://www.youtube.com/watch?v=k9yL2sLIt1o) |
 | 2021-07-29 | NKHK Kannada SriTeekacharyara charitre Day2 | 46.1m | 93 | [watch](https://www.youtube.com/watch?v=iYxFXwf_uuI) |
-| 2021-07-28 | NKHK Kannada Sri Teekacharyara Charitre Day2 28th July | 2.5m | 36 | [watch](https://www.youtube.com/watch?v=0YQ88JVHcrM) |
+| 2021-07-28 | NKHK Kannada Sri Teekacharyara Charitre Day2 28th July | 2.5m | 37 | [watch](https://www.youtube.com/watch?v=0YQ88JVHcrM) |
 | 2021-07-27 | NKHK Kannada SriTeekacharyara charitre mahima 27th July | 72.3m | 255 | [watch](https://www.youtube.com/watch?v=pJnmp1Qi-Xo) |
 
 ## Srinivasa Kalyana (NKHK)
