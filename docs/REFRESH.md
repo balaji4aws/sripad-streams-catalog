@@ -110,6 +110,15 @@ Then look at what actually changed, and check these five things:
       rows, not a rewrite. A large diff on old rows means a rule change altered history — deliberate
       or not, understand it before committing.
 
+- [ ] **Did the counts in the docs need updating?** When the totals moved, update the hardcoded
+      numbers in three places so they don't drift from the catalogue: the **README.md** headline and
+      "What it gets wrong" section (total videos, the largest series' session count, the
+      unstated-language / assumed-language breakdown), the **Known-good numbers** table at the
+      bottom of this file, and `BASELINE` at the top of `tests/test_pipeline.py`. The test `BASELINE`
+      fails on purpose when the channel gains videos, which is the reminder; the README has no such
+      guard, so it is the one most likely to be forgotten. The dated log in `to_review.md` is a
+      historical record — leave its past entries as written.
+
 ## 4. Commit and publish
 
 ```bash
@@ -176,8 +185,9 @@ supposed to write it, and only once per refresh.
 
 **Known-good numbers**, as of the 2026-12-29 scan of both tabs. The same counts are
 asserted by `BASELINE` at the top of `tests/test_pipeline.py` — when the channel gains
-videos those tests will fail on purpose, and both places should be updated together — useful as a baseline for "did this change more
-than I expected":
+videos those tests will fail on purpose, and this table, `BASELINE`, and the `README.md`
+headline counts should be updated together (see the step 3 checklist) — useful as a baseline
+for "did this change more than I expected":
 
 | | |
 |---|---|
