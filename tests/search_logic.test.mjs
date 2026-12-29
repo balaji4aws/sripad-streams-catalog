@@ -390,10 +390,14 @@ test('real searches over the committed catalog', { skip: !existsSync(sequencesPa
   });
 
   await t.test('ACCEPTED TRADEOFF: new 9+/3-edit band also matches "parayana" to the unrelated "pranayama"', () => {
+    // Since the 2026-12-29 scan the Sumadhwavijaya Marathi titles literally
+    // carry the word "Parayana", so "parayana" now has a genuine direct match
+    // (Sumadhwavijaya (Marathi)) alongside the two fuzzy pranayama tradeoffs.
     const results = searchGroups(groups, 'parayana').map((g) => g.label).sort();
     assert.deepEqual(results, [
       'Dhyana & Anusandhana (NKHK) (Marathi)',
-      'SriRaghoottama Teertha (Kannada)'
+      'SriRaghoottama Teertha (Kannada)',
+      'Sumadhwavijaya (Marathi)'
     ]);
   });
 

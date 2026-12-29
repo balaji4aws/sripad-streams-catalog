@@ -3,15 +3,15 @@
     "channel": "Sripad K",
     "channel_url": "https://www.youtube.com/channel/UC06VQ5SSISjb-QI0iE0OWag",
     "tabs": {
-      "streams": 373,
+      "streams": 379,
       "videos": 133
     },
-    "scanned_on": "2026-12-03",
+    "scanned_on": "2026-12-29",
     "refresh_interval_days": 14,
-    "next_scan_due": "2026-12-17",
-    "video_count": 506,
+    "next_scan_due": "2027-01-12",
+    "video_count": 512,
     "category_count": 41,
-    "newest_video_date": "2026-11-28",
+    "newest_video_date": "2026-12-25",
     "oldest_video_date": "2015-03-30"
   },
   "groups": [
@@ -21,7 +21,7 @@
       "language_assumed": false,
       "label": "Bhagavata Saroddhara (Kannada)",
       "count": 118,
-      "total_views": 5352,
+      "total_views": 5388,
       "assumed_count": 0,
       "notes": [
         "Session 13 appears 2 times because the same recording was uploaded more than once. Either copy will do.",
@@ -328,7 +328,7 @@
           "video_id": "VpkJRP7Vz2E",
           "url": "https://www.youtube.com/watch?v=VpkJRP7Vz2E",
           "duration_min": 47.6,
-          "view_count": 703,
+          "view_count": 711,
           "is_new": false
         },
         {
@@ -339,7 +339,7 @@
           "video_id": "X3bhrM0isog",
           "url": "https://www.youtube.com/watch?v=X3bhrM0isog",
           "duration_min": 46.7,
-          "view_count": 225,
+          "view_count": 226,
           "is_new": false
         },
         {
@@ -383,7 +383,7 @@
           "video_id": "W-yzdUKFjtI",
           "url": "https://www.youtube.com/watch?v=W-yzdUKFjtI",
           "duration_min": 18.7,
-          "view_count": 73,
+          "view_count": 74,
           "is_new": false
         },
         {
@@ -581,7 +581,7 @@
           "video_id": "Qw6J51Wk53M",
           "url": "https://www.youtube.com/watch?v=Qw6J51Wk53M",
           "duration_min": 60.5,
-          "view_count": 44,
+          "view_count": 46,
           "is_new": false
         },
         {
@@ -735,7 +735,7 @@
           "video_id": "_gHJd7Gc2Cs",
           "url": "https://www.youtube.com/watch?v=_gHJd7Gc2Cs",
           "duration_min": 56.0,
-          "view_count": 49,
+          "view_count": 52,
           "is_new": false
         },
         {
@@ -1406,7 +1406,7 @@
           "video_id": "BwNHv5MNxTI",
           "url": "https://www.youtube.com/watch?v=BwNHv5MNxTI",
           "duration_min": 61.5,
-          "view_count": 20,
+          "view_count": 21,
           "is_new": false
         },
         {
@@ -1571,8 +1571,8 @@
           "video_id": "vJMUclPrD4Y",
           "url": "https://www.youtube.com/watch?v=vJMUclPrD4Y",
           "duration_min": 45.3,
-          "view_count": 4,
-          "is_new": true
+          "view_count": 9,
+          "is_new": false
         },
         {
           "seq": 115,
@@ -1582,8 +1582,8 @@
           "video_id": "F7l3U7GRBb4",
           "url": "https://www.youtube.com/watch?v=F7l3U7GRBb4",
           "duration_min": 51.8,
-          "view_count": 2,
-          "is_new": true
+          "view_count": 4,
+          "is_new": false
         },
         {
           "seq": 116,
@@ -1593,8 +1593,8 @@
           "video_id": "14qjDnwK9BU",
           "url": "https://www.youtube.com/watch?v=14qjDnwK9BU",
           "duration_min": 33.9,
-          "view_count": 1,
-          "is_new": true
+          "view_count": 3,
+          "is_new": false
         },
         {
           "seq": 117,
@@ -1604,8 +1604,8 @@
           "video_id": "Kv-kAEXPGSc",
           "url": "https://www.youtube.com/watch?v=Kv-kAEXPGSc",
           "duration_min": 48.1,
-          "view_count": 3,
-          "is_new": true
+          "view_count": 6,
+          "is_new": false
         },
         {
           "seq": 118,
@@ -1615,8 +1615,8 @@
           "video_id": "TN-12l-uEw4",
           "url": "https://www.youtube.com/watch?v=TN-12l-uEw4",
           "duration_min": 55.8,
-          "view_count": 8,
-          "is_new": true
+          "view_count": 16,
+          "is_new": false
         }
       ]
     },
@@ -1625,8 +1625,8 @@
       "language": "marathi",
       "language_assumed": false,
       "label": "Sumadhwavijaya (Marathi)",
-      "count": 105,
-      "total_views": 10743,
+      "count": 111,
+      "total_views": 11579,
       "assumed_count": 0,
       "notes": [],
       "search_words": [
@@ -1696,8 +1696,11 @@
         "day6",
         "day7",
         "day9",
+        "dec",
+        "dec2026",
         "feb",
         "feb2026",
+        "grp",
         "gurupoornima",
         "jan",
         "jan26",
@@ -1713,6 +1716,7 @@
         "may2026",
         "nov",
         "oct",
+        "parayana",
         "sarga",
         "sarga2",
         "sep",
@@ -1725,18 +1729,18 @@
       "videos": [
         {
           "seq": 1,
-          "total": 105,
+          "total": 111,
           "date": "2026-01-11",
           "title": "Sumadhawavijaya Marathi Day1-11th Jan26",
           "video_id": "dPThhZyeH2I",
           "url": "https://www.youtube.com/watch?v=dPThhZyeH2I",
           "duration_min": 64.8,
-          "view_count": 370,
+          "view_count": 372,
           "is_new": false
         },
         {
           "seq": 2,
-          "total": 105,
+          "total": 111,
           "date": "2026-01-12",
           "title": "Sumadhwavijaya Marathi-day2-12thJan26",
           "video_id": "O0Ghctl1VMA",
@@ -1747,7 +1751,7 @@
         },
         {
           "seq": 3,
-          "total": 105,
+          "total": 111,
           "date": "2026-01-14",
           "title": "Sumadhwavijaya Day 3 -14th Jan26",
           "video_id": "zUgmj0vKSw8",
@@ -1758,7 +1762,7 @@
         },
         {
           "seq": 4,
-          "total": 105,
+          "total": 111,
           "date": "2026-01-15",
           "title": "Sumadhwavijay-Marathi-Day4-15thJan26",
           "video_id": "555zFWs6GGA",
@@ -1769,7 +1773,7 @@
         },
         {
           "seq": 5,
-          "total": 105,
+          "total": 111,
           "date": "2026-01-16",
           "title": "Sumadhwavijaya Day5 16th Jan 26",
           "video_id": "pf_M-AEN99E",
@@ -1780,7 +1784,7 @@
         },
         {
           "seq": 6,
-          "total": 105,
+          "total": 111,
           "date": "2026-01-19",
           "title": "Sumadhwavijaya marathi Day6-19th Jan26",
           "video_id": "hn0-Np6atXE",
@@ -1791,7 +1795,7 @@
         },
         {
           "seq": 7,
-          "total": 105,
+          "total": 111,
           "date": "2026-01-21",
           "title": "SuMadhwavijaya Day7-21st Jan 2026",
           "video_id": "6Untz9cCGvM",
@@ -1802,7 +1806,7 @@
         },
         {
           "seq": 8,
-          "total": 105,
+          "total": 111,
           "date": "2026-01-24",
           "title": "Sumadhwavijaya Day7- 24th Jan 2026",
           "video_id": "HoN97YzfSUc",
@@ -1813,7 +1817,7 @@
         },
         {
           "seq": 9,
-          "total": 105,
+          "total": 111,
           "date": "2026-01-25",
           "title": "Sumadhwavijaya Marathi day9-25th Jan 2026",
           "video_id": "qxpwM-idOVA",
@@ -1824,7 +1828,7 @@
         },
         {
           "seq": 10,
-          "total": 105,
+          "total": 111,
           "date": "2026-01-27",
           "title": "Sumadhwavijaya Marathi Day10-27th Jan 2026",
           "video_id": "-PNbzm29ARY",
@@ -1835,7 +1839,7 @@
         },
         {
           "seq": 11,
-          "total": 105,
+          "total": 111,
           "date": "2026-01-28",
           "title": "SuMadhwavijaya Day11-28th Jan 2026",
           "video_id": "TOum1wbnRq0",
@@ -1846,7 +1850,7 @@
         },
         {
           "seq": 12,
-          "total": 105,
+          "total": 111,
           "date": "2026-01-30",
           "title": "Sumdhwavijaya Marathi Sarga2-Day11-30Jan2026",
           "video_id": "O9KOVBKgQjE",
@@ -1857,7 +1861,7 @@
         },
         {
           "seq": 13,
-          "total": 105,
+          "total": 111,
           "date": "2026-02-02",
           "title": "Sumadhwavijaya Marathi Day12- 2nd Feb 2026",
           "video_id": "9Sc1eqf9kjM",
@@ -1868,7 +1872,7 @@
         },
         {
           "seq": 14,
-          "total": 105,
+          "total": 111,
           "date": "2026-02-04",
           "title": "SuMadhwavijaya Marathi Day13-4th Feb2026",
           "video_id": "5UpotJxmYdg",
@@ -1879,7 +1883,7 @@
         },
         {
           "seq": 15,
-          "total": 105,
+          "total": 111,
           "date": "2026-02-06",
           "title": "Sumadhwavijaya Marathi Day14 -6th Feb 26",
           "video_id": "1ccV6LR12Fs",
@@ -1890,7 +1894,7 @@
         },
         {
           "seq": 16,
-          "total": 105,
+          "total": 111,
           "date": "2026-02-09",
           "title": "Sumadhwavijaya Marathi Day14-9th Feb2026",
           "video_id": "b4EYQfg3Vgs",
@@ -1901,7 +1905,7 @@
         },
         {
           "seq": 17,
-          "total": 105,
+          "total": 111,
           "date": "2026-02-11",
           "title": "Sumadhwavijaya Marathi 11th Feb 2026",
           "video_id": "9wbA_9jwC9I",
@@ -1912,7 +1916,7 @@
         },
         {
           "seq": 18,
-          "total": 105,
+          "total": 111,
           "date": "2026-02-12",
           "title": "Sumadhwavijaya Marathi 12th Feb 2026",
           "video_id": "zlsWTr-q1d8",
@@ -1923,7 +1927,7 @@
         },
         {
           "seq": 19,
-          "total": 105,
+          "total": 111,
           "date": "2026-02-14",
           "title": "Sumadhwavijaya Marathi 14th Feb 2026",
           "video_id": "8o37Mxf-62U",
@@ -1934,7 +1938,7 @@
         },
         {
           "seq": 20,
-          "total": 105,
+          "total": 111,
           "date": "2026-02-22",
           "title": "SuMadhwavijaya Marathi 22nd Feb 2026",
           "video_id": "gjYGAw1RIKI",
@@ -1945,7 +1949,7 @@
         },
         {
           "seq": 21,
-          "total": 105,
+          "total": 111,
           "date": "2026-02-23",
           "title": "Sumadhwavijaya Marathi 23rd Feb 2026",
           "video_id": "yMU-MljIpdw",
@@ -1956,7 +1960,7 @@
         },
         {
           "seq": 22,
-          "total": 105,
+          "total": 111,
           "date": "2026-02-26",
           "title": "Sumadhwavijaya Marathi 26th Feb 2026",
           "video_id": "Vc88VIufL0E",
@@ -1967,7 +1971,7 @@
         },
         {
           "seq": 23,
-          "total": 105,
+          "total": 111,
           "date": "2026-02-28",
           "title": "Sumadhwavijaya Marathi 28th Feb 2026",
           "video_id": "YoOzsbo5QHY",
@@ -1978,7 +1982,7 @@
         },
         {
           "seq": 24,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-01",
           "title": "Sumadhwavijaya Marathi 1st March 2026",
           "video_id": "ZzV4Xm-Sf-o",
@@ -1989,7 +1993,7 @@
         },
         {
           "seq": 25,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-02",
           "title": "Sumadhwavijaya Marathi 2nd March 2026",
           "video_id": "oS2i-l6IOLc",
@@ -2000,7 +2004,7 @@
         },
         {
           "seq": 26,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-04",
           "title": "Sumadhwavijaya Marathi 4th March 2026",
           "video_id": "ijDQnbqGIhY",
@@ -2011,7 +2015,7 @@
         },
         {
           "seq": 27,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-05",
           "title": "SuMadhwavijaya Marathi 5th March 2026",
           "video_id": "Z2T1TnZs2_k",
@@ -2022,18 +2026,18 @@
         },
         {
           "seq": 28,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-06",
           "title": "Sumadhwavijaya Marathi 6th March 2026",
           "video_id": "myl5uD4urNc",
           "url": "https://www.youtube.com/watch?v=myl5uD4urNc",
           "duration_min": 0.8,
-          "view_count": 11,
+          "view_count": 12,
           "is_new": false
         },
         {
           "seq": 29,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-06",
           "title": "Sumadhwavijaya Marathi 6th March 2026",
           "video_id": "6rMUX6KJs3A",
@@ -2044,7 +2048,7 @@
         },
         {
           "seq": 30,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-10",
           "title": "Sumadhwavijaya Marathi 10th March 2026",
           "video_id": "IVxD2IQk9mM",
@@ -2055,7 +2059,7 @@
         },
         {
           "seq": 31,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-11",
           "title": "Sumadhwavijaya Marathi 11thMarch 2026",
           "video_id": "uylBRtKr8Iw",
@@ -2066,7 +2070,7 @@
         },
         {
           "seq": 32,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-12",
           "title": "Sumadhwavijaya Marathi 12th March 2026",
           "video_id": "HDMGNTxcM-0",
@@ -2077,7 +2081,7 @@
         },
         {
           "seq": 33,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-12",
           "title": "Sumadhwavijaya Marathi 12th March 2026",
           "video_id": "MLfnmtfdkPk",
@@ -2088,7 +2092,7 @@
         },
         {
           "seq": 34,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-13",
           "title": "Sumadhwavijaya Marathi 13th March 2026",
           "video_id": "Mp0ACSJMa8E",
@@ -2099,7 +2103,7 @@
         },
         {
           "seq": 35,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-16",
           "title": "Sumadhwavijaya Marathi 16thMarch 2026",
           "video_id": "Q79MOVLL1Yw",
@@ -2110,7 +2114,7 @@
         },
         {
           "seq": 36,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-17",
           "title": "SuMadhwavijaya Marathi 17th March 2026",
           "video_id": "nNFaNi1uGsQ",
@@ -2121,7 +2125,7 @@
         },
         {
           "seq": 37,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-18",
           "title": "Sumadhwavijaya Marathi 18th March 2026",
           "video_id": "HHIN6p1jkXo",
@@ -2132,7 +2136,7 @@
         },
         {
           "seq": 38,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-24",
           "title": "Sumadhwavijaya Marathi 24th March 2026",
           "video_id": "jMYvVTZvoG0",
@@ -2143,7 +2147,7 @@
         },
         {
           "seq": 39,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-25",
           "title": "Sumadhwavijaya Marathi 25th March 2026",
           "video_id": "dFlWoBARqMc",
@@ -2154,7 +2158,7 @@
         },
         {
           "seq": 40,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-26",
           "title": "Sumadhwavijaya Marathi 26th March 2026",
           "video_id": "3hd-ev3xj78",
@@ -2165,7 +2169,7 @@
         },
         {
           "seq": 41,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-30",
           "title": "Sumadhwavijaya Marathi 30th March 2026",
           "video_id": "PQmiLLyTPWY",
@@ -2176,7 +2180,7 @@
         },
         {
           "seq": 42,
-          "total": 105,
+          "total": 111,
           "date": "2026-03-31",
           "title": "Sumadhwavijaya Marathi 31March 2026",
           "video_id": "1dhfiOAAKFo",
@@ -2187,7 +2191,7 @@
         },
         {
           "seq": 43,
-          "total": 105,
+          "total": 111,
           "date": "2026-04-02",
           "title": "Sumadhwavijaya Marathi 2nd April 2026",
           "video_id": "WjPUJVYJOSc",
@@ -2198,7 +2202,7 @@
         },
         {
           "seq": 44,
-          "total": 105,
+          "total": 111,
           "date": "2026-04-03",
           "title": "Sumadhwavijaya Marathi 3rd April 2026",
           "video_id": "zHuxBF-HqKg",
@@ -2209,7 +2213,7 @@
         },
         {
           "seq": 45,
-          "total": 105,
+          "total": 111,
           "date": "2026-04-06",
           "title": "Sumadhwavijaya Marathi 6th April 2026",
           "video_id": "IiedKe97GC4",
@@ -2220,18 +2224,18 @@
         },
         {
           "seq": 46,
-          "total": 105,
+          "total": 111,
           "date": "2026-04-09",
           "title": "Sumadhwavijaya Marathi 9th April2026",
           "video_id": "MIYTKmEVcSI",
           "url": "https://www.youtube.com/watch?v=MIYTKmEVcSI",
           "duration_min": 35.0,
-          "view_count": 40,
+          "view_count": 41,
           "is_new": false
         },
         {
           "seq": 47,
-          "total": 105,
+          "total": 111,
           "date": "2026-04-10",
           "title": "Sumadhwavijaya Marathi 10th April 2026",
           "video_id": "vL_jFUP5gBg",
@@ -2242,7 +2246,7 @@
         },
         {
           "seq": 48,
-          "total": 105,
+          "total": 111,
           "date": "2026-04-16",
           "title": "Sumadhwavijaya marathi 16th April 2026",
           "video_id": "kiAgKVjVeyo",
@@ -2253,7 +2257,7 @@
         },
         {
           "seq": 49,
-          "total": 105,
+          "total": 111,
           "date": "2026-04-17",
           "title": "Sumadhwavijaya Marathi 17th April 2026",
           "video_id": "f7bDXeC7v0I",
@@ -2264,7 +2268,7 @@
         },
         {
           "seq": 50,
-          "total": 105,
+          "total": 111,
           "date": "2026-04-20",
           "title": "Sumadhwavijaya Marathi 20th April 2026",
           "video_id": "DR2iJ5YryVc",
@@ -2275,7 +2279,7 @@
         },
         {
           "seq": 51,
-          "total": 105,
+          "total": 111,
           "date": "2026-04-21",
           "title": "Sumadhwavijaya Marathi 21st April 2026",
           "video_id": "0DQWgLUzVno",
@@ -2286,7 +2290,7 @@
         },
         {
           "seq": 52,
-          "total": 105,
+          "total": 111,
           "date": "2026-04-28",
           "title": "Sumadhwavijaya Marathi 28th April 2026",
           "video_id": "KQdRv6OB0O8",
@@ -2297,7 +2301,7 @@
         },
         {
           "seq": 53,
-          "total": 105,
+          "total": 111,
           "date": "2026-04-29",
           "title": "Sumadhwavijaya Marathi 29th April 2026",
           "video_id": "QXRpcQ2pnI8",
@@ -2308,29 +2312,29 @@
         },
         {
           "seq": 54,
-          "total": 105,
+          "total": 111,
           "date": "2026-04-04",
           "title": "Sumadhwavijaya Marathi 4th April 2026",
           "video_id": "k5i2GIR8TOI",
           "url": "https://www.youtube.com/watch?v=k5i2GIR8TOI",
           "duration_min": 41.5,
-          "view_count": 35,
+          "view_count": 36,
           "is_new": false
         },
         {
           "seq": 55,
-          "total": 105,
+          "total": 111,
           "date": "2026-05-07",
           "title": "Sumadhwavijaya Marathi 7th May 2026",
           "video_id": "ubSWIGudwxA",
           "url": "https://www.youtube.com/watch?v=ubSWIGudwxA",
           "duration_min": 33.7,
-          "view_count": 36,
+          "view_count": 37,
           "is_new": false
         },
         {
           "seq": 56,
-          "total": 105,
+          "total": 111,
           "date": "2026-05-08",
           "title": "Sumadhwavijaya marathi-8th May2026",
           "video_id": "db_r2gjxfqc",
@@ -2341,7 +2345,7 @@
         },
         {
           "seq": 57,
-          "total": 105,
+          "total": 111,
           "date": "2026-05-21",
           "title": "Sumadhwavijaya Marathi 21st May 2026",
           "video_id": "pMmYdPtBWPo",
@@ -2352,7 +2356,7 @@
         },
         {
           "seq": 58,
-          "total": 105,
+          "total": 111,
           "date": "2026-05-23",
           "title": "Sumadhwavijaya Marathi 23rd May 2026",
           "video_id": "XTBk0wjF740",
@@ -2363,7 +2367,7 @@
         },
         {
           "seq": 59,
-          "total": 105,
+          "total": 111,
           "date": "2026-06-19",
           "title": "Sumadhwavijaya Marathi 19th June Day 57",
           "video_id": "CLMIKfnetp4",
@@ -2374,7 +2378,7 @@
         },
         {
           "seq": 60,
-          "total": 105,
+          "total": 111,
           "date": "2026-06-20",
           "title": "Sumadhwavijaya Marathi Day57 20th June 2026",
           "video_id": "G4hE7Z4UMCk",
@@ -2385,7 +2389,7 @@
         },
         {
           "seq": 61,
-          "total": 105,
+          "total": 111,
           "date": "2026-06-21",
           "title": "Sumadhwavijaya Marathi Day 58 -21st June 2026",
           "video_id": "65PV5kaMZTQ",
@@ -2396,7 +2400,7 @@
         },
         {
           "seq": 62,
-          "total": 105,
+          "total": 111,
           "date": "2026-06-23",
           "title": "Sumadhwavijaya Marathi Day59 23rd June 2026",
           "video_id": "6E8G_Utjs8w",
@@ -2407,18 +2411,18 @@
         },
         {
           "seq": 63,
-          "total": 105,
+          "total": 111,
           "date": "2026-06-26",
           "title": "Sumadhwavijaya Marathi 26th June 2026",
           "video_id": "EAwdujcfMLg",
           "url": "https://www.youtube.com/watch?v=EAwdujcfMLg",
           "duration_min": 40.0,
-          "view_count": 27,
+          "view_count": 28,
           "is_new": false
         },
         {
           "seq": 64,
-          "total": 105,
+          "total": 111,
           "date": "2026-06-27",
           "title": "Sumadhwavijaya Marathi 27th June 2026",
           "video_id": "vPnlwgsKPac",
@@ -2429,7 +2433,7 @@
         },
         {
           "seq": 65,
-          "total": 105,
+          "total": 111,
           "date": "2026-06-30",
           "title": "Sumadhwavijaya Marathi 30th June 2026",
           "video_id": "PjF-3EbSTwI",
@@ -2440,7 +2444,7 @@
         },
         {
           "seq": 66,
-          "total": 105,
+          "total": 111,
           "date": "2026-06-04",
           "title": "Sumadhwavijaya Marathi 4th June 2026",
           "video_id": "p9dC7xehuIw",
@@ -2451,7 +2455,7 @@
         },
         {
           "seq": 67,
-          "total": 105,
+          "total": 111,
           "date": "2026-07-05",
           "title": "Sumadhwavijaya Marathi 5th July2026",
           "video_id": "a4ZzyaK8HZk",
@@ -2462,29 +2466,29 @@
         },
         {
           "seq": 68,
-          "total": 105,
+          "total": 111,
           "date": "2026-07-07",
           "title": "Sumadhwavijaya Marath 7July 2026",
           "video_id": "jXJ4sur30kc",
           "url": "https://www.youtube.com/watch?v=jXJ4sur30kc",
           "duration_min": 39.5,
-          "view_count": 89,
+          "view_count": 90,
           "is_new": false
         },
         {
           "seq": 69,
-          "total": 105,
+          "total": 111,
           "date": "2026-07-13",
           "title": "Sumadhwavijaya Marathi 13July 2026",
           "video_id": "lIWAaeiykd4",
           "url": "https://www.youtube.com/watch?v=lIWAaeiykd4",
           "duration_min": 38.5,
-          "view_count": 36,
+          "view_count": 37,
           "is_new": false
         },
         {
           "seq": 70,
-          "total": 105,
+          "total": 111,
           "date": "2026-07-14",
           "title": "Sumadhwavijaya Marathi 14July 2026",
           "video_id": "CRh8sA-po3s",
@@ -2495,18 +2499,18 @@
         },
         {
           "seq": 71,
-          "total": 105,
+          "total": 111,
           "date": "2026-07-17",
           "title": "Sumadhwavijaya Marathi 5th sarga mangala 17th July2026",
           "video_id": "2Um60BwIq8A",
           "url": "https://www.youtube.com/watch?v=2Um60BwIq8A",
           "duration_min": 39.6,
-          "view_count": 58,
+          "view_count": 59,
           "is_new": false
         },
         {
           "seq": 72,
-          "total": 105,
+          "total": 111,
           "date": "2026-07-29",
           "title": "Sumadhwavijaya Marathi 29th July 2026 GuruPoornima",
           "video_id": "gD1jpvc9bGg",
@@ -2517,18 +2521,18 @@
         },
         {
           "seq": 73,
-          "total": 105,
+          "total": 111,
           "date": "2026-07-31",
           "title": "Sumadhwavijaya Marathi 31st July 2026",
           "video_id": "cvMff2O_BNw",
           "url": "https://www.youtube.com/watch?v=cvMff2O_BNw",
           "duration_min": 38.0,
-          "view_count": 48,
+          "view_count": 49,
           "is_new": false
         },
         {
           "seq": 74,
-          "total": 105,
+          "total": 111,
           "date": "2026-08-06",
           "title": "Sumadhwavijaya Marathi 6th Aug 2026",
           "video_id": "JAjc8g3pdMw",
@@ -2539,7 +2543,7 @@
         },
         {
           "seq": 75,
-          "total": 105,
+          "total": 111,
           "date": "2026-08-07",
           "title": "Sumadhwavijaya Marathi 7th Aug 2026",
           "video_id": "4IUwdijserk",
@@ -2550,7 +2554,7 @@
         },
         {
           "seq": 76,
-          "total": 105,
+          "total": 111,
           "date": "2026-08-11",
           "title": "Sumadhwavijaya Marathi 11th Aug 2026",
           "video_id": "INd_l3fSnW4",
@@ -2561,7 +2565,7 @@
         },
         {
           "seq": 77,
-          "total": 105,
+          "total": 111,
           "date": "2026-08-12",
           "title": "Sumadhwavijaya Marathi 12th Aug 2026",
           "video_id": "6xBnpW-lf2g",
@@ -2572,7 +2576,7 @@
         },
         {
           "seq": 78,
-          "total": 105,
+          "total": 111,
           "date": "2026-08-14",
           "title": "Sumadhwavijaya Marathi 14th Aug 2026",
           "video_id": "CetDxo9qS1U",
@@ -2583,7 +2587,7 @@
         },
         {
           "seq": 79,
-          "total": 105,
+          "total": 111,
           "date": "2026-08-17",
           "title": "Sumadhwavijaya Marathi 17th Aug 2026",
           "video_id": "hkvFD-GdwBQ",
@@ -2594,7 +2598,7 @@
         },
         {
           "seq": 80,
-          "total": 105,
+          "total": 111,
           "date": "2026-08-18",
           "title": "Sumadhwavijaya Marathi 18th Aug 2026",
           "video_id": "2RNaoaaP2Xo",
@@ -2605,7 +2609,7 @@
         },
         {
           "seq": 81,
-          "total": 105,
+          "total": 111,
           "date": "2026-08-20",
           "title": "Sumadhwavijaya Marathi 20th Aug 2026",
           "video_id": "XI1p-C4kUhw",
@@ -2616,7 +2620,7 @@
         },
         {
           "seq": 82,
-          "total": 105,
+          "total": 111,
           "date": "2026-08-25",
           "title": "Sumadhwavijaya Marathi 25th Aug 2026",
           "video_id": "dzhnKEGZFwI",
@@ -2627,7 +2631,7 @@
         },
         {
           "seq": 83,
-          "total": 105,
+          "total": 111,
           "date": "2026-08-26",
           "title": "Sumadhwavijaya Marathi 26th Aug 2026",
           "video_id": "06iNO-yjt68",
@@ -2638,7 +2642,7 @@
         },
         {
           "seq": 84,
-          "total": 105,
+          "total": 111,
           "date": "2026-09-03",
           "title": "Sumadhwavijaya Marathi - 3rd Sep2026",
           "video_id": "CUIrNKGnVNY",
@@ -2649,51 +2653,51 @@
         },
         {
           "seq": 85,
-          "total": 105,
+          "total": 111,
           "date": "2026-09-10",
           "title": "Sumadhwavijaya Marathi 10th Sep2026",
           "video_id": "44P9enPaz7I",
           "url": "https://www.youtube.com/watch?v=44P9enPaz7I",
           "duration_min": 38.8,
-          "view_count": 236,
+          "view_count": 238,
           "is_new": false
         },
         {
           "seq": 86,
-          "total": 105,
+          "total": 111,
           "date": "2026-09-11",
           "title": "Sumadhwavijaya Marathi 11th Sep2026",
           "video_id": "wyubixFnl-s",
           "url": "https://www.youtube.com/watch?v=wyubixFnl-s",
           "duration_min": 26.3,
-          "view_count": 237,
+          "view_count": 238,
           "is_new": false
         },
         {
           "seq": 87,
-          "total": 105,
+          "total": 111,
           "date": "2026-09-23",
           "title": "Sumadhwavijaya Marathi 23rd Sep 2026",
           "video_id": "BJdRN0FubC8",
           "url": "https://www.youtube.com/watch?v=BJdRN0FubC8",
           "duration_min": 35.3,
-          "view_count": 219,
+          "view_count": 220,
           "is_new": false
         },
         {
           "seq": 88,
-          "total": 105,
+          "total": 111,
           "date": "2026-09-25",
           "title": "Sumadhwavijaya Marathi 25Sep2026",
           "video_id": "hs8K4Qs674w",
           "url": "https://www.youtube.com/watch?v=hs8K4Qs674w",
           "duration_min": 34.3,
-          "view_count": 283,
+          "view_count": 284,
           "is_new": false
         },
         {
           "seq": 89,
-          "total": 105,
+          "total": 111,
           "date": "2026-09-28",
           "title": "Sumadhwavijaya Marathi 28thSep2026",
           "video_id": "DQRZ7BJ3sI0",
@@ -2704,7 +2708,7 @@
         },
         {
           "seq": 90,
-          "total": 105,
+          "total": 111,
           "date": "2026-09-30",
           "title": "Sumadhwavijaya Marathi 30th Sep 2026",
           "video_id": "vCcmKLGVgJI",
@@ -2715,7 +2719,7 @@
         },
         {
           "seq": 91,
-          "total": 105,
+          "total": 111,
           "date": "2026-10-04",
           "title": "Sumadhwavijaya Marathi 4th Oct 2026",
           "video_id": "kyLSIq3jAPY",
@@ -2726,29 +2730,29 @@
         },
         {
           "seq": 92,
-          "total": 105,
+          "total": 111,
           "date": "2026-10-09",
           "title": "Sumadhwavijaya Marathi 9th Oct 2026",
           "video_id": "UejeqMNPPZs",
           "url": "https://www.youtube.com/watch?v=UejeqMNPPZs",
           "duration_min": 34.4,
-          "view_count": 192,
+          "view_count": 195,
           "is_new": false
         },
         {
           "seq": 93,
-          "total": 105,
+          "total": 111,
           "date": "2026-10-11",
           "title": "Sumadhwavijaya Marathu 11th Oct 2026",
           "video_id": "bEP5xLsKYfI",
           "url": "https://www.youtube.com/watch?v=bEP5xLsKYfI",
           "duration_min": 42.8,
-          "view_count": 243,
+          "view_count": 244,
           "is_new": false
         },
         {
           "seq": 94,
-          "total": 105,
+          "total": 111,
           "date": "2026-10-21",
           "title": "Sumadhwavijaya Marathi 21st Oct 2026",
           "video_id": "1bza0f00wMc",
@@ -2759,18 +2763,18 @@
         },
         {
           "seq": 95,
-          "total": 105,
+          "total": 111,
           "date": "2026-10-21",
           "title": "Sumadhwavijaya Marathi 21st Oct 2026",
           "video_id": "jEZuiXIxnZI",
           "url": "https://www.youtube.com/watch?v=jEZuiXIxnZI",
           "duration_min": 76.9,
-          "view_count": 169,
+          "view_count": 170,
           "is_new": false
         },
         {
           "seq": 96,
-          "total": 105,
+          "total": 111,
           "date": "2026-10-23",
           "title": "Sumadhwavijaya Marathi 23rd Oct 2026",
           "video_id": "KxtnhhDk2Go",
@@ -2781,51 +2785,51 @@
         },
         {
           "seq": 97,
-          "total": 105,
+          "total": 111,
           "date": "2026-10-27",
           "title": "Sumadhwavijaya Marathi 27th Oct 2026",
           "video_id": "1e4zuGlaRkI",
           "url": "https://www.youtube.com/watch?v=1e4zuGlaRkI",
           "duration_min": 32.8,
-          "view_count": 177,
+          "view_count": 178,
           "is_new": false
         },
         {
           "seq": 98,
-          "total": 105,
+          "total": 111,
           "date": "2026-10-28",
           "title": "Sumadhwavijaya Marathi 28th Oct 2026",
           "video_id": "k0EpEfxGkhA",
           "url": "https://www.youtube.com/watch?v=k0EpEfxGkhA",
           "duration_min": 22.9,
-          "view_count": 119,
+          "view_count": 120,
           "is_new": false
         },
         {
           "seq": 99,
-          "total": 105,
+          "total": 111,
           "date": "2026-11-03",
           "title": "Sumadhwavijaya Marathi 3rd Nov 2026",
           "video_id": "Llkls-J-CfU",
           "url": "https://www.youtube.com/watch?v=Llkls-J-CfU",
           "duration_min": 34.5,
-          "view_count": 153,
+          "view_count": 157,
           "is_new": false
         },
         {
           "seq": 100,
-          "total": 105,
+          "total": 111,
           "date": "2026-11-06",
           "title": "Sumadhwavijaya Marathi 6thNov 2026",
           "video_id": "W5oRpzlcr-0",
           "url": "https://www.youtube.com/watch?v=W5oRpzlcr-0",
           "duration_min": 32.7,
-          "view_count": 136,
+          "view_count": 138,
           "is_new": false
         },
         {
           "seq": 101,
-          "total": 105,
+          "total": 111,
           "date": "2026-11-12",
           "title": "Sumadhwavijaya Marathi 12th Nov 2026",
           "video_id": "pinfZ682JVc",
@@ -2836,45 +2840,111 @@
         },
         {
           "seq": 102,
-          "total": 105,
+          "total": 111,
           "date": "2026-11-15",
           "title": "Sumadhwavijaya Marathi 15th Nov 2026",
           "video_id": "ntm8c9TyJM4",
           "url": "https://www.youtube.com/watch?v=ntm8c9TyJM4",
           "duration_min": 49.2,
-          "view_count": 201,
+          "view_count": 203,
           "is_new": false
         },
         {
           "seq": 103,
-          "total": 105,
+          "total": 111,
           "date": "2026-11-19",
           "title": "Sumadhwavijaya Marathi 19th Nov 2026",
           "video_id": "Lg9c4YTLMwc",
           "url": "https://www.youtube.com/watch?v=Lg9c4YTLMwc",
           "duration_min": 42.6,
-          "view_count": 138,
+          "view_count": 140,
           "is_new": false
         },
         {
           "seq": 104,
-          "total": 105,
+          "total": 111,
           "date": "2026-11-22",
           "title": "Sumadhwavijaya Marathi 22nd Nov 2026",
           "video_id": "lvNbjgOyxLo",
           "url": "https://www.youtube.com/watch?v=lvNbjgOyxLo",
           "duration_min": 51.0,
-          "view_count": 188,
-          "is_new": true
+          "view_count": 194,
+          "is_new": false
         },
         {
           "seq": 105,
-          "total": 105,
+          "total": 111,
           "date": "2026-11-24",
           "title": "Sumadhwavijaya Marathi 24th Nov 2026 -7th Sarga mangala.",
           "video_id": "h-60MYH48ec",
           "url": "https://www.youtube.com/watch?v=h-60MYH48ec",
           "duration_min": 58.9,
+          "view_count": 163,
+          "is_new": false
+        },
+        {
+          "seq": 106,
+          "total": 111,
+          "date": "2026-12-03",
+          "title": "Sumadhwavijaya Marathi 3rd Dec 2026",
+          "video_id": "vpi3ZbUoNJ4",
+          "url": "https://www.youtube.com/watch?v=vpi3ZbUoNJ4",
+          "duration_min": 45.3,
+          "view_count": 85,
+          "is_new": true
+        },
+        {
+          "seq": 107,
+          "total": 111,
+          "date": "2026-12-11",
+          "title": "Sumadhwavijaya Marathi 11th Dec 2026",
+          "video_id": "8oXIzXA8lj0",
+          "url": "https://www.youtube.com/watch?v=8oXIzXA8lj0",
+          "duration_min": 35.7,
+          "view_count": 114,
+          "is_new": true
+        },
+        {
+          "seq": 108,
+          "total": 111,
+          "date": "2026-12-15",
+          "title": "Sumadhwavijaya Marathi 15th Dec 2026",
+          "video_id": "st2obJPmyTs",
+          "url": "https://www.youtube.com/watch?v=st2obJPmyTs",
+          "duration_min": 33.0,
+          "view_count": 106,
+          "is_new": true
+        },
+        {
+          "seq": 109,
+          "total": 111,
+          "date": "2026-12-17",
+          "title": "Sumadhwavijaya Marathi - Parayana - 17th Dec 2026",
+          "video_id": "wvE5bAvtCtw",
+          "url": "https://www.youtube.com/watch?v=wvE5bAvtCtw",
+          "duration_min": 30.9,
+          "view_count": 171,
+          "is_new": true
+        },
+        {
+          "seq": 110,
+          "total": 111,
+          "date": "2026-12-19",
+          "title": "Sumadhwavijaya -Marathi grp- Parayana 19th Dec 2026",
+          "video_id": "u7yxIhDviqc",
+          "url": "https://www.youtube.com/watch?v=u7yxIhDviqc",
+          "duration_min": 36.0,
+          "view_count": 158,
+          "is_new": true
+        },
+        {
+          "seq": 111,
+          "total": 111,
+          "date": "2026-12-25",
+          "title": "Sumadhwavijaya - Parayana -Marathi -25th Dec2026",
+          "video_id": "ltwtYP6yVqo",
+          "url": "https://www.youtube.com/watch?v=ltwtYP6yVqo",
+          "duration_min": 24.1,
           "view_count": 159,
           "is_new": true
         }
@@ -2886,7 +2956,7 @@
       "language_assumed": false,
       "label": "Manimanjari (Kannada)",
       "count": 38,
-      "total_views": 4189,
+      "total_views": 4202,
       "assumed_count": 0,
       "notes": [
         "Session 20 appears 2 times as different recordings (2026-05-20, 2026-05-22). Both are kept here; one of them may be numbered wrongly.",
@@ -2965,7 +3035,7 @@
           "video_id": "6eL-526cEdQ",
           "url": "https://www.youtube.com/watch?v=6eL-526cEdQ",
           "duration_min": 44.6,
-          "view_count": 389,
+          "view_count": 390,
           "is_new": false
         },
         {
@@ -2976,7 +3046,7 @@
           "video_id": "EU5sh0Pij3c",
           "url": "https://www.youtube.com/watch?v=EU5sh0Pij3c",
           "duration_min": 34.0,
-          "view_count": 260,
+          "view_count": 263,
           "is_new": false
         },
         {
@@ -3009,7 +3079,7 @@
           "video_id": "Au1VPWNlbIE",
           "url": "https://www.youtube.com/watch?v=Au1VPWNlbIE",
           "duration_min": 31.5,
-          "view_count": 129,
+          "view_count": 131,
           "is_new": false
         },
         {
@@ -3053,7 +3123,7 @@
           "video_id": "IdESzpzXaFc",
           "url": "https://www.youtube.com/watch?v=IdESzpzXaFc",
           "duration_min": 32.8,
-          "view_count": 53,
+          "view_count": 54,
           "is_new": false
         },
         {
@@ -3086,7 +3156,7 @@
           "video_id": "7PBzucxbrp8",
           "url": "https://www.youtube.com/watch?v=7PBzucxbrp8",
           "duration_min": 27.3,
-          "view_count": 82,
+          "view_count": 83,
           "is_new": false
         },
         {
@@ -3108,7 +3178,7 @@
           "video_id": "UJtZ5ivSG0A",
           "url": "https://www.youtube.com/watch?v=UJtZ5ivSG0A",
           "duration_min": 36.7,
-          "view_count": 86,
+          "view_count": 87,
           "is_new": false
         },
         {
@@ -3119,7 +3189,7 @@
           "video_id": "kXzNg7jP53A",
           "url": "https://www.youtube.com/watch?v=kXzNg7jP53A",
           "duration_min": 31.1,
-          "view_count": 144,
+          "view_count": 145,
           "is_new": false
         },
         {
@@ -3163,7 +3233,7 @@
           "video_id": "dB5UzyLVDfM",
           "url": "https://www.youtube.com/watch?v=dB5UzyLVDfM",
           "duration_min": 36.1,
-          "view_count": 114,
+          "view_count": 115,
           "is_new": false
         },
         {
@@ -3295,7 +3365,7 @@
           "video_id": "0GAkY8XYdDg",
           "url": "https://www.youtube.com/watch?v=0GAkY8XYdDg",
           "duration_min": 39.8,
-          "view_count": 147,
+          "view_count": 148,
           "is_new": false
         },
         {
@@ -3317,7 +3387,7 @@
           "video_id": "x24uEoCIyd4",
           "url": "https://www.youtube.com/watch?v=x24uEoCIyd4",
           "duration_min": 35.7,
-          "view_count": 52,
+          "view_count": 53,
           "is_new": false
         },
         {
@@ -3383,7 +3453,7 @@
       "language_assumed": true,
       "label": "Pratah Sankalpa Gadya (Kannada, assumed)",
       "count": 25,
-      "total_views": 8090,
+      "total_views": 8401,
       "assumed_count": 25,
       "notes": [
         "Session 5 is not on the channel, so the numbering skips it."
@@ -3476,7 +3546,7 @@
           "video_id": "wO_sONZDn3o",
           "url": "https://www.youtube.com/watch?v=wO_sONZDn3o",
           "duration_min": 16.9,
-          "view_count": 834,
+          "view_count": 858,
           "is_new": false
         },
         {
@@ -3487,7 +3557,7 @@
           "video_id": "EaTq9lzhTj8",
           "url": "https://www.youtube.com/watch?v=EaTq9lzhTj8",
           "duration_min": 39.8,
-          "view_count": 792,
+          "view_count": 809,
           "is_new": false
         },
         {
@@ -3498,7 +3568,7 @@
           "video_id": "geWtLnCFXvo",
           "url": "https://www.youtube.com/watch?v=geWtLnCFXvo",
           "duration_min": 42.0,
-          "view_count": 643,
+          "view_count": 666,
           "is_new": false
         },
         {
@@ -3509,7 +3579,7 @@
           "video_id": "pMfJk7mm6vM",
           "url": "https://www.youtube.com/watch?v=pMfJk7mm6vM",
           "duration_min": 39.8,
-          "view_count": 406,
+          "view_count": 422,
           "is_new": false
         },
         {
@@ -3520,7 +3590,7 @@
           "video_id": "UiA6-CnxJWo",
           "url": "https://www.youtube.com/watch?v=UiA6-CnxJWo",
           "duration_min": 40.1,
-          "view_count": 303,
+          "view_count": 322,
           "is_new": false
         },
         {
@@ -3531,7 +3601,7 @@
           "video_id": "QsIRAnUITyE",
           "url": "https://www.youtube.com/watch?v=QsIRAnUITyE",
           "duration_min": 44.0,
-          "view_count": 252,
+          "view_count": 267,
           "is_new": false
         },
         {
@@ -3542,7 +3612,7 @@
           "video_id": "xauSaPisqzc",
           "url": "https://www.youtube.com/watch?v=xauSaPisqzc",
           "duration_min": 46.4,
-          "view_count": 227,
+          "view_count": 244,
           "is_new": false
         },
         {
@@ -3553,7 +3623,7 @@
           "video_id": "P1h9G4Wh734",
           "url": "https://www.youtube.com/watch?v=P1h9G4Wh734",
           "duration_min": 50.2,
-          "view_count": 238,
+          "view_count": 258,
           "is_new": false
         },
         {
@@ -3564,7 +3634,7 @@
           "video_id": "AwY8EDBUSNE",
           "url": "https://www.youtube.com/watch?v=AwY8EDBUSNE",
           "duration_min": 45.6,
-          "view_count": 197,
+          "view_count": 219,
           "is_new": false
         },
         {
@@ -3575,7 +3645,7 @@
           "video_id": "ioSWky5gNgY",
           "url": "https://www.youtube.com/watch?v=ioSWky5gNgY",
           "duration_min": 45.2,
-          "view_count": 210,
+          "view_count": 232,
           "is_new": false
         },
         {
@@ -3586,7 +3656,7 @@
           "video_id": "tiYISoHt8w0",
           "url": "https://www.youtube.com/watch?v=tiYISoHt8w0",
           "duration_min": 48.2,
-          "view_count": 163,
+          "view_count": 187,
           "is_new": false
         },
         {
@@ -3597,7 +3667,7 @@
           "video_id": "bult3oFcrjw",
           "url": "https://www.youtube.com/watch?v=bult3oFcrjw",
           "duration_min": 46.2,
-          "view_count": 208,
+          "view_count": 222,
           "is_new": false
         },
         {
@@ -3608,7 +3678,7 @@
           "video_id": "pPtyXFBMHns",
           "url": "https://www.youtube.com/watch?v=pPtyXFBMHns",
           "duration_min": 35.9,
-          "view_count": 145,
+          "view_count": 162,
           "is_new": false
         },
         {
@@ -3619,7 +3689,7 @@
           "video_id": "oyoAp0PeY2o",
           "url": "https://www.youtube.com/watch?v=oyoAp0PeY2o",
           "duration_min": 43.9,
-          "view_count": 183,
+          "view_count": 193,
           "is_new": false
         },
         {
@@ -3630,7 +3700,7 @@
           "video_id": "1yrUce1Zc-I",
           "url": "https://www.youtube.com/watch?v=1yrUce1Zc-I",
           "duration_min": 46.7,
-          "view_count": 168,
+          "view_count": 177,
           "is_new": false
         },
         {
@@ -3641,7 +3711,7 @@
           "video_id": "LAxEZAy-6Tc",
           "url": "https://www.youtube.com/watch?v=LAxEZAy-6Tc",
           "duration_min": 46.4,
-          "view_count": 163,
+          "view_count": 173,
           "is_new": false
         },
         {
@@ -3652,7 +3722,7 @@
           "video_id": "-2EKSbIhhpg",
           "url": "https://www.youtube.com/watch?v=-2EKSbIhhpg",
           "duration_min": 42.8,
-          "view_count": 108,
+          "view_count": 111,
           "is_new": false
         },
         {
@@ -3663,7 +3733,7 @@
           "video_id": "fWfbEsh2E2Y",
           "url": "https://www.youtube.com/watch?v=fWfbEsh2E2Y",
           "duration_min": 39.2,
-          "view_count": 113,
+          "view_count": 117,
           "is_new": false
         },
         {
@@ -3674,7 +3744,7 @@
           "video_id": "W8Aet_VOFPY",
           "url": "https://www.youtube.com/watch?v=W8Aet_VOFPY",
           "duration_min": 41.4,
-          "view_count": 148,
+          "view_count": 151,
           "is_new": false
         },
         {
@@ -3685,7 +3755,7 @@
           "video_id": "QC_LPl4-v5k",
           "url": "https://www.youtube.com/watch?v=QC_LPl4-v5k",
           "duration_min": 37.1,
-          "view_count": 121,
+          "view_count": 124,
           "is_new": false
         },
         {
@@ -3696,7 +3766,7 @@
           "video_id": "LMnMCK6gmSA",
           "url": "https://www.youtube.com/watch?v=LMnMCK6gmSA",
           "duration_min": 43.3,
-          "view_count": 145,
+          "view_count": 149,
           "is_new": false
         },
         {
@@ -3707,7 +3777,7 @@
           "video_id": "LPJn6dci1dw",
           "url": "https://www.youtube.com/watch?v=LPJn6dci1dw",
           "duration_min": 51.2,
-          "view_count": 149,
+          "view_count": 151,
           "is_new": false
         },
         {
@@ -3718,7 +3788,7 @@
           "video_id": "ueIaNSilNPY",
           "url": "https://www.youtube.com/watch?v=ueIaNSilNPY",
           "duration_min": 37.1,
-          "view_count": 127,
+          "view_count": 129,
           "is_new": false
         },
         {
@@ -3729,7 +3799,7 @@
           "video_id": "H_ukTfc1Rb4",
           "url": "https://www.youtube.com/watch?v=H_ukTfc1Rb4",
           "duration_min": 69.5,
-          "view_count": 247,
+          "view_count": 258,
           "is_new": false
         }
       ]
@@ -3740,7 +3810,7 @@
       "language_assumed": false,
       "label": "Satyatma Sandhya (Kannada)",
       "count": 18,
-      "total_views": 6928,
+      "total_views": 6940,
       "assumed_count": 5,
       "notes": [
         "5 of these 18 videos do not name a language; Kannada is assumed for them."
@@ -3821,7 +3891,7 @@
           "video_id": "UqO6wtiVWug",
           "url": "https://www.youtube.com/watch?v=UqO6wtiVWug",
           "duration_min": 85.5,
-          "view_count": 349,
+          "view_count": 350,
           "is_new": false
         },
         {
@@ -3832,7 +3902,7 @@
           "video_id": "xp-jjD8ZOTY",
           "url": "https://www.youtube.com/watch?v=xp-jjD8ZOTY",
           "duration_min": 90.5,
-          "view_count": 621,
+          "view_count": 623,
           "is_new": false
         },
         {
@@ -3843,7 +3913,7 @@
           "video_id": "wEFfQeYprEQ",
           "url": "https://www.youtube.com/watch?v=wEFfQeYprEQ",
           "duration_min": 93.1,
-          "view_count": 944,
+          "view_count": 947,
           "is_new": false
         },
         {
@@ -3887,7 +3957,7 @@
           "video_id": "wYKTo6WUVoM",
           "url": "https://www.youtube.com/watch?v=wYKTo6WUVoM",
           "duration_min": 46.0,
-          "view_count": 349,
+          "view_count": 350,
           "is_new": false
         },
         {
@@ -3953,7 +4023,7 @@
           "video_id": "b4aFJLtvyiM",
           "url": "https://www.youtube.com/watch?v=b4aFJLtvyiM",
           "duration_min": 70.1,
-          "view_count": 416,
+          "view_count": 419,
           "is_new": false
         },
         {
@@ -3986,7 +4056,7 @@
           "video_id": "FUPpFq172rk",
           "url": "https://www.youtube.com/watch?v=FUPpFq172rk",
           "duration_min": 71.7,
-          "view_count": 629,
+          "view_count": 630,
           "is_new": false
         },
         {
@@ -3997,7 +4067,7 @@
           "video_id": "vzbSl_Cz8_k",
           "url": "https://www.youtube.com/watch?v=vzbSl_Cz8_k",
           "duration_min": 101.0,
-          "view_count": 383,
+          "view_count": 384,
           "is_new": false
         }
       ]
@@ -4008,7 +4078,7 @@
       "language_assumed": true,
       "label": "Sandhya Shala (Onboarding/Classes) (Kannada, assumed)",
       "count": 16,
-      "total_views": 32536,
+      "total_views": 32600,
       "assumed_count": 16,
       "notes": [],
       "search_words": [
@@ -4092,7 +4162,7 @@
           "video_id": "1d5ZCFUGiT8",
           "url": "https://www.youtube.com/watch?v=1d5ZCFUGiT8",
           "duration_min": 59.5,
-          "view_count": 404,
+          "view_count": 406,
           "is_new": false
         },
         {
@@ -4191,7 +4261,7 @@
           "video_id": "QBGIIcs1fZ8",
           "url": "https://www.youtube.com/watch?v=QBGIIcs1fZ8",
           "duration_min": 104.1,
-          "view_count": 745,
+          "view_count": 752,
           "is_new": false
         },
         {
@@ -4202,7 +4272,7 @@
           "video_id": "AHi1jQ4H6DM",
           "url": "https://www.youtube.com/watch?v=AHi1jQ4H6DM",
           "duration_min": 107.2,
-          "view_count": 715,
+          "view_count": 727,
           "is_new": false
         },
         {
@@ -4213,7 +4283,7 @@
           "video_id": "lJw0pBVI7bM",
           "url": "https://www.youtube.com/watch?v=lJw0pBVI7bM",
           "duration_min": 86.4,
-          "view_count": 705,
+          "view_count": 723,
           "is_new": false
         },
         {
@@ -4235,7 +4305,7 @@
           "video_id": "bhiL7uQp6y8",
           "url": "https://www.youtube.com/watch?v=bhiL7uQp6y8",
           "duration_min": 85.3,
-          "view_count": 567,
+          "view_count": 592,
           "is_new": false
         }
       ]
@@ -4246,7 +4316,7 @@
       "language_assumed": false,
       "label": "Sandhyavandana Online (Kannada)",
       "count": 13,
-      "total_views": 4832,
+      "total_views": 4834,
       "assumed_count": 11,
       "notes": [
         "11 of these 13 videos do not name a language; Kannada is assumed for them."
@@ -4295,7 +4365,7 @@
           "video_id": "UKSWDE-dpSE",
           "url": "https://www.youtube.com/watch?v=UKSWDE-dpSE",
           "duration_min": 87.7,
-          "view_count": 269,
+          "view_count": 271,
           "is_new": false
         },
         {
@@ -4427,7 +4497,7 @@
       "language_assumed": false,
       "label": "Satyatma Sandhya (English)",
       "count": 11,
-      "total_views": 3873,
+      "total_views": 3879,
       "assumed_count": 0,
       "notes": [],
       "search_words": [
@@ -4477,7 +4547,7 @@
           "video_id": "QL-LY2r1HeQ",
           "url": "https://www.youtube.com/watch?v=QL-LY2r1HeQ",
           "duration_min": 87.0,
-          "view_count": 576,
+          "view_count": 581,
           "is_new": false
         },
         {
@@ -4543,7 +4613,7 @@
           "video_id": "t1soM5PCEx8",
           "url": "https://www.youtube.com/watch?v=t1soM5PCEx8",
           "duration_min": 94.2,
-          "view_count": 232,
+          "view_count": 233,
           "is_new": false
         },
         {
@@ -4598,7 +4668,7 @@
       "language_assumed": false,
       "label": "Satyatma Sandhya (Marathi)",
       "count": 10,
-      "total_views": 3978,
+      "total_views": 3993,
       "assumed_count": 0,
       "notes": [],
       "search_words": [
@@ -4646,7 +4716,7 @@
           "video_id": "dPoZbs6l2Ic",
           "url": "https://www.youtube.com/watch?v=dPoZbs6l2Ic",
           "duration_min": 80.0,
-          "view_count": 853,
+          "view_count": 866,
           "is_new": false
         },
         {
@@ -4657,7 +4727,7 @@
           "video_id": "H44HOgn1g40",
           "url": "https://www.youtube.com/watch?v=H44HOgn1g40",
           "duration_min": 105.1,
-          "view_count": 452,
+          "view_count": 453,
           "is_new": false
         },
         {
@@ -4734,7 +4804,7 @@
           "video_id": "rmIU7GJQn9Y",
           "url": "https://www.youtube.com/watch?v=rmIU7GJQn9Y",
           "duration_min": 76.0,
-          "view_count": 93,
+          "view_count": 94,
           "is_new": false
         }
       ]
@@ -4745,7 +4815,7 @@
       "language_assumed": false,
       "label": "NKHK Satsanga & Other Talks (Marathi)",
       "count": 9,
-      "total_views": 915,
+      "total_views": 916,
       "assumed_count": 0,
       "notes": [],
       "search_words": [
@@ -4832,7 +4902,7 @@
           "video_id": "c6lVtLM22x4",
           "url": "https://www.youtube.com/watch?v=c6lVtLM22x4",
           "duration_min": 31.6,
-          "view_count": 82,
+          "view_count": 83,
           "is_new": false
         },
         {
@@ -5159,7 +5229,7 @@
       "language_assumed": false,
       "label": "Deva Pooja (NKHK) (Kannada)",
       "count": 7,
-      "total_views": 5592,
+      "total_views": 5595,
       "assumed_count": 2,
       "notes": [
         "2 of these 7 videos do not name a language; Kannada is assumed for them."
@@ -5253,7 +5323,7 @@
           "video_id": "m6VOYHjtjTw",
           "url": "https://www.youtube.com/watch?v=m6VOYHjtjTw",
           "duration_min": 80.4,
-          "view_count": 305,
+          "view_count": 307,
           "is_new": false
         },
         {
@@ -5264,7 +5334,7 @@
           "video_id": "d7NXkCw5-B0",
           "url": "https://www.youtube.com/watch?v=d7NXkCw5-B0",
           "duration_min": 90.0,
-          "view_count": 211,
+          "view_count": 212,
           "is_new": false
         }
       ]
@@ -5400,7 +5470,7 @@
       "language_assumed": false,
       "label": "Deva Pooja (NKHK) (Marathi)",
       "count": 6,
-      "total_views": 905,
+      "total_views": 918,
       "assumed_count": 0,
       "notes": [],
       "search_words": [
@@ -5442,7 +5512,7 @@
           "video_id": "VhLT9RQBKY0",
           "url": "https://www.youtube.com/watch?v=VhLT9RQBKY0",
           "duration_min": 0.8,
-          "view_count": 46,
+          "view_count": 52,
           "is_new": false
         },
         {
@@ -5464,7 +5534,7 @@
           "video_id": "T9_AHXlyrOs",
           "url": "https://www.youtube.com/watch?v=T9_AHXlyrOs",
           "duration_min": 91.8,
-          "view_count": 99,
+          "view_count": 101,
           "is_new": false
         },
         {
@@ -5475,7 +5545,7 @@
           "video_id": "vbU7y600-AM",
           "url": "https://www.youtube.com/watch?v=vbU7y600-AM",
           "duration_min": 102.2,
-          "view_count": 426,
+          "view_count": 427,
           "is_new": false
         },
         {
@@ -5486,7 +5556,7 @@
           "video_id": "k5nNcT1oANE",
           "url": "https://www.youtube.com/watch?v=k5nNcT1oANE",
           "duration_min": 88.2,
-          "view_count": 183,
+          "view_count": 187,
           "is_new": false
         }
       ]
@@ -5993,7 +6063,7 @@
       "language_assumed": false,
       "label": "SriJayateertha (Teekacharya) Charitra & Mahima (Marathi)",
       "count": 5,
-      "total_views": 1520,
+      "total_views": 1521,
       "assumed_count": 0,
       "notes": [],
       "search_words": [
@@ -6077,7 +6147,7 @@
           "video_id": "5On2RYgO1AA",
           "url": "https://www.youtube.com/watch?v=5On2RYgO1AA",
           "duration_min": 98.1,
-          "view_count": 279,
+          "view_count": 280,
           "is_new": false
         }
       ]
@@ -6236,7 +6306,7 @@
       "language_assumed": true,
       "label": "Naham Karta Hari Karta (Meeting Room) (Kannada, assumed)",
       "count": 4,
-      "total_views": 1228,
+      "total_views": 1235,
       "assumed_count": 4,
       "notes": [],
       "search_words": [
@@ -6258,7 +6328,7 @@
           "video_id": "3cSDLKHnJYw",
           "url": "https://www.youtube.com/watch?v=3cSDLKHnJYw",
           "duration_min": 103.5,
-          "view_count": 201,
+          "view_count": 202,
           "is_new": false
         },
         {
@@ -6280,7 +6350,7 @@
           "video_id": "m6lbFZHTHCU",
           "url": "https://www.youtube.com/watch?v=m6lbFZHTHCU",
           "duration_min": 102.3,
-          "view_count": 280,
+          "view_count": 284,
           "is_new": false
         },
         {
@@ -6291,7 +6361,7 @@
           "video_id": "qOYke65V12Q",
           "url": "https://www.youtube.com/watch?v=qOYke65V12Q",
           "duration_min": 77.6,
-          "view_count": 451,
+          "view_count": 453,
           "is_new": false
         }
       ]
@@ -6302,7 +6372,7 @@
       "language_assumed": false,
       "label": "Srinivasa Kalyana (NKHK) (Marathi)",
       "count": 4,
-      "total_views": 677,
+      "total_views": 678,
       "assumed_count": 0,
       "notes": [],
       "search_words": [
@@ -6328,7 +6398,7 @@
           "video_id": "9aEOhGcfnxc",
           "url": "https://www.youtube.com/watch?v=9aEOhGcfnxc",
           "duration_min": 75.5,
-          "view_count": 250,
+          "view_count": 251,
           "is_new": false
         },
         {
@@ -6436,7 +6506,7 @@
       "language_assumed": false,
       "label": "Dhyana & Anusandhana (NKHK) (Marathi)",
       "count": 3,
-      "total_views": 1064,
+      "total_views": 1065,
       "assumed_count": 0,
       "notes": [],
       "search_words": [
@@ -6467,7 +6537,7 @@
           "video_id": "AMaTn9XgvPw",
           "url": "https://www.youtube.com/watch?v=AMaTn9XgvPw",
           "duration_min": 97.8,
-          "view_count": 721,
+          "view_count": 722,
           "is_new": false
         },
         {
@@ -6500,7 +6570,7 @@
       "language_assumed": true,
       "label": "Mangalashtaka (Kannada, assumed)",
       "count": 3,
-      "total_views": 1118,
+      "total_views": 1119,
       "assumed_count": 3,
       "notes": [],
       "search_words": [
@@ -6547,7 +6617,7 @@
           "video_id": "q3tvGeWoYqU",
           "url": "https://www.youtube.com/watch?v=q3tvGeWoYqU",
           "duration_min": 25.4,
-          "view_count": 204,
+          "view_count": 205,
           "is_new": false
         }
       ]
@@ -6682,7 +6752,7 @@
       "language_assumed": true,
       "label": "Sri Gopaladasara Charitre (Kannada, assumed)",
       "count": 3,
-      "total_views": 419,
+      "total_views": 420,
       "assumed_count": 3,
       "notes": [],
       "search_words": [
@@ -6708,7 +6778,7 @@
           "video_id": "pQZm7EtnAT4",
           "url": "https://www.youtube.com/watch?v=pQZm7EtnAT4",
           "duration_min": 80.3,
-          "view_count": 171,
+          "view_count": 172,
           "is_new": false
         },
         {
@@ -6741,7 +6811,7 @@
       "language_assumed": true,
       "label": "SriJayateertha Stuti (Kannada, assumed)",
       "count": 3,
-      "total_views": 131,
+      "total_views": 133,
       "assumed_count": 3,
       "notes": [],
       "search_words": [
@@ -6767,7 +6837,7 @@
           "video_id": "iJq8wBTmVzE",
           "url": "https://www.youtube.com/watch?v=iJq8wBTmVzE",
           "duration_min": 36.5,
-          "view_count": 60,
+          "view_count": 61,
           "is_new": false
         },
         {
@@ -6789,7 +6859,7 @@
           "video_id": "RDSoJySPqe8",
           "url": "https://www.youtube.com/watch?v=RDSoJySPqe8",
           "duration_min": 39.6,
-          "view_count": 30,
+          "view_count": 31,
           "is_new": false
         }
       ]
