@@ -130,7 +130,8 @@ sripad-streams-catalog/
 ├── data/
 │   ├── raw_playlist.json       the exact output of Step 1 (kept so Steps 2–4 can be re-run without
 │   │                            re-downloading from YouTube every time)
-│   └── known_upload_dates.json real per-video dates fetched by Step 2b, for titles with no date
+│   ├── known_upload_dates.json real per-video dates fetched by Step 2b, for titles with no date
+│   └── known_video_ids.json    the previous scan's video IDs, so the page can mark what's "new"
 └── output/                      everything Steps 2 and 3 produce
     ├── streams_master.csv        every video, one row each, with its series and date
     ├── streams_master.json       the same data as JSON

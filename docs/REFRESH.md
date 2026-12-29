@@ -188,7 +188,7 @@ than I expected":
 | Unresolved dates | 0 |
 | Month-precision dates | 3 |
 | Uncategorized | 1 |
-| Videos with an assumed language | 99 — 98 "Kannada, assumed", 1 "Marathi, assumed" |
+| Videos with an assumed language | 102 — 101 "Kannada, assumed", 1 "Marathi, assumed" |
 | Largest series | Bhagavata Saroddhara, 118 videos, sessions 1-112 |
 | Sequences ordered by session number | 6 |
 | Sequences carrying a note | 16 |
