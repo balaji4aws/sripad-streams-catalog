@@ -94,7 +94,10 @@ limitations are in section 6.
   line show how far through you are ("5 of 118 watched · Next up: #6 …") with a one-click resume
   link to the first unwatched session, and a Reset. Watched rows are tinted. A "Catching up? Mark
   watched through …" session picker marks every video up to and including a chosen one in one go,
-  for onboarding an already-part-watched series without ticking every box. State is kept privately
+  for onboarding an already-part-watched series without ticking every box. For a long series (10+
+  videos) two more controls keep the list manageable: "Jump to next unwatched" scrolls to and
+  briefly flashes the next session, and "Hide/Show N watched" folds the done rows away so the table
+  shows only what is left. State is kept privately
   in the browser's own localStorage (keyed by video id), so it survives reloads and never leaves the
   machine; it is per-browser/per-device, not synced, and clearing site data clears it. With
   localStorage unavailable (a private window) it still works for the session but does not persist.

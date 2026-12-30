@@ -364,6 +364,36 @@
     tbody tr.watched { background: #f1f8f1; }
     tbody tr.watched a.watch { color: #5a7a5a; }
 
+    /* Collapse / jump controls for a long series. */
+    .series-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 2px 0 8px;
+    }
+    .series-jump, .series-hide {
+      font: inherit;
+      font-size: 13px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 4px 10px;
+      background: #f7f7f7;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .series-jump:hover, .series-hide:hover { border-color: var(--link); color: var(--link); }
+    .series-controls[hidden], .series-jump[hidden], .series-hide[hidden] { display: none; }
+
+    /* When "Hide watched" is on, the watched rows fold away so the table shows
+       only what is left to watch. The brief flash marks the row "jump to next"
+       landed on. */
+    .hide-watched tbody tr.watched { display: none; }
+    tbody tr { transition: background 0.3s ease; }
+    tbody tr.flash { background: #fff0b3; }
+    @media (prefers-reduced-motion: reduce) {
+      tbody tr { transition: none; }
+    }
+
     /* "Continue watching" home section. Hidden entirely when empty so a reader
        with no progress never sees a stray heading. */
     #continue {
@@ -603,6 +633,10 @@
       // constant.
       const TOPIC_PREVIEW_COUNT = 8;
       let topicsExpanded = false;
+
+      // A series at or above this many videos gets the collapse / jump-to-next
+      // controls; below it the whole table fits without help.
+      const LONG_SERIES_VIDEOS = 10;
 
       let groups = [];
 
@@ -933,9 +967,11 @@
         table.appendChild(thead);
 
         const tbody = document.createElement('tbody');
+        const rows = []; // {video, row} in watch order, for "jump to next"
         group.videos.forEach(function (video) {
           const row = document.createElement('tr');
           if (watched.has(video.video_id)) row.className = 'watched';
+          rows.push({ video: video, row: row });
 
           // "Watched" checkbox: toggling it updates the private localStorage
           // set, tints the row, and refreshes this series' progress line via
@@ -1007,7 +1043,65 @@
         });
         table.appendChild(tbody);
 
-        return table;
+        // Scroll the first still-unwatched row into view and flash it briefly,
+        // so "jump to next" lands the reader on exactly the session to play
+        // next in a long list. Reads the watched set live, so it is correct
+        // however many boxes have been ticked since the table was built.
+        function scrollToNextUnwatched() {
+          for (let i = 0; i < rows.length; i += 1) {
+            if (!watched.has(rows[i].video.video_id)) {
+              const row = rows[i].row;
+              row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+              row.classList.add('flash');
+              setTimeout(function () { row.classList.remove('flash'); }, 1500);
+              return;
+            }
+          }
+        }
+
+        return { table: table, scrollToNextUnwatched: scrollToNextUnwatched };
+      }
+
+      // Collapse / jump controls for a long series: "Jump to next unwatched"
+      // (scrolls to and flashes the next session) and "Hide/Show N watched"
+      // (folds the done rows away via a class on the section, so a 100-row
+      // list focuses on what is left). refresh() keeps the labels and which
+      // buttons show in step with the watched set as boxes are ticked.
+      function buildSeriesControls(section, group, scrollToNextUnwatched) {
+        const wrap = document.createElement('div');
+        wrap.className = 'series-controls';
+
+        const jump = document.createElement('button');
+        jump.type = 'button';
+        jump.className = 'series-jump';
+        jump.textContent = 'Jump to next unwatched ↓';
+        jump.addEventListener('click', scrollToNextUnwatched);
+
+        const hide = document.createElement('button');
+        hide.type = 'button';
+        hide.className = 'series-hide';
+        hide.setAttribute('aria-pressed', 'false');
+        hide.addEventListener('click', function () {
+          const nowHidden = section.classList.toggle('hide-watched');
+          hide.setAttribute('aria-pressed', nowHidden ? 'true' : 'false');
+          refresh();
+        });
+
+        function refresh() {
+          const prog = catalogSearch.watchProgress(group.videos, watched);
+          const hidden = section.classList.contains('hide-watched');
+          // Jumping only helps once some are watched and some remain.
+          jump.hidden = !(prog.watched > 0 && !prog.complete);
+          // Nothing to hide until something is watched.
+          hide.hidden = prog.watched === 0;
+          hide.textContent = (hidden ? 'Show ' : 'Hide ') + prog.watched + ' watched';
+          wrap.hidden = jump.hidden && hide.hidden;
+        }
+
+        wrap.appendChild(jump);
+        wrap.appendChild(hide);
+        refresh();
+        return { element: wrap, refresh: refresh };
       }
 
       function render(query) {
@@ -1080,14 +1174,36 @@
           heading.appendChild(count);
           section.appendChild(heading);
 
+          // The table's checkboxes drive the progress block and the long-
+          // series controls, so a toggle refreshes both in place rather than
+          // re-rendering the whole page. progressRefresh/controlsRefresh are
+          // filled in below once those pieces exist; onToggle closes over the
+          // variables so it always calls the live ones.
+          let progressRefresh = null;
+          let controlsRefresh = function () {};
+          const onToggle = function () {
+            if (progressRefresh) progressRefresh();
+            controlsRefresh();
+          };
+          // Built first so its scroll helper is available to the jump control.
+          const built = buildSequenceTable(group, query, onToggle);
+
           // Watch-progress: how far through this series the reader is, with a
           // resume link. Only for a multi-video series - a single video's own
           // checkbox already says everything a progress bar would.
-          let progressRefresh = null;
           if (group.count > 1) {
             const progress = buildWatchProgress(group);
             section.appendChild(progress.element);
             progressRefresh = progress.refresh;
+          }
+
+          // Collapse / jump-to-next controls for a long series, so a 100-row
+          // list stays manageable: hide the watched rows, jump to the next
+          // unwatched one.
+          if (group.count >= LONG_SERIES_VIDEOS) {
+            const controls = buildSeriesControls(section, group, built.scrollToNextUnwatched);
+            section.appendChild(controls.element);
+            controlsRefresh = controls.refresh;
           }
 
           // Binge helper: one click copies every video URL in this series, in
@@ -1099,9 +1215,7 @@
             section.appendChild(buildCopyAllControl(group));
           }
 
-          // The table's checkboxes drive the progress block above, so a toggle
-          // refreshes it in place rather than re-rendering the whole page.
-          section.appendChild(buildSequenceTable(group, query, progressRefresh));
+          section.appendChild(built.table);
 
           // Anything a reader needs to know before working through this
           // sequence: a session the channel never posted, one uploaded twice,

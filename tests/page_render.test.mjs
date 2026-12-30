@@ -83,6 +83,15 @@ class StubElement {
         element.className = classes.join(' ');
         return add;
       },
+      add(name) {
+        const classes = element.className.split(/\s+/).filter(Boolean);
+        if (!classes.includes(name)) classes.push(name);
+        element.className = classes.join(' ');
+      },
+      remove(name) {
+        element.className = element.className.split(/\s+/).filter(Boolean)
+          .filter((c) => c !== name).join(' ');
+      },
       contains(name) {
         return element.className.split(/\s+/).filter(Boolean).includes(name);
       }
@@ -841,6 +850,99 @@ test('the catch-up placeholder (no real session) marks nothing', async () => {
   picker.dispatch('change');
   assert.equal(watchedRows(page.elements.results.children[0]).length, 0);
   assert.equal(page.storage._raw(), null, 'nothing was stored');
+});
+
+// --- collapse / jump-to-next for a long series ------------------------------
+
+// A catalogue whose one series is long enough (>= 10 videos) to get the
+// collapse/jump controls.
+const longCatalog = {
+  meta: { channel: 'Sripad K', scanned_on: '2026-09-07', refresh_interval_days: 14, next_scan_due: '2026-09-21', video_count: 12, category_count: 1 },
+  groups: [{
+    label: 'Longseries (Kannada)', category: 'Longseries', language: 'kannada', count: 12, total_views: 12,
+    search_words: ['longseries', 'kannada'],
+    videos: Array.from({ length: 12 }, (_, i) => ({
+      seq: i + 1, total: 12, date: '2026-01-' + String(i + 1).padStart(2, '0'),
+      title: 'Longseries Day' + (i + 1), video_id: 'L' + (i + 1),
+      url: 'https://www.youtube.com/watch?v=L' + (i + 1), duration_min: 30, view_count: 1
+    }))
+  }]
+};
+function longSection(page) {
+  page.elements.q.value = 'longseries';
+  page.elements.q.dispatch('input');
+  return page.elements.results.children[0];
+}
+const seriesControls = (section) =>
+  section.findAll('div').find((d) => d.className === 'series-controls');
+const jumpBtn = (section) => section.findAll('button').find((b) => b.className === 'series-jump');
+const hideBtn = (section) => section.findAll('button').find((b) => b.className === 'series-hide');
+
+test('a short series has no collapse/jump controls', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  const section = manimanjariSection(page); // 3 videos
+  assert.equal(seriesControls(section), undefined);
+});
+
+test('a long series exposes jump + hide controls once some videos are watched', async () => {
+  const page = loadPage({ fetchResult: { body: longCatalog }, seedWatched: ['L1', 'L2', 'L3'] });
+  await page.settle();
+  const section = longSection(page);
+
+  const jump = jumpBtn(section);
+  const hide = hideBtn(section);
+  assert.ok(jump && hide, 'both controls exist for a long series');
+  assert.equal(jump.hidden, false, 'jump shows while some remain');
+  assert.equal(hide.hidden, false, 'hide shows while some are watched');
+  assert.match(hide.textContent, /Hide 3 watched/);
+});
+
+test('a long series with nothing watched hides the controls (nothing to do yet)', async () => {
+  const page = loadPage({ fetchResult: { body: longCatalog } });
+  await page.settle();
+  const section = longSection(page);
+  assert.equal(jumpBtn(section).hidden, true);
+  assert.equal(hideBtn(section).hidden, true);
+  assert.equal(seriesControls(section).hidden, true, 'the whole control row is hidden');
+});
+
+test('"Hide watched" folds the done rows and flips its label', async () => {
+  const page = loadPage({ fetchResult: { body: longCatalog }, seedWatched: ['L1', 'L2'] });
+  await page.settle();
+  const section = longSection(page);
+
+  hideBtn(section).dispatch('click');
+  assert.ok(section.classList.contains('hide-watched'), 'section gains the hide-watched class');
+  assert.equal(hideBtn(section).getAttribute('aria-pressed'), 'true');
+  assert.match(hideBtn(section).textContent, /Show 2 watched/);
+
+  hideBtn(section).dispatch('click');
+  assert.equal(section.classList.contains('hide-watched'), false);
+  assert.match(hideBtn(section).textContent, /Hide 2 watched/);
+});
+
+test('"Jump to next unwatched" flashes the first unwatched row', async () => {
+  const page = loadPage({ fetchResult: { body: longCatalog }, seedWatched: ['L1', 'L2', 'L3'] });
+  await page.settle();
+  const section = longSection(page);
+
+  jumpBtn(section).dispatch('click');
+  // L4 is the first unwatched; its row should be flashed (before the timeout).
+  const flashed = section.findAll('tr').filter((r) => /\bflash\b/.test(r.className));
+  assert.equal(flashed.length, 1, 'exactly one row is flashed');
+  // It is the 4th body row (#4).
+  const seqCell = flashed[0].findAll('td').find((td) => td.className === 'seq');
+  assert.equal(seqCell.textContent, '4/12');
+});
+
+test('once every video is watched, jump disappears but Show-watched remains', async () => {
+  const page = loadPage({ fetchResult: { body: longCatalog }, seedWatched: longCatalog.groups[0].videos.map((v) => v.video_id) });
+  await page.settle();
+  const section = longSection(page);
+  assert.equal(jumpBtn(section).hidden, true, 'nothing left to jump to');
+  assert.equal(hideBtn(section).hidden, false, 'can still fold the watched rows');
+  assert.match(hideBtn(section).textContent, /Hide 12 watched/);
 });
 
 // --- match highlighting ----------------------------------------------------
