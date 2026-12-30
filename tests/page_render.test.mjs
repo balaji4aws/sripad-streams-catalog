@@ -505,7 +505,9 @@ test('a multi-sequence search renders sections in total_views order', async () =
   page.elements.q.value = 'sandhya';
   page.elements.q.dispatch('input');
 
-  const sections = page.elements.results.children;
+  // Select result sections by class: a multi-match search also prepends a
+  // filter bar, so the sections are not necessarily results.children[0..].
+  const sections = page.elements.results.findAll('section').filter((s) => s.className === 'group');
   const labels = sections.map((s) => s.findAll('h2')[0].textContent);
   // Satyatma Sandhya (Kannada) has total_views 12530, (English) has 5.
   assert.ok(labels[0].includes('Satyatma Sandhya (Kannada)'));
@@ -964,6 +966,66 @@ test('once every video is watched, jump disappears but Show-watched remains', as
   assert.match(hideBtn(section).textContent, /Hide 12 watched/);
 });
 
+// --- language filter + sort -------------------------------------------------
+
+const filterBar = (page) =>
+  page.elements.results.findAll('div').find((d) => d.className === 'filter-bar');
+const headings = (page) =>
+  page.elements.results.findAll('h2').map((h) => h.textContent);
+
+test('a multi-language, multi-match search shows the filter bar', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  page.elements.q.value = 'satyatma'; // Kannada + English tracks
+  page.elements.q.dispatch('input');
+
+  const bar = filterBar(page);
+  assert.ok(bar, 'filter bar present');
+  const selects = bar.findAll('select');
+  assert.deepEqual(selects.map((s) => s.id).sort(), ['filter-language', 'filter-sort']);
+});
+
+test('a single-match, single-language search shows no filter bar', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  page.elements.q.value = 'manimanjari';
+  page.elements.q.dispatch('input');
+  assert.equal(filterBar(page), undefined);
+});
+
+test('the language filter narrows the results to one language', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  page.elements.q.value = 'satyatma';
+  page.elements.q.dispatch('input');
+  assert.equal(headings(page).length, 2);
+
+  const lang = filterBar(page).findAll('select').find((s) => s.id === 'filter-language');
+  lang.value = 'english';
+  lang.dispatch('change');
+
+  const after = headings(page);
+  assert.equal(after.length, 1);
+  assert.match(after[0], /English/);
+  assert.match(page.elements.status.textContent, /1 sequence\(s\) found/);
+});
+
+test('the sort control reorders the results (A–Z) without changing the match', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  page.elements.q.value = 'satyatma';
+  page.elements.q.dispatch('input');
+  // Default (relevance / views) puts the more-watched Kannada track first.
+  assert.match(headings(page)[0], /Kannada/);
+
+  const sort = filterBar(page).findAll('select').find((s) => s.id === 'filter-sort');
+  sort.value = 'az';
+  sort.dispatch('change');
+
+  // A–Z puts "(English)" before "(Kannada)"; both tracks are still present.
+  assert.deepEqual(headings(page).map((h) => /English/.test(h) ? 'E' : 'K'), ['E', 'K']);
+});
+
 // --- match highlighting ----------------------------------------------------
 
 test('a matching search bolds the matched word in the title and the heading', async () => {
@@ -973,7 +1035,8 @@ test('a matching search bolds the matched word in the title and the heading', as
   page.elements.q.value = 'satyatma';
   page.elements.q.dispatch('input');
 
-  const section = page.elements.results.children[0];
+  // First result section (a multi-match search prepends a filter bar).
+  const section = page.elements.results.findAll('section').find((s) => s.className === 'group');
   const headingMarks = section.findAll('h2')[0].findAll('mark');
   assert.ok(headingMarks.some((m) => /Satyatma/i.test(m.textContent)),
     'the series heading bolds the matched word');
@@ -994,7 +1057,8 @@ test('highlighting marks only matched words, leaving the rest of the title plain
   page.elements.q.value = 'kannada';
   page.elements.q.dispatch('input');
 
-  const link = page.elements.results.children[0].findAll('tbody')[0].findAll('a')[0];
+  const section = page.elements.results.findAll('section').find((s) => s.className === 'group');
+  const link = section.findAll('tbody')[0].findAll('a')[0];
   const marks = link.findAll('mark');
   assert.ok(marks.length >= 1);
   assert.ok(marks.every((m) => /kannada/i.test(m.textContent)),

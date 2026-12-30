@@ -18,7 +18,7 @@ import test from 'node:test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, highlightSegments, watchProgress, seriesTime, formatMinutes, continueWatching, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
+const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, highlightSegments, watchProgress, seriesTime, formatMinutes, continueWatching, availableLanguages, applyFilterSort, playAllUrl, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
   require(join(repoRoot, 'search.js'));
 
 /** Collapse highlightSegments output to a readable "[matched] plain" string. */
@@ -491,6 +491,63 @@ test('formatMinutes reads minutes under an hour, hours above', () => {
   assert.equal(formatMinutes(5600), '93 h');  // whole hours beyond ten
   assert.equal(formatMinutes(0), '0 min');
   assert.equal(formatMinutes(-5), '0 min');
+});
+
+// --- language filter + sort (availableLanguages / applyFilterSort) ----------
+
+function langGroup(label, language, views, durations) {
+  return {
+    label: label, category: label, language: language, count: durations.length, total_views: views,
+    search_words: [label.toLowerCase()],
+    videos: durations.map((d, i) => ({ video_id: label + i, duration_min: d }))
+  };
+}
+
+test('availableLanguages lists distinct languages in first-seen order', () => {
+  const groups = [langGroup('A', 'kannada', 1, [1]), langGroup('B', 'english', 1, [1]), langGroup('C', 'kannada', 1, [1])];
+  assert.deepEqual(availableLanguages(groups), ['kannada', 'english']);
+});
+
+test('applyFilterSort language filter keeps only that language', () => {
+  const groups = [langGroup('A', 'kannada', 5, [1]), langGroup('B', 'english', 9, [1])];
+  assert.deepEqual(applyFilterSort(groups, { language: 'english' }).map((g) => g.label), ['B']);
+  assert.deepEqual(applyFilterSort(groups, { language: 'all' }).map((g) => g.label), ['A', 'B']);
+});
+
+test('applyFilterSort relevance keeps the input order; other sorts reorder a copy', () => {
+  const groups = [
+    langGroup('Alpha', 'kannada', 10, [30]),       // views 10, 30 min
+    langGroup('Beta', 'kannada', 99, [10, 10]),    // views 99, 20 min
+    langGroup('Gamma', 'kannada', 50, [60, 60])    // views 50, 120 min
+  ];
+  assert.deepEqual(applyFilterSort(groups, { sort: 'relevance' }).map((g) => g.label), ['Alpha', 'Beta', 'Gamma']);
+  assert.deepEqual(applyFilterSort(groups, { sort: 'views' }).map((g) => g.label), ['Beta', 'Gamma', 'Alpha']);
+  assert.deepEqual(applyFilterSort(groups, { sort: 'duration' }).map((g) => g.label), ['Gamma', 'Alpha', 'Beta']);
+  assert.deepEqual(applyFilterSort(groups, { sort: 'az' }).map((g) => g.label), ['Alpha', 'Beta', 'Gamma']);
+  // The original array is not mutated.
+  assert.deepEqual(groups.map((g) => g.label), ['Alpha', 'Beta', 'Gamma']);
+});
+
+// --- YouTube "play all" link (playAllUrl) -----------------------------------
+
+test('playAllUrl builds a watch_videos URL from the video ids, in order', () => {
+  const videos = [{ video_id: 'aaa' }, { video_id: 'bbb' }, { video_id: 'ccc' }];
+  const r = playAllUrl(videos);
+  assert.equal(r.url, 'https://www.youtube.com/watch_videos?video_ids=aaa,bbb,ccc');
+  assert.equal(r.count, 3);
+  assert.equal(r.truncated, false);
+});
+
+test('playAllUrl caps at the limit and flags truncation (honest "first N")', () => {
+  const videos = Array.from({ length: 70 }, (_, i) => ({ video_id: 'v' + i }));
+  const r = playAllUrl(videos, 50);
+  assert.equal(r.count, 50);
+  assert.equal(r.truncated, true);
+  assert.equal(r.url.split(',').length, 50);
+});
+
+test('playAllUrl is empty for a series with no ids', () => {
+  assert.deepEqual(playAllUrl([]), { url: '', count: 0, truncated: false });
 });
 
 // --- "continue watching" (continueWatching) ---------------------------------

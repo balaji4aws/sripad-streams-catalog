@@ -231,6 +231,74 @@
     return scored.map(function (s) { return s.group; });
   }
 
+  // The YouTube watch_videos endpoint builds a temporary anonymous playlist
+  // from a comma-separated id list, but caps in practice around this many; a
+  // longer series is honestly labelled "first N" rather than silently cut.
+  const PLAY_ALL_CAP = 50;
+
+  /**
+   * The distinct languages present in a set of groups, in first-seen order.
+   * Used to decide whether a language filter is worth showing (only when more
+   * than one language is present) and which options to offer.
+   */
+  function availableLanguages(groups) {
+    const seen = [];
+    (groups || []).forEach(function (group) {
+      if (group.language && seen.indexOf(group.language) === -1) seen.push(group.language);
+    });
+    return seen;
+  }
+
+  /**
+   * Narrow and reorder an already-matched set of groups for display. This runs
+   * AFTER searchGroups() and never changes the match logic: `relevance` keeps
+   * searchGroups()'s own ranking, the others are plain reorders of a copy.
+   *  - language: keep only that language ('all' keeps everything)
+   *  - sort: 'relevance' (input order) | 'views' (most-watched first) |
+   *    'duration' (longest total running time first) | 'az' (label A-Z)
+   * Ties in a reorder fall back to the label so the order is stable.
+   */
+  function applyFilterSort(groups, options) {
+    const opts = options || {};
+    let list = (groups || []).slice();
+    if (opts.language && opts.language !== 'all') {
+      list = list.filter(function (group) { return group.language === opts.language; });
+    }
+    const byLabel = function (a, b) { return String(a.label).localeCompare(String(b.label)); };
+    const duration = function (group) {
+      return (group.videos || []).reduce(function (sum, video) {
+        return sum + (Number(video.duration_min) || 0);
+      }, 0);
+    };
+    if (opts.sort === 'views') {
+      list.sort(function (a, b) { return ((b.total_views || 0) - (a.total_views || 0)) || byLabel(a, b); });
+    } else if (opts.sort === 'duration') {
+      list.sort(function (a, b) { return (duration(b) - duration(a)) || byLabel(a, b); });
+    } else if (opts.sort === 'az') {
+      list.sort(byLabel);
+    }
+    return list;
+  }
+
+  /**
+   * A YouTube "play all in order" URL for a series: its watch_videos temporary
+   * playlist, capped at `cap` ids (default PLAY_ALL_CAP). Returns { url, count,
+   * truncated } so the page can label it honestly - "Play all N" when it fits,
+   * "Play first N" when the series is longer than the cap. url is '' for an
+   * empty series.
+   */
+  function playAllUrl(videos, cap) {
+    const limit = cap || PLAY_ALL_CAP;
+    const all = (videos || []).map(function (video) { return video.video_id; })
+      .filter(function (id) { return typeof id === 'string' && id.length > 0; });
+    const ids = all.slice(0, limit);
+    return {
+      url: ids.length ? 'https://www.youtube.com/watch_videos?video_ids=' + ids.join(',') : '',
+      count: ids.length,
+      truncated: all.length > ids.length
+    };
+  }
+
   // "Did you mean?" lives on a separate, more forgiving code path from the
   // real matcher above. searchGroups() stays strict on purpose - loosening it
   // would add false positives to every normal search. suggestGroups() only
@@ -592,6 +660,10 @@
     wordHit: wordHit,
     wordMatchLevel: wordMatchLevel,
     searchGroups: searchGroups,
+    PLAY_ALL_CAP: PLAY_ALL_CAP,
+    availableLanguages: availableLanguages,
+    applyFilterSort: applyFilterSort,
+    playAllUrl: playAllUrl,
     fuzzySubstringDistance: fuzzySubstringDistance,
     suggestGroups: suggestGroups,
     seriesLinksText: seriesLinksText,

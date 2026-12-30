@@ -110,6 +110,28 @@
       min-height: 1.2em;
     }
 
+    /* Language + sort controls above the results. */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin: 0 0 14px;
+    }
+    .filter-field {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .filter-select {
+      font: inherit;
+      font-size: 13px;
+      padding: 3px 6px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
     /* The "did you mean?" line shown when a search matches nothing. Each
        suggestion is a real button styled to read as an inline link so it
        sits in the sentence rather than looking like a separate control. */
@@ -643,6 +665,11 @@
       // controls; below it the whole table fits without help.
       const LONG_SERIES_VIDEOS = 10;
 
+      // Result view options (language filter + sort). Persisted across renders
+      // so a toggle sticks; applied after the search, never changing the match.
+      let langFilter = 'all';
+      let sortBy = 'relevance';
+
       let groups = [];
 
       // --- Watch progress (private, client-side) ----------------------------
@@ -1123,6 +1150,64 @@
         return { element: wrap, refresh: refresh };
       }
 
+      // Language + sort controls for the current result set. Returns null when
+      // there is nothing to control (one match and one language). Each select
+      // is rebuilt per render with its value read from the persisted state, so
+      // the choice sticks across renders.
+      function buildFilterBar(matches) {
+        const languages = catalogSearch.availableLanguages(matches);
+        const showSort = matches.length > 1;
+        const showLang = languages.length > 1;
+        if (!showSort && !showLang) return null;
+
+        const bar = document.createElement('div');
+        bar.className = 'filter-bar';
+
+        function addSelect(labelText, id, optionPairs, current, onChange) {
+          const label = document.createElement('label');
+          label.className = 'filter-field';
+          label.setAttribute('for', id);
+          label.appendChild(document.createTextNode(labelText + ' '));
+          const select = document.createElement('select');
+          select.id = id;
+          select.className = 'filter-select';
+          optionPairs.forEach(function (pair) {
+            const option = document.createElement('option');
+            option.value = pair[0];
+            option.textContent = pair[1];
+            if (pair[0] === current) option.selected = true;
+            select.appendChild(option);
+          });
+          select.addEventListener('change', function () { onChange(select.value); });
+          label.appendChild(select);
+          bar.appendChild(label);
+        }
+
+        if (showLang) {
+          const langOptions = [['all', 'All languages']].concat(languages.map(function (lang) {
+            return [lang, lang.charAt(0).toUpperCase() + lang.slice(1)];
+          }));
+          addSelect('Language', 'filter-language', langOptions, langFilter, function (value) {
+            langFilter = value;
+            render(qEl.value);
+          });
+        }
+
+        if (showSort) {
+          addSelect('Sort by', 'filter-sort', [
+            ['relevance', 'Relevance'],
+            ['views', 'Most watched'],
+            ['duration', 'Longest'],
+            ['az', 'A–Z']
+          ], sortBy, function (value) {
+            sortBy = value;
+            render(qEl.value);
+          });
+        }
+
+        return bar;
+      }
+
       function render(query) {
         const matches = catalogSearch.searchGroups(groups, query);
         resultsEl.replaceChildren();
@@ -1134,8 +1219,20 @@
         // has results for the current search and its count reflects the
         // matching videos rather than the category's full total.
         const hasQuery = query.trim() !== '';
-        renderTopics(hasQuery ? matches : groups);
-        copyLinkEl.hidden = !hasQuery || matches.length === 0;
+
+        // A stale language filter (set on a previous search) can't survive into
+        // a result set that has no such language, or it would hide everything.
+        if (langFilter !== 'all' && catalogSearch.availableLanguages(matches).indexOf(langFilter) === -1) {
+          langFilter = 'all';
+        }
+        // Narrow + reorder the matches for display, without touching the match
+        // logic. Topics, counts and sections all read this filtered view.
+        const display = hasQuery
+          ? catalogSearch.applyFilterSort(matches, { language: langFilter, sort: sortBy })
+          : [];
+
+        renderTopics(hasQuery ? display : groups);
+        copyLinkEl.hidden = !hasQuery || display.length === 0;
 
         if (!hasQuery) {
           statusEl.textContent = 'Type a search term above, or choose a topic below.';
@@ -1176,10 +1273,15 @@
           return;
         }
 
-        const totalVideos = matches.reduce(function (sum, group) { return sum + group.count; }, 0);
-        statusEl.textContent = matches.length + ' sequence(s) found, ' + totalVideos + ' video(s) total.';
+        const totalVideos = display.reduce(function (sum, group) { return sum + group.count; }, 0);
+        statusEl.textContent = display.length + ' sequence(s) found, ' + totalVideos + ' video(s) total.';
 
-        matches.forEach(function (group) {
+        // Language filter + sort controls, shown only when they would do
+        // something (more than one match to sort, or more than one language).
+        const filterBar = buildFilterBar(matches);
+        if (filterBar) resultsEl.appendChild(filterBar);
+
+        display.forEach(function (group) {
           const section = document.createElement('section');
           section.className = 'group';
 
