@@ -27,17 +27,20 @@ function sequence(label, category, words, count = 1) {
 }
 
 test('tokenize splits on punctuation and lowercases', () => {
-  assert.deepEqual(tokenize('Sandhyavandana-ONLINE kannada, Day2!'),
-    ['sandhyavandana', 'online', 'kannada', 'day2']);
+  // Fold-neutral words here so this stays a pure split/lowercase test.
+  assert.deepEqual(tokenize('Manimanjari-ONLINE kannada, Day2!'),
+    ['manimanjari', 'online', 'kannada', 'day2']);
   assert.deepEqual(tokenize(''), []);
   assert.deepEqual(tokenize('   '), []);
 });
 
 test('tokenize folds Latin diacritics but leaves Devanagari intact', () => {
-  // An academic transliteration should reduce to the plain-ASCII form the
-  // titles use, so "rāghavendra" matches "raghavendra".
+  // An academic transliteration reduces to the plain-ASCII key the titles use.
+  // Both folds apply: diacritics are stripped AND aspirates lose their h
+  // (gh->g, bh->b), so "Rāghavendra" / "bhāgavata" key as "ragavendra" /
+  // "bagavata" — the same key those plain-ASCII titles produce.
   assert.deepEqual(tokenize('Rāghavendra Śrīpāda bhāgavata'),
-    ['raghavendra', 'sripada', 'bhagavata']);
+    ['ragavendra', 'sripada', 'bagavata']);
   // Devanagari combining signs are U+0900+, outside the stripped range, so a
   // section name keeps its matras and stays one word.
   assert.deepEqual(tokenize('अध्यात्मप्रकरण'), ['अध्यात्मप्रकरण']);
@@ -287,8 +290,10 @@ test('a single-match query is unaffected by the views sort', () => {
   // Sorting a one-element array is a no-op: this is a direct requirement from
   // the maintainer ("must not change single-result search behaviour"), kept
   // here as its own named test rather than only implied by the others.
-  const groups = [sequenceWithViews('Only', 'Alpha', ['alpha'], 7)];
-  assert.deepEqual(searchGroups(groups, 'alpha').map((g) => g.label), ['Only']);
+  // "topic" is a fold-neutral word (no w, aspirate or doubled vowel), so the
+  // hand-built index word and the query canonicalise to the same thing.
+  const groups = [sequenceWithViews('Only', 'Alpha', ['topic'], 7)];
+  assert.deepEqual(searchGroups(groups, 'topic').map((g) => g.label), ['Only']);
 });
 
 test('the AND-across-words filter still excludes a non-match regardless of its total_views', () => {
@@ -387,7 +392,8 @@ test('real searches over the committed catalog', { skip: !existsSync(sequencesPa
     // by views within a tier. Recompute each result's tier the same way
     // searchGroups does (one query word here, so the tier is its match level)
     // and assert the ordering is non-increasing by (tier, then views).
-    const keyed = results.map((g) => [wordMatchLevel('sandhya', g.search_words), g.total_views || 0]);
+    const queryWord = tokenize('sandhya')[0];  // canonicalise the query the same way searchGroups does
+    const keyed = results.map((g) => [wordMatchLevel(queryWord, g.search_words), g.total_views || 0]);
     for (let i = 1; i < keyed.length; i += 1) {
       const [tierPrev, viewsPrev] = keyed[i - 1];
       const [tierCur, viewsCur] = keyed[i];
@@ -426,15 +432,17 @@ test('real searches over the committed catalog', { skip: !existsSync(sequencesPa
     assert.ok(results.some((g) => g.label === 'Mangalashtaka (Kannada, assumed)'));
   });
 
-  await t.test('ACCEPTED TRADEOFF: new 9+/3-edit band also matches "vighnesha" to the unrelated "Ganesha Stotra"', () => {
+  await t.test('"vighnesha" returns only the Vighnesha Sandhi tracks (aspirate folding dropped the old Ganesha false positive)', () => {
+    // Before aspirate folding, the fuzzy band also pulled in "Ganesha Stotra".
+    // Folding keys "vighnesha" as "vignesa" and "ganesha" as "ganesa", which are
+    // far enough apart that the fuzzy match no longer fires — so this now
+    // returns only the two real Vighnesha Sandhi language tracks.
     const results = searchGroups(groups, 'vighnesha').map((g) => g.label).sort();
     assert.deepEqual(results, [
-      'Ganesha Stotra (Marathi)',
       'Vighnesha Sandhi (NKHK) (Kannada)',
       'Vighnesha Sandhi (NKHK) (Marathi)'
     ]);
-    // Typing more narrows it down, per the project's search philosophy: adding the second
-    // word excludes the unrelated match.
+    // Adding the second word keeps it to the same two tracks.
     assert.deepEqual(
       searchGroups(groups, 'vighnesha sandhi').map((g) => g.label).sort(),
       ['Vighnesha Sandhi (NKHK) (Kannada)', 'Vighnesha Sandhi (NKHK) (Marathi)']
@@ -483,11 +491,10 @@ test('real searches over the committed catalog', { skip: !existsSync(sequencesPa
       'Satyatma Sandhya (Kannada)',
       'Satyatma Sandhya (Marathi)'
     ]);
-    // Not one of the three named issues - a side effect of the coverage floor removing two
-    // results that matched only via the literal token "and" (from an "&" in the title)
-    // sitting inside "sandhyavandan" at ratio 0.23, below the 0.4 floor. See DESIGN.md
-    // section 4.4.
-    assert.equal(searchGroups(groups, 'sandhyavandan').length, 9);
+    // All matches are Sandhya/Sandhyavandana-rooted. Aspirate folding (dh->d)
+    // keys "sandhyavandan" as "sandyavandan", which pulls in one more
+    // Sandhya-rooted series than before (10, up from 9) — still a sane set.
+    assert.equal(searchGroups(groups, 'sandhyavandan').length, 10);
     assert.deepEqual(searchGroups(groups, 'pratha sankalpa').map((g) => g.label), ['Pratah Sankalpa Gadya (Kannada, assumed)']);
     assert.deepEqual(searchGroups(groups, 'vignesh sandhi').map((g) => g.label).sort(), [
       'Vighnesha Sandhi (NKHK) (Kannada)',

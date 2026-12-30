@@ -63,9 +63,10 @@ limitations are in section 6.
   ("bhagwat saroddara" → Bhagavata Saroddhara).
 - Accent-folding: an academic transliteration ("rāghavendra", "Śrīpāda") folds to the plain-ASCII
   titles; Devanagari section names stay searchable in Devanagari.
-- Transliteration folding: w and v are interchangeable, and a doubled vowel is optional
-  ("sumadhvavijaya" finds "Sumadhwavijaya"), folded on both query and index. ASCII only; aspirate
-  folding (th/t, bh/b) is deliberately left out as too aggressive.
+- Transliteration folding: w/v are interchangeable, aspirates are written with or without their h
+  (bh/b, dh/d, gh/g, jh/j, kh/k, ph/p, th/t, sh/s — "ch" excepted), and a doubled vowel is optional.
+  So "sumadhvavijaya" finds "Sumadhwavijaya" and "sandyavandana" finds "Sandhyavandana". Folded on
+  both query and index, ASCII only (Devanagari untouched).
 - Curated aliases: nicknames the titles never use (e.g. "rayaru" → Raghavendra) are mapped in
   `data/aliases.json` and applied at build time.
 - Predictable edges: a bare number matches only a literal number; an empty query shows the prompt;

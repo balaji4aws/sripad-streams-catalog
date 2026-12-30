@@ -167,15 +167,19 @@ def _is_word_character(char: str) -> bool:
 def _canon(word: str) -> str:
     """Fold Indic romanisation equivalences so variant spellings collide.
 
-    w and v are interchangeable (Sumadhwa / Sumadhva), and a doubled vowel marks
-    a length people write either way (raama / rama). ASCII words only, so
-    Devanagari is left untouched. Deliberately narrow: aspirate folding (th/t,
-    bh/b, sh/s) would merge distinct names and is not done. Must stay in step
-    with canon() in search.js.
+    ASCII words only, so Devanagari is left untouched.
+      - w and v are interchangeable (Sumadhwa / Sumadhva)
+      - an aspirate is written with or without its h: bh/b, dh/d, gh/g, jh/j,
+        kh/k, ph/p, th/t, sh/s, so "sandhyavandana" and "sandyavandana" reduce
+        to the same key. "ch" is left alone (dropping it to "c" merges unrelated
+        words).
+      - a doubled vowel marks a length people write either way (raama / rama)
+    Must stay in step with canon() in search.js.
     """
     if any(ord(c) > 127 for c in word):
         return word
     word = word.replace("w", "v")
+    word = re.sub(r"([bdgjkpts])h", r"\1", word)
     out: list[str] = []
     for ch in word:
         if ch in "aeiou" and out and out[-1] == ch:

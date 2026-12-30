@@ -215,7 +215,7 @@ class BuildGroupsTests(unittest.TestCase):
     def test_search_words_cover_the_category_language_and_titles(self):
         rows = [row(1, "Satyatma Sandhya", "Satyatma Sandhya Kannada Day1 - 5th May 2024")]
         words = build_groups(rows)[0]["search_words"]
-        for expected in ("satyatma", "sandhya", "kannada", "2024"):
+        for expected in ("satyatma", "sandya", "kannada", "2024"):
             with self.subTest(word=expected):
                 self.assertIn(expected, words)
 
@@ -434,7 +434,8 @@ class SessionPartTests(unittest.TestCase):
 
 class NormalizeWordsTests(unittest.TestCase):
     def test_punctuation_and_case_are_stripped(self):
-        self.assertEqual(normalize_words("Day-2, Shloka10/11!"), ["day", "2", "shloka10", "11"])
+        # "shloka" keys as "sloka" (sh->s aspirate fold).
+        self.assertEqual(normalize_words("Day-2, Shloka10/11!"), ["day", "2", "sloka10", "11"])
 
     def test_empty_text(self):
         self.assertEqual(normalize_words(""), [])
@@ -443,7 +444,7 @@ class NormalizeWordsTests(unittest.TestCase):
         """An ASCII-only tokenizer dropped these, leaving the terms unsearchable."""
         self.assertEqual(
             normalize_words("Bhagavata Saroddhara अध्यात्मप्रकरण 227"),
-            ["bhagavata", "saroddhara", "अध्यात्मप्रकरण", "227"],
+            ["bagavata", "saroddara", "अध्यात्मप्रकरण", "227"],
         )
 
     def test_a_devanagari_syllable_is_not_split_at_its_matras(self):

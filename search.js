@@ -56,14 +56,19 @@
    */
   function canon(word) {
     // Indic romanisation equivalences, folded on both the query and the index
-    // so variant spellings collide: w and v are interchangeable (Sumadhwa /
-    // Sumadhva), and a doubled vowel marks a length people write either way
-    // (raama / rama). ASCII words only — Devanagari is left untouched.
-    // Deliberately narrow: aspirate folding (th/t, bh/b, sh/s) would merge
-    // genuinely distinct names, so it is NOT done here. Must stay in step with
-    // normalize_words() in src/build_sequences.py.
+    // so variant spellings collide. ASCII words only — Devanagari is untouched.
+    //   - w and v are interchangeable (Sumadhwa / Sumadhva)
+    //   - an aspirate is written with or without its h: bh/b, dh/d, gh/g,
+    //     jh/j, kh/k, ph/p, th/t, sh/s — so "sandhyavandana" and
+    //     "sandyavandana" both reduce to the same key. "ch" is left alone
+    //     (dropping it to "c" would merge unrelated words).
+    //   - a doubled vowel marks a length people write either way (raama / rama)
+    // Must stay in step with normalize_words() in src/build_sequences.py.
     if (/[^\u0000-\u007f]/.test(word)) return word;
-    return word.replace(/w/g, 'v').replace(/([aeiou])\1+/g, '$1');
+    return word
+      .replace(/w/g, 'v')
+      .replace(/([bdgjkpts])h/g, '$1')
+      .replace(/([aeiou])\1+/g, '$1');
   }
 
   function tokenize(text) {
