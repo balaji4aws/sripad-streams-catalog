@@ -75,10 +75,6 @@ not always consistent. The rule followed here is simple: **never guess.**
   assumed" — an educated guess, clearly marked as one.
 - One video doesn't belong to any series and sits on its own.
 
-## Author and licence
-
 Built by **Balaji Venkatesh** (balaji4aws@gmail.com), and free to use under the
-[MIT licence](LICENSE).
-
-The classes themselves belong to the Sripad K channel. This is an independent, unofficial index,
-made with appreciation for the teaching it points to.
+[MIT licence](LICENSE). The classes themselves belong to the Sripad K channel — this is an
+independent, unofficial index, made with appreciation for the teaching it points to.
