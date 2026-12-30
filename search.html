@@ -657,6 +657,37 @@
       .note { background: #241f16; }
       .progress-bar > span { background: #5bbf61; }
     }
+
+    /* Design pass: the per-series utility controls (Reset, catch-up, jump,
+       hide, play-all, copy-all) had accreted into several heavy, equal-weight
+       rows that buried the actual video list. Quiet them to a recessive ghost
+       style and compress the spacing into one tight band, so the content — the
+       progress line, the next-up link and the table — leads. Appearance only;
+       nothing is removed. Placed last so it wins over the rules above. */
+    .watch-progress { margin: 6px 0 2px; gap: 4px 10px; }
+    .series-controls { margin: 2px 0; }
+    .copy-all { margin: 2px 0 10px; }
+    .catch-up { gap: 6px; margin: 0; }
+    .copy-all-btn, a.play-all-btn, .series-jump, .series-hide, .watch-reset {
+      font-size: 12px;
+      padding: 3px 9px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+    }
+    .copy-all-btn:hover, a.play-all-btn:hover,
+    .series-jump:hover, .series-hide:hover, .watch-reset:hover {
+      background: transparent;
+      border-color: var(--link);
+      color: var(--link);
+    }
+    .catch-up-select { background: transparent; }
+    @media (max-width: 480px) {
+      .copy-all-btn, a.play-all-btn, .series-jump, .series-hide, .watch-reset {
+        min-height: 44px;
+        padding: 10px 12px;
+      }
+    }
   </style>
 </head>
 
