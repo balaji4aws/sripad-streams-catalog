@@ -59,6 +59,10 @@ limitations are in section 6.
 - Type-to-search with AND semantics: each extra word narrows the results rather than widening them.
 - Browse by topic: one button per series, each showing its video count; clicking one loads it into
   the search box.
+- Type-ahead autocomplete: as you type, a dropdown offers the series whose name matches (same
+  folding as the matcher, so "ragav" completes "SriRaghavendra Swami"), prefix matches first, each
+  with its video count. Mouse or keyboard (↑/↓, Enter, Escape) selects; it overlays the live
+  results without replacing them, and stays closed for a name that matches nothing.
 - Typo-tolerant: a misspelling still finds the series, via a length-aware Levenshtein fuzzy fallback
   ("bhagwat saroddara" → Bhagavata Saroddhara).
 - Accent-folding: an academic transliteration ("rāghavendra", "Śrīpāda") folds to the plain-ASCII

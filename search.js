@@ -331,6 +331,52 @@
     return picked;
   }
 
+  // Most type-ahead completions shown under the search box at once.
+  const COMPLETION_LIMIT = 8;
+
+  /**
+   * Type-ahead completions for the search box: the series (categories) whose
+   * NAME matches what has been typed so far, closest first.
+   *
+   * Scoped to the category name only - the same set the topic buttons offer -
+   * not to every title word, so typing "day" or "2023" (which appear in
+   * hundreds of titles) does not list every series. The query and each name
+   * are folded through the same tokenize()/canon() the matcher uses (w/v,
+   * aspirates, doubled vowels, Latin diacritics), so "ragav" completes
+   * "SriRaghavendra Swami" and "pooja" completes "Deva Pooja (NKHK)". Every
+   * typed word must appear in the folded name; a name whose first word the
+   * query begins ("starts with") ranks above a mid-word match, and within a
+   * rank the more-watched series comes first.
+   *
+   * Returns an array of { category, count } - count being the videos across
+   * all of that category's languages, summed exactly as topicTotals() does -
+   * capped at `limit` (default COMPLETION_LIMIT). A blank query returns [].
+   */
+  function suggestCompletions(groups, query, limit) {
+    const words = tokenize(query);
+    if (words.length === 0) return [];
+    const cap = limit || COMPLETION_LIMIT;
+    const scored = [];
+    topicTotals(groups).forEach(function (entry) {
+      const nameWords = tokenize(entry.category);
+      const nameText = nameWords.join(' ');
+      const allPresent = words.every(function (word) {
+        return nameText.indexOf(word) !== -1;
+      });
+      if (!allPresent) return;
+      // Rank 2 = the name's first word begins with the query's first word (a
+      // real prefix, e.g. "sand" -> "Sandhya ..."); rank 1 = any other match.
+      const prefix = nameWords.length > 0 && nameWords[0].indexOf(words[0]) === 0;
+      scored.push({ category: entry.category, count: entry.count, rank: prefix ? 2 : 1 });
+    });
+    scored.sort(function (a, b) {
+      return (b.rank - a.rank) || (b.count - a.count) || a.category.localeCompare(b.category);
+    });
+    return scored.slice(0, cap).map(function (s) {
+      return { category: s.category, count: s.count };
+    });
+  }
+
   /**
    * Every video URL in a series, in watch order, as one newline-separated
    * string ready to paste into a text file, a browser, or a playlist builder.
@@ -383,6 +429,8 @@
     fuzzySubstringDistance: fuzzySubstringDistance,
     suggestGroups: suggestGroups,
     seriesLinksText: seriesLinksText,
+    COMPLETION_LIMIT: COMPLETION_LIMIT,
+    suggestCompletions: suggestCompletions,
     topicTotals: topicTotals
   };
 });

@@ -18,7 +18,7 @@ import test from 'node:test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
+const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
   require(join(repoRoot, 'search.js'));
 
 /** A minimal sequence, so each test only states what it cares about. */
@@ -410,6 +410,61 @@ test('seriesLinksText is empty (not a crash) for a group with no videos', () => 
   assert.equal(seriesLinksText({ count: 0, videos: [] }), '');
 });
 
+// --- type-ahead completions (suggestCompletions) ----------------------------
+
+test('suggestCompletions returns empty for a blank query', () => {
+  const groups = [sequence('A', 'Alpha', ['a'])];
+  assert.deepEqual(suggestCompletions(groups, ''), []);
+  assert.deepEqual(suggestCompletions(groups, '   '), []);
+});
+
+test('suggestCompletions completes a series name by prefix', () => {
+  const groups = [
+    sequence('K', 'Manimanjari', ['manimanjari'], 5),
+    sequence('R', 'SriRaghavendra Swami', ['raghavendra'], 2)
+  ];
+  assert.deepEqual(suggestCompletions(groups, 'mani'), [{ category: 'Manimanjari', count: 5 }]);
+});
+
+test('suggestCompletions folds transliteration and diacritics like the matcher', () => {
+  const groups = [sequence('R', 'SriRaghavendra Swami', ['raghavendra'], 2)];
+  // gh->g folding: "ragav" sits inside the folded "sriragavendra".
+  assert.deepEqual(suggestCompletions(groups, 'ragav').map((c) => c.category),
+    ['SriRaghavendra Swami']);
+});
+
+test('suggestCompletions sums a category across its language groups', () => {
+  const groups = [
+    sequenceWithViews('EN', 'Satyatma Sandhya', ['satyatma'], 1),
+    sequenceWithViews('KN', 'Satyatma Sandhya', ['satyatma'], 1)
+  ];
+  groups[0].count = 10; groups[1].count = 29;
+  assert.deepEqual(suggestCompletions(groups, 'satya'), [{ category: 'Satyatma Sandhya', count: 39 }]);
+});
+
+test('suggestCompletions ranks a prefix match above a mid-word match', () => {
+  const groups = [
+    sequence('A', 'Vighnesha Sandhi', ['x'], 15),      // "sand" is mid-word here
+    sequence('B', 'Sandhyavandana Online', ['y'], 13)  // ...and a prefix here
+  ];
+  // The prefix match comes first even though it has fewer videos.
+  assert.deepEqual(suggestCompletions(groups, 'sand').map((c) => c.category),
+    ['Sandhyavandana Online', 'Vighnesha Sandhi']);
+});
+
+test('suggestCompletions requires every typed word to be present', () => {
+  const groups = [sequence('A', 'Deva Pooja', ['x'], 3)];
+  assert.deepEqual(suggestCompletions(groups, 'deva pooja').map((c) => c.category), ['Deva Pooja']);
+  assert.deepEqual(suggestCompletions(groups, 'deva krishna'), []);
+});
+
+test('suggestCompletions honours the limit', () => {
+  const groups = [];
+  for (let i = 0; i < 12; i += 1) groups.push(sequence('L' + i, 'Series ' + i, ['x'], i + 1));
+  assert.equal(suggestCompletions(groups, 'series').length, 8); // default COMPLETION_LIMIT
+  assert.equal(suggestCompletions(groups, 'series', 3).length, 3);
+});
+
 // --- against the committed catalog ------------------------------------------
 
 const sequencesPath = join(repoRoot, 'output', 'sequences.json');
@@ -625,6 +680,21 @@ test('real searches over the committed catalog', { skip: !existsSync(sequencesPa
     assert.deepEqual(suggestGroups(groups, 'asdfghjk'), []);
     // The hint offers at most three distinct categories.
     assert.ok(suggestGroups(groups, 'sandyavandna').length <= 3);
+  });
+
+  await t.test('type-ahead completes real series names as you type', () => {
+    assert.deepEqual(suggestCompletions(groups, 'ragav').map((c) => c.category),
+      ['SriRaghavendra Swami']);
+    assert.deepEqual(suggestCompletions(groups, 'bhag').map((c) => c.category),
+      ['Bhagavata Saroddhara']);
+    // "pooja" folds its doubled vowel to match "Deva Pooja (NKHK)".
+    assert.ok(suggestCompletions(groups, 'pooja').some((c) => /Deva Pooja/.test(c.category)));
+    // Every "sand" completion really contains that folded fragment in its name.
+    const sand = suggestCompletions(groups, 'sand');
+    assert.ok(sand.length > 0 && sand.length <= 8);
+    assert.ok(sand.every((c) => tokenize(c.category).join(' ').indexOf('sand') !== -1));
+    // Nonsense completes to nothing.
+    assert.deepEqual(suggestCompletions(groups, 'zzzzz'), []);
   });
 
   await t.test('"copy all links" yields one real YouTube URL per video, in order', () => {

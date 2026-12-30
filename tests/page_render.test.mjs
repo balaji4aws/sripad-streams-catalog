@@ -65,12 +65,40 @@ class StubElement {
     return Object.hasOwn(this.attributes, name) ? this.attributes[name] : null;
   }
 
+  removeAttribute(name) {
+    delete this.attributes[name];
+  }
+
+  // Minimal classList, enough for the autocomplete's highlight toggling.
+  get classList() {
+    const element = this;
+    return {
+      toggle(name, force) {
+        const classes = element.className.split(/\s+/).filter(Boolean);
+        const has = classes.includes(name);
+        const add = force === undefined ? !has : force;
+        if (add && !has) classes.push(name);
+        if (!add && has) classes.splice(classes.indexOf(name), 1);
+        element.className = classes.join(' ');
+        return add;
+      },
+      contains(name) {
+        return element.className.split(/\s+/).filter(Boolean).includes(name);
+      }
+    };
+  }
+
+  // The real element scrolls a highlighted option into view; nothing to do in
+  // a headless stub, but the method must exist so the call does not throw.
+  scrollIntoView() {}
+
   addEventListener(type, handler) {
     (this.listeners[type] ||= []).push(handler);
   }
 
-  dispatch(type) {
-    (this.listeners[type] || []).forEach((handler) => handler({ type }));
+  dispatch(type, extra = {}) {
+    const event = { type, preventDefault() {}, ...extra };
+    (this.listeners[type] || []).forEach((handler) => handler(event));
   }
 
   focus() {
@@ -122,10 +150,12 @@ function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow 
     topics: new StubElement('div'),
     freshness: new StubElement('p'),
     'copy-link': new StubElement('button'),
-    'copy-link-status': new StubElement('div')
+    'copy-link-status': new StubElement('div'),
+    'q-listbox': new StubElement('ul')
   };
   elements.q.value = initialQuery;
   elements['copy-link'].hidden = true;
+  elements['q-listbox'].hidden = true;
 
   const document = {
     getElementById: (id) => {
@@ -640,4 +670,96 @@ test('date and duration cells carry a data-label for the narrow stacked-table CS
   assert.equal(dateCell.getAttribute('data-label'), 'Date');
   assert.equal(durCell.getAttribute('data-label'), 'Min');
   assert.equal(viewsCell.getAttribute('data-label'), 'Views');
+});
+
+// --- type-ahead autocomplete -----------------------------------------------
+
+test('typing opens the autocomplete listbox with matching series', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+
+  page.elements.q.value = 'satya';
+  page.elements.q.dispatch('input');
+
+  const listbox = page.elements['q-listbox'];
+  assert.equal(listbox.hidden, false, 'listbox opens while typing');
+  assert.equal(page.elements.q.getAttribute('aria-expanded'), 'true');
+  const options = listbox.children;
+  assert.equal(options.length, 1);
+  assert.equal(options[0].getAttribute('role'), 'option');
+  assert.match(options[0].textContent, /Satyatma Sandhya/);
+  // Count sums the Kannada (2) + English (1) tracks.
+  assert.match(options[0].textContent, /3 videos/);
+});
+
+test('autocomplete stays closed for a query that matches no series name', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+
+  page.elements.q.value = 'zzzzz';
+  page.elements.q.dispatch('input');
+
+  assert.equal(page.elements['q-listbox'].hidden, true);
+  assert.equal(page.elements.q.getAttribute('aria-expanded'), 'false');
+});
+
+test('choosing an autocomplete option fills the box, searches, and closes the list', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+
+  page.elements.q.value = 'mani';
+  page.elements.q.dispatch('input');
+  const option = page.elements['q-listbox'].children[0];
+  assert.match(option.textContent, /Manimanjari/);
+
+  // mousedown is what selects (it fires before the input would blur).
+  option.dispatch('mousedown');
+
+  assert.equal(page.elements.q.value, 'Manimanjari (Kannada)');
+  assert.ok(page.elements.q.focused);
+  assert.equal(page.elements['q-listbox'].hidden, true, 'list closes after a choice');
+  assert.match(page.elements.status.textContent, /1 sequence\(s\) found, 3 video\(s\) total/);
+  assert.equal(page.elements.results.children.length, 1);
+});
+
+test('ArrowDown highlights an option and sets aria-activedescendant', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+
+  page.elements.q.value = 's'; // matches both Satyatma Sandhya and Manimanjari? only names with "s"
+  page.elements.q.dispatch('input');
+  const listbox = page.elements['q-listbox'];
+  assert.ok(listbox.children.length >= 1);
+
+  page.elements.q.dispatch('keydown', { key: 'ArrowDown' });
+  assert.ok(listbox.children[0].classList.contains('active'), 'first option is highlighted');
+  assert.equal(listbox.children[0].getAttribute('aria-selected'), 'true');
+  assert.equal(page.elements.q.getAttribute('aria-activedescendant'), listbox.children[0].id);
+});
+
+test('Enter on a highlighted option selects it', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+
+  page.elements.q.value = 'mani';
+  page.elements.q.dispatch('input');
+  page.elements.q.dispatch('keydown', { key: 'ArrowDown' });
+  page.elements.q.dispatch('keydown', { key: 'Enter' });
+
+  assert.equal(page.elements.q.value, 'Manimanjari (Kannada)');
+  assert.equal(page.elements['q-listbox'].hidden, true);
+});
+
+test('Escape closes the listbox without changing the query', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+
+  page.elements.q.value = 'satya';
+  page.elements.q.dispatch('input');
+  assert.equal(page.elements['q-listbox'].hidden, false);
+
+  page.elements.q.dispatch('keydown', { key: 'Escape' });
+  assert.equal(page.elements['q-listbox'].hidden, true);
+  assert.equal(page.elements.q.value, 'satya', 'Escape leaves what was typed');
+  assert.equal(page.elements.q.getAttribute('aria-expanded'), 'false');
 });

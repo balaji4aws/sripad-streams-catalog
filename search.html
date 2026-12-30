@@ -58,6 +58,51 @@
       border-radius: 6px;
     }
 
+    /* The type-ahead combobox: the list is absolutely positioned under the
+       input, so it overlays the results rather than pushing them down. The
+       wrapper is the positioning context. */
+    .combobox {
+      position: relative;
+    }
+    #q-listbox {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 2px);
+      z-index: 20;
+      margin: 0;
+      padding: 4px 0;
+      list-style: none;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    #q-listbox[hidden] {
+      display: none;
+    }
+    .combobox-option {
+      padding: 8px 12px;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    /* Hover and keyboard-active share one highlight so mouse and keyboard
+       selection look the same. */
+    .combobox-option:hover,
+    .combobox-option.active {
+      background: #eaf1fb;
+    }
+    .combobox-option .n {
+      color: var(--ink-subtle);
+      flex: none;
+    }
+
     #status {
       margin: 10px 0;
       color: var(--ink-muted);
@@ -364,8 +409,12 @@
   </noscript>
 
   <label for="q">Search the catalog</label>
-  <input id="q" type="search" placeholder="e.g. sandhyavandana kannada" autocomplete="off"
-    aria-describedby="status" autofocus />
+  <div id="q-combobox" class="combobox">
+    <input id="q" type="search" placeholder="e.g. sandhyavandana kannada" autocomplete="off"
+      aria-describedby="status" autofocus
+      role="combobox" aria-expanded="false" aria-controls="q-listbox" aria-autocomplete="list" />
+    <ul id="q-listbox" role="listbox" aria-label="Matching series" hidden></ul>
+  </div>
   <div id="status" role="status" aria-live="polite">Loading the catalog…</div>
 
   <button id="copy-link" type="button" class="topic-box" hidden>Copy link to this search</button>
@@ -401,6 +450,7 @@
       const freshnessEl = document.getElementById('freshness');
       const copyLinkEl = document.getElementById('copy-link');
       const copyLinkStatusEl = document.getElementById('copy-link-status');
+      const listboxEl = document.getElementById('q-listbox');
 
       // A shareable link: search.html?q=<term> pre-fills the search box with
       // that term, so opening a shared link shows the same results
@@ -756,7 +806,115 @@
         });
       });
 
-      qEl.addEventListener('input', function () { render(qEl.value); });
+      // --- Type-ahead autocomplete ------------------------------------------
+      // A combobox over the search box: as the user types, it offers the
+      // series whose NAME matches (suggestCompletions in search.js), so a
+      // half-typed name can be completed in one click or keypress. It overlays
+      // the live results rather than replacing them - the results keep
+      // updating underneath. Opens only on typing or ArrowDown, never on load
+      // or refocus, so a shared ?q= link does not pop a dropdown unasked.
+      let completions = [];
+      let activeIndex = -1; // -1 = nothing highlighted
+
+      function closeListbox() {
+        listboxEl.hidden = true;
+        listboxEl.replaceChildren();
+        completions = [];
+        activeIndex = -1;
+        qEl.setAttribute('aria-expanded', 'false');
+        qEl.removeAttribute('aria-activedescendant');
+      }
+
+      function highlight(index) {
+        const options = listboxEl.children;
+        for (let i = 0; i < options.length; i += 1) {
+          const isActive = i === index;
+          options[i].classList.toggle('active', isActive);
+          options[i].setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+        activeIndex = index;
+        if (index >= 0 && options[index]) {
+          qEl.setAttribute('aria-activedescendant', options[index].id);
+          options[index].scrollIntoView({ block: 'nearest' });
+        } else {
+          qEl.removeAttribute('aria-activedescendant');
+        }
+      }
+
+      function chooseCompletion(category) {
+        qEl.value = category;
+        closeListbox();
+        qEl.focus();
+        render(category);
+      }
+
+      function updateAutocomplete() {
+        completions = catalogSearch.suggestCompletions(groups, qEl.value);
+        if (completions.length === 0) {
+          closeListbox();
+          return;
+        }
+        listboxEl.replaceChildren();
+        completions.forEach(function (item, index) {
+          const option = document.createElement('li');
+          option.className = 'combobox-option';
+          option.id = 'q-opt-' + index;
+          option.setAttribute('role', 'option');
+          option.setAttribute('aria-selected', 'false');
+
+          const name = document.createElement('span');
+          name.textContent = item.category;
+          option.appendChild(name);
+
+          const count = document.createElement('span');
+          count.className = 'n';
+          count.textContent = item.count + (item.count === 1 ? ' video' : ' videos');
+          option.appendChild(count);
+
+          // mousedown, not click: it fires before the input's blur, so the
+          // selection lands instead of the blur closing the list first.
+          // preventDefault keeps focus in the input.
+          option.addEventListener('mousedown', function (event) {
+            event.preventDefault();
+            chooseCompletion(item.category);
+          });
+          listboxEl.appendChild(option);
+        });
+        listboxEl.hidden = false;
+        qEl.setAttribute('aria-expanded', 'true');
+        activeIndex = -1;
+      }
+
+      qEl.addEventListener('input', function () {
+        render(qEl.value);
+        updateAutocomplete();
+      });
+
+      qEl.addEventListener('keydown', function (event) {
+        const open = !listboxEl.hidden;
+        if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          if (!open) { updateAutocomplete(); if (listboxEl.hidden) return; }
+          highlight((activeIndex + 1) % completions.length);
+        } else if (event.key === 'ArrowUp') {
+          if (!open) return;
+          event.preventDefault();
+          highlight((activeIndex - 1 + completions.length) % completions.length);
+        } else if (event.key === 'Enter') {
+          if (open && activeIndex >= 0) {
+            event.preventDefault();
+            chooseCompletion(completions[activeIndex].category);
+          }
+        } else if (event.key === 'Escape') {
+          if (open) { event.preventDefault(); closeListbox(); }
+        }
+      });
+
+      // Close when focus leaves the box. The delay lets a mousedown on an
+      // option run first (belt-and-braces alongside preventDefault above).
+      qEl.addEventListener('blur', function () {
+        setTimeout(closeListbox, 150);
+      });
 
       fetch(SEQUENCES_URL)
         .then(function (response) {
