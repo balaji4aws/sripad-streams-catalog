@@ -7,8 +7,8 @@
     "video_id": "ltwtYP6yVqo",
     "url": "https://www.youtube.com/watch?v=ltwtYP6yVqo",
     "duration_min": 24.1,
-    "view_count": 160,
-    "is_new": true,
+    "view_count": 161,
+    "is_new": false,
     "source": "streams",
     "source_position": 1
   },
@@ -21,7 +21,7 @@
     "url": "https://www.youtube.com/watch?v=u7yxIhDviqc",
     "duration_min": 36.0,
     "view_count": 158,
-    "is_new": true,
+    "is_new": false,
     "source": "streams",
     "source_position": 2
   },
@@ -34,7 +34,7 @@
     "url": "https://www.youtube.com/watch?v=wvE5bAvtCtw",
     "duration_min": 30.9,
     "view_count": 171,
-    "is_new": true,
+    "is_new": false,
     "source": "streams",
     "source_position": 3
   },
@@ -46,8 +46,8 @@
     "video_id": "st2obJPmyTs",
     "url": "https://www.youtube.com/watch?v=st2obJPmyTs",
     "duration_min": 33.0,
-    "view_count": 106,
-    "is_new": true,
+    "view_count": 107,
+    "is_new": false,
     "source": "streams",
     "source_position": 4
   },
@@ -60,7 +60,7 @@
     "url": "https://www.youtube.com/watch?v=8oXIzXA8lj0",
     "duration_min": 35.7,
     "view_count": 114,
-    "is_new": true,
+    "is_new": false,
     "source": "streams",
     "source_position": 5
   },
@@ -73,7 +73,7 @@
     "url": "https://www.youtube.com/watch?v=vpi3ZbUoNJ4",
     "duration_min": 45.3,
     "view_count": 85,
-    "is_new": true,
+    "is_new": false,
     "source": "streams",
     "source_position": 6
   },
@@ -163,7 +163,7 @@
     "video_id": "bhiL7uQp6y8",
     "url": "https://www.youtube.com/watch?v=bhiL7uQp6y8",
     "duration_min": 85.3,
-    "view_count": 592,
+    "view_count": 593,
     "is_new": false,
     "source": "streams",
     "source_position": 11
@@ -358,7 +358,7 @@
     "video_id": "AHi1jQ4H6DM",
     "url": "https://www.youtube.com/watch?v=AHi1jQ4H6DM",
     "duration_min": 107.2,
-    "view_count": 727,
+    "view_count": 728,
     "is_new": false,
     "source": "streams",
     "source_position": 23
@@ -527,7 +527,7 @@
     "video_id": "mh9ksJ1Lzog",
     "url": "https://www.youtube.com/watch?v=mh9ksJ1Lzog",
     "duration_min": 91.7,
-    "view_count": 2800,
+    "view_count": 2900,
     "is_new": false,
     "source": "streams",
     "source_position": 35

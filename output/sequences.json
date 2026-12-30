@@ -6,9 +6,9 @@
       "streams": 379,
       "videos": 133
     },
-    "scanned_on": "2026-12-29",
+    "scanned_on": "2026-12-30",
     "refresh_interval_days": 31,
-    "next_scan_due": "2027-01-29",
+    "next_scan_due": "2027-01-30",
     "video_count": 512,
     "category_count": 41,
     "newest_video_date": "2026-12-25",
@@ -1626,7 +1626,7 @@
       "language_assumed": false,
       "label": "Sumadhwavijaya (Marathi)",
       "count": 111,
-      "total_views": 11580,
+      "total_views": 11582,
       "assumed_count": 0,
       "notes": [],
       "search_words": [
@@ -2891,7 +2891,7 @@
           "url": "https://www.youtube.com/watch?v=vpi3ZbUoNJ4",
           "duration_min": 45.3,
           "view_count": 85,
-          "is_new": true
+          "is_new": false
         },
         {
           "seq": 107,
@@ -2902,7 +2902,7 @@
           "url": "https://www.youtube.com/watch?v=8oXIzXA8lj0",
           "duration_min": 35.7,
           "view_count": 114,
-          "is_new": true
+          "is_new": false
         },
         {
           "seq": 108,
@@ -2912,8 +2912,8 @@
           "video_id": "st2obJPmyTs",
           "url": "https://www.youtube.com/watch?v=st2obJPmyTs",
           "duration_min": 33.0,
-          "view_count": 106,
-          "is_new": true
+          "view_count": 107,
+          "is_new": false
         },
         {
           "seq": 109,
@@ -2924,7 +2924,7 @@
           "url": "https://www.youtube.com/watch?v=wvE5bAvtCtw",
           "duration_min": 30.9,
           "view_count": 171,
-          "is_new": true
+          "is_new": false
         },
         {
           "seq": 110,
@@ -2935,7 +2935,7 @@
           "url": "https://www.youtube.com/watch?v=u7yxIhDviqc",
           "duration_min": 36.0,
           "view_count": 158,
-          "is_new": true
+          "is_new": false
         },
         {
           "seq": 111,
@@ -2945,8 +2945,8 @@
           "video_id": "ltwtYP6yVqo",
           "url": "https://www.youtube.com/watch?v=ltwtYP6yVqo",
           "duration_min": 24.1,
-          "view_count": 160,
-          "is_new": true
+          "view_count": 161,
+          "is_new": false
         }
       ]
     },
@@ -4077,7 +4077,7 @@
       "language_assumed": true,
       "label": "Sandhya Shala (Onboarding/Classes) (Kannada, assumed)",
       "count": 16,
-      "total_views": 32600,
+      "total_views": 32702,
       "assumed_count": 16,
       "notes": [],
       "search_words": [
@@ -4238,7 +4238,7 @@
           "video_id": "mh9ksJ1Lzog",
           "url": "https://www.youtube.com/watch?v=mh9ksJ1Lzog",
           "duration_min": 91.7,
-          "view_count": 2800,
+          "view_count": 2900,
           "is_new": false
         },
         {
@@ -4271,7 +4271,7 @@
           "video_id": "AHi1jQ4H6DM",
           "url": "https://www.youtube.com/watch?v=AHi1jQ4H6DM",
           "duration_min": 107.2,
-          "view_count": 727,
+          "view_count": 728,
           "is_new": false
         },
         {
@@ -4304,7 +4304,7 @@
           "video_id": "bhiL7uQp6y8",
           "url": "https://www.youtube.com/watch?v=bhiL7uQp6y8",
           "duration_min": 85.3,
-          "view_count": 592,
+          "view_count": 593,
           "is_new": false
         }
       ]

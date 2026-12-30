@@ -2,7 +2,7 @@
 
 Auto-generated from the channel's /streams and /videos tabs (**Sripad K**).
 Total videos: **512** across **41** categories.
-Channel last scanned **2026-12-29**; next scan due 2027-01-29.
+Channel last scanned **2026-12-30**; next scan due 2027-01-30.
 
 Categorization is by title-keyword matching (see `src/categorize.py`) — it groups
 recurring series by name rather than by manually reviewing each video. A
@@ -186,10 +186,10 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 
 | Date | Title | Duration | Views | Link |
 |---|---|---|---|---|
-| 2026-12-25 | Sumadhwavijaya - Parayana -Marathi -25th Dec2026 | 24.1m | 160 | [watch](https://www.youtube.com/watch?v=ltwtYP6yVqo) |
+| 2026-12-25 | Sumadhwavijaya - Parayana -Marathi -25th Dec2026 | 24.1m | 161 | [watch](https://www.youtube.com/watch?v=ltwtYP6yVqo) |
 | 2026-12-19 | Sumadhwavijaya -Marathi grp- Parayana 19th Dec 2026 | 36.0m | 158 | [watch](https://www.youtube.com/watch?v=u7yxIhDviqc) |
 | 2026-12-17 | Sumadhwavijaya Marathi - Parayana - 17th Dec 2026 | 30.9m | 171 | [watch](https://www.youtube.com/watch?v=wvE5bAvtCtw) |
-| 2026-12-15 | Sumadhwavijaya Marathi 15th Dec 2026 | 33.0m | 106 | [watch](https://www.youtube.com/watch?v=st2obJPmyTs) |
+| 2026-12-15 | Sumadhwavijaya Marathi 15th Dec 2026 | 33.0m | 107 | [watch](https://www.youtube.com/watch?v=st2obJPmyTs) |
 | 2026-12-11 | Sumadhwavijaya Marathi 11th Dec 2026 | 35.7m | 114 | [watch](https://www.youtube.com/watch?v=8oXIzXA8lj0) |
 | 2026-12-03 | Sumadhwavijaya Marathi 3rd Dec 2026 | 45.3m | 85 | [watch](https://www.youtube.com/watch?v=vpi3ZbUoNJ4) |
 | 2026-11-24 | Sumadhwavijaya Marathi 24th Nov 2026 -7th Sarga mangala. | 58.9m | 163 | [watch](https://www.youtube.com/watch?v=h-60MYH48ec) |
@@ -419,13 +419,13 @@ for exactly how dates are resolved, including the year-carry-backward logic.
 
 | Date | Title | Duration | Views | Link |
 |---|---|---|---|---|
-| 2026-11-14 | Sandhya Shala Exam Prep 14th Nov2026 | 85.3m | 592 | [watch](https://www.youtube.com/watch?v=bhiL7uQp6y8) |
+| 2026-11-14 | Sandhya Shala Exam Prep 14th Nov2026 | 85.3m | 593 | [watch](https://www.youtube.com/watch?v=bhiL7uQp6y8) |
 | 2026-11-01 | Sandhya Shala Sayam Sandhya Practicals 1st Nov 2026 | 113.8m | 1700 | [watch](https://www.youtube.com/watch?v=BmO8V-AR59Y) |
 | 2026-10-24 | SandhyaShala 24th Oct 2026 | 86.4m | 723 | [watch](https://www.youtube.com/watch?v=lJw0pBVI7bM) |
-| 2026-10-10 | Sandhya Shala Class 6 - 10Oct 2026 | 107.2m | 727 | [watch](https://www.youtube.com/watch?v=AHi1jQ4H6DM) |
+| 2026-10-10 | Sandhya Shala Class 6 - 10Oct 2026 | 107.2m | 728 | [watch](https://www.youtube.com/watch?v=AHi1jQ4H6DM) |
 | 2026-10-03 | SandhyaShala Class 5 / 3rd Oct 2026 | 104.1m | 752 | [watch](https://www.youtube.com/watch?v=QBGIIcs1fZ8) |
 | 2026-09-26 | SandhyaShala Class 4 26th Sep 2026 | 103.2m | 5200 | [watch](https://www.youtube.com/watch?v=3fiARgK7kTY) |
-| 2026-09-12 | Sandhya Shala Class4 12th Sep2026 | 91.7m | 2800 | [watch](https://www.youtube.com/watch?v=mh9ksJ1Lzog) |
+| 2026-09-12 | Sandhya Shala Class4 12th Sep2026 | 91.7m | 2900 | [watch](https://www.youtube.com/watch?v=mh9ksJ1Lzog) |
 | 2026-09-06 | Sandhya Shala Class3(slot2) 6th Sep2026 | 100.6m | 1600 | [watch](https://www.youtube.com/watch?v=6810aNatEy0) |
 | 2026-09-05 | Sandhya Shala Class 3 (slot1) 5th Sep2026 | 97.3m | 2600 | [watch](https://www.youtube.com/watch?v=dhK4_Svjy0U) |
 | 2026-08-28 | Sandhya Shala Class 2 ( Repeat)- 28th Aug 2026 | 100.7m | 1600 | [watch](https://www.youtube.com/watch?v=zbOVSea4q8M) |
