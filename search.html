@@ -5,16 +5,37 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sripad K — Sequenced Video Search</title>
-  <!-- An empty data URI. Without it the browser requests /favicon.ico, gets a
-       404 from whatever static server is in front of this folder, and logs a
-       console error on every page load. -->
-  <link rel="icon" href="data:," />
+  <meta name="description" content="Every recording on the Sripad K YouTube channel, grouped into watch-in-order sequences rather than a flat list — search, filter, track what you've watched, and resume where you left off." />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- A real favicon: a saffron tile with the Om glyph (matching the app
+       icon), inline as SVG so there is no extra request and no /favicon.ico
+       404. -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23D4760A'/><text x='16' y='24' font-size='20' text-anchor='middle' fill='%23fff' font-family='sans-serif'>%E0%A5%90</text></svg>" />
+
   <!-- Installable, offline-capable (PWA). The manifest makes "Add to Home
        Screen"/"Install" work; the service worker caches the app shell so the
        catalogue, search and watch-progress work with no network. -->
   <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" content="#D4760A" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="theme-color" content="#D4760A" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)" />
+
+  <!-- Rich link previews when shared (WhatsApp, Telegram, social). Absolute
+       URLs point at the current GitHub Pages home; update them if the page
+       moves (e.g. to madhwa16.com). -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sripad K — Sequenced Video Search" />
+  <meta property="og:title" content="Sripad K — Sequenced Video Search" />
+  <meta property="og:description" content="Every recording on the Sripad K channel, grouped into watch-in-order sequences. Search, track your progress, and resume where you left off." />
+  <meta property="og:url" content="https://balaji4aws.github.io/sripad-streams-catalog/search.html" />
+  <meta property="og:image" content="https://balaji4aws.github.io/sripad-streams-catalog/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sripad K — Sequenced Video Search" />
+  <meta name="twitter:description" content="Every recording on the Sripad K channel in watch-in-order sequences — search, track progress, resume." />
+  <meta name="twitter:image" content="https://balaji4aws.github.io/sripad-streams-catalog/og-image.png" />
   <style>
     :root {
       /* Greys chosen to keep small text at or above the WCAG AA 4.5:1
@@ -599,6 +620,42 @@
         content: attr(data-label) ': ';
         color: var(--ink-subtle);
       }
+    }
+
+    /* Dark mode: follow the OS/browser preference. Most colours are CSS
+       variables, so overriding :root recolours text, borders and links; the
+       few hardcoded surfaces (buttons, highlights, row tints) are overridden
+       by selector. Placed last so it wins over the light rules above when the
+       preference is dark. Greys keep small text readable on the dark page. */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #e9e4dc;
+        --ink-muted: #b6afa4;
+        --ink-subtle: #a49d91;
+        --line: #4a443c;
+        --line-soft: #37322b;
+        --link: #7cb0f2;
+        --focus: #7cb0f2;
+      }
+      body { background: #17130f; }
+      #q, #q-listbox, .filter-select, .catch-up-select {
+        background: #221c16;
+        color: var(--ink);
+        border-color: #5a5248;
+      }
+      #q::placeholder { color: var(--ink-subtle); }
+      .topic-box, .copy-all-btn, .series-jump, .series-hide, .watch-reset {
+        background: #262019;
+        border-color: #5a5248;
+      }
+      .topic-box:hover, .copy-all-btn:hover,
+      .combobox-option:hover, .combobox-option.active { background: #2b384a; }
+      mark.match, tbody tr.flash { background: #5e4a16; }
+      tbody tr.watched { background: #1b241b; }
+      tbody tr.watched a.watch { color: #9cbf9c; }
+      .suggest-link:hover { color: var(--link); }
+      .note { background: #241f16; }
+      .progress-bar > span { background: #5bbf61; }
     }
   </style>
 </head>

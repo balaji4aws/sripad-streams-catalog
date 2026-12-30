@@ -135,6 +135,11 @@ limitations are in section 6.
 
 **Installable / offline**
 
+- Shareable previews and appearance: Open Graph + Twitter Card tags and a 1200×630 `og-image.png`
+  give a rich card when the link is shared (WhatsApp, Telegram, social) — the absolute URLs point at
+  the current GitHub Pages home and need updating if the page moves. A saffron ॐ favicon (inline
+  SVG, matching the app icon), and the page follows the OS light/dark preference (`color-scheme` +
+  a dark palette via a `prefers-color-scheme` media block).
 - The page is a small PWA: a web manifest makes it installable ("Add to Home Screen" / "Install"),
   and a service worker caches the app shell and catalogue so browsing, search and watch-progress
   work with no network (YouTube playback still needs one). The worker is network-first, so an update
