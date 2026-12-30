@@ -2,7 +2,7 @@
 
 Auto-generated from the channel's /streams and /videos tabs (**Sripad K**).
 Total videos: **512** across **41** categories.
-Channel last scanned **2026-12-29**; next scan due 2027-01-12.
+Channel last scanned **2026-12-29**; next scan due 2027-01-29.
 
 Categorization is by title-keyword matching (see `src/categorize.py`) — it groups
 recurring series by name rather than by manually reviewing each video. A

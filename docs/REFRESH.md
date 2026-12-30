@@ -1,10 +1,30 @@
 # Refreshing the catalogue
 
-The channel keeps streaming, so this catalogue goes stale. It is refreshed roughly **every two
-weeks**. The search page shows the last scan date and when the next one is due, and says so plainly
-once a refresh is overdue.
+The channel keeps streaming, so this catalogue goes stale. It is refreshed **monthly**, and that
+refresh is **automated** on the maintainer's Mac (see "Automated refresh" below). The search page
+shows the last scan date and when the next one is due, and says so plainly once a refresh is
+overdue.
 
-This file is the runbook. Work through it in order.
+This file is the runbook for doing it **by hand** — which the automated job also does, minus the
+human review in step 3. Work through it in order.
+
+---
+
+## Automated refresh (the normal path)
+
+A launchd agent (`~/Library/LaunchAgents/com.venky.sripad-refresh.plist`) runs `scripts/refresh.sh`
+once a month (1st, 09:00 local; launchd runs it at the next wake if the Mac was off). The script
+does steps 1, 2 and 4 below unattended: it fetches, rebuilds, **sanity-checks that the list did not
+shrink by more than 10%** (a throttled fetch silently deletes videos — this is the one guard that
+matters), and if the data changed it commits and pushes, which publishes. It logs to
+`~/Library/Logs/sripad-refresh.log`.
+
+What it deliberately does **not** do is step 3's human review — so after a refresh that added
+videos, `make check` will fail on the pinned `BASELINE` count (on purpose), which is your cue to do
+the step-3 checks (new videos categorised right, dates sane) and reconcile the doc counts at your
+leisure. The live data is already fresh; this is a quality pass, not a publish gate. Run
+`scripts/refresh.sh` by hand any time to refresh now, or `launchctl kickstart -k gui/$(id -u)/com.venky.sripad-refresh`
+to fire the scheduled job immediately.
 
 ---
 
@@ -94,7 +114,7 @@ Then look at what actually changed, and check these five things:
       `tests/test_categorize.py` first, then fix it.
 
 - [ ] **Did the scan date update?** `output/catalog_meta.json` should show today-ish in
-      `scanned_on`, and `next_scan_due` two weeks out. If `scanned_on` didn't move, step 1 didn't
+      `scanned_on`, and `next_scan_due` about a month out. If `scanned_on` didn't move, step 1 didn't
       actually re-fetch.
 
       View counts (and the "New" badge) refresh on exactly this same cadence as everything else

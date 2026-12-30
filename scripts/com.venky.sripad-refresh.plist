@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  launchd agent that runs the monthly catalogue refresh.
+
+  Install (per-user; needs the maintainer's own Mac, not a server):
+    cp scripts/com.venky.sripad-refresh.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.venky.sripad-refresh.plist
+
+  Run the scheduled job now, on demand:
+    launchctl kickstart -k gui/$(id -u)/com.venky.sripad-refresh
+
+  Remove:
+    launchctl unload ~/Library/LaunchAgents/com.venky.sripad-refresh.plist
+    rm ~/Library/LaunchAgents/com.venky.sripad-refresh.plist
+
+  Runs on the 1st of each month at 09:00 local; if the Mac was asleep/off then,
+  launchd runs it once at the next wake. Needs Chrome logged into YouTube (the
+  fetch borrows its cookies). Logs to ~/Library/Logs/sripad-refresh.log.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.venky.sripad-refresh</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>/Users/venkyb/Documents/balaji4aws/sripad-streams-catalog/scripts/refresh.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Day</key>
+    <integer>1</integer>
+    <key>Hour</key>
+    <integer>9</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>/Users/venkyb/Library/Logs/sripad-refresh.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/venkyb/Library/Logs/sripad-refresh.err.log</string>
+</dict>
+</plist>

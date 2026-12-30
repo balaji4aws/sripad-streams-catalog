@@ -66,8 +66,10 @@ DEFAULT_SOURCE = "streams"
 
 #: How often the channel is expected to be re-scanned. Used only to work out the
 #: date the next scan is due, which the search page shows so a reader can see how
-#: current the catalog is.
-REFRESH_INTERVAL_DAYS = 14
+#: current the catalog is. Set to a month to match the automated monthly refresh
+#: (scripts/refresh.sh via a launchd agent); the page's "overdue" banner then
+#: warns only if that monthly job has not run (Mac off, cookies expired, etc.).
+REFRESH_INTERVAL_DAYS = 31
 
 # Ordered rules: (category name, substrings to match against a lowercased
 # title). The FIRST matching category wins, so order matters: specific series
