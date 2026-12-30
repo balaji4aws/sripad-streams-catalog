@@ -45,11 +45,21 @@
    * Letters and digits in ANY script, so a Devanagari section name typed or
    * pasted into the search box matches the index. \p{M} keeps combining
    * marks - Devanagari matras and the virama - attached to their syllable,
-   * or a word breaks into fragments. Must stay in step with
-   * normalize_words() in src/build_sequences.py, which builds that index.
+   * or a word breaks into fragments.
+   *
+   * Latin diacritics are folded first (NFD, then drop the combining-marks
+   * range U+0300-U+036F), so an academic transliteration like "rāghavendra"
+   * or "Śrīpāda" matches the plain-ASCII titles. The strip is deliberately
+   * limited to that range: Devanagari combining signs live in U+0900+ and are
+   * left untouched. Must stay in step with normalize_words() in
+   * src/build_sequences.py, which folds the index the same way.
    */
   function tokenize(text) {
-    return String(text).toLowerCase().match(/[\p{L}\p{N}\p{M}]+/gu) || [];
+    return String(text)
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .match(/[\p{L}\p{N}\p{M}]+/gu) || [];
   }
 
   function isNumeric(text) {

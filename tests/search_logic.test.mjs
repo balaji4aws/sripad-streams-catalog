@@ -33,6 +33,16 @@ test('tokenize splits on punctuation and lowercases', () => {
   assert.deepEqual(tokenize('   '), []);
 });
 
+test('tokenize folds Latin diacritics but leaves Devanagari intact', () => {
+  // An academic transliteration should reduce to the plain-ASCII form the
+  // titles use, so "rāghavendra" matches "raghavendra".
+  assert.deepEqual(tokenize('Rāghavendra Śrīpāda bhāgavata'),
+    ['raghavendra', 'sripada', 'bhagavata']);
+  // Devanagari combining signs are U+0900+, outside the stripped range, so a
+  // section name keeps its matras and stays one word.
+  assert.deepEqual(tokenize('अध्यात्मप्रकरण'), ['अध्यात्मप्रकरण']);
+});
+
 test('isNumeric accepts only digits', () => {
   assert.equal(isNumeric('28'), true);
   assert.equal(isNumeric('28a'), false);
@@ -309,6 +319,16 @@ test('real searches over the committed catalog', { skip: !existsSync(sequencesPa
 
   await t.test('nonsense returns nothing', () => {
     assert.deepEqual(searchGroups(groups, 'zzzqqq'), []);
+  });
+
+  await t.test('a diacritic query folds to match the plain-ASCII titles', () => {
+    // The titles are plain ASCII; an IAST transliteration with macrons must
+    // still land on the right series rather than returning nothing.
+    const accented = searchGroups(groups, 'rāghavendra').map((g) => g.label);
+    const plain = searchGroups(groups, 'raghavendra').map((g) => g.label);
+    assert.deepEqual(accented, plain);
+    assert.ok(accented.some((label) => /Raghavendra/.test(label)),
+      `expected a Raghavendra series, got ${JSON.stringify(accented)}`);
   });
 
   await t.test('a misspelled query finds a real sequence via the fuzzy fallback', () => {

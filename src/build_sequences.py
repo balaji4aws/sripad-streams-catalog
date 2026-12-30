@@ -173,12 +173,20 @@ def normalize_words(text: str) -> list[str]:
     a word, or a Devanagari syllable would break apart at every matra and fill
     the index with fragments.
 
-    Must stay in step with tokenize() in search.js, which does the same job on
-    the query side with \\p{L}, \\p{N} and \\p{M}.
+    Latin diacritics are folded first (NFD decomposition, then drop the
+    combining-marks range U+0300-U+036F), so "Rāghavendra" indexes as
+    "raghavendra" and matches a plain-ASCII query. The strip is limited to that
+    range on purpose: Devanagari combining signs are in U+0900+ and survive it,
+    so the section names stay intact.
+
+    Must stay in step with tokenize() in search.js, which folds the query side
+    the same way before matching with \\p{L}, \\p{N} and \\p{M}.
     """
+    decomposed = unicodedata.normalize("NFD", text)
+    folded = "".join(ch for ch in decomposed if not ("\u0300" <= ch <= "\u036f"))
     words: list[str] = []
     current: list[str] = []
-    for char in text.lower():
+    for char in folded.lower():
         if _is_word_character(char):
             current.append(char)
         elif current:
