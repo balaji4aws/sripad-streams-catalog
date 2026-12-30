@@ -127,8 +127,8 @@ git push
 ```
 
 Commit the data and the generated output together, in one commit, with the new stream count in the
-message. CI rebuilds `output/` from `data/raw_playlist.json` and fails if the committed files don't
-match, so they must be regenerated and committed together or the build breaks. `git add data/`
+message. `make verify-catalog` (part of `make check`) rebuilds `output/` from `data/raw_playlist.json`
+and fails if the committed files don't match, so they must be regenerated and committed together. `git add data/`
 picks up `data/known_video_ids.json` along with `raw_playlist.json` and `known_upload_dates.json` —
 make sure it's actually staged (`git status`) before committing, since it is what the *next*
 refresh's "New" badges will compare against.
@@ -160,7 +160,7 @@ If that ever changes, descriptions become a much better source for both grouping
 good chunk of the parsing cleverness in `categorize.py` could retire.
 
 **Output must stay a pure function of the input.** Re-running steps 2 to 5 on the same
-`raw_playlist.json` must produce byte-identical files — that is what CI's freshness check verifies.
+`raw_playlist.json` must produce byte-identical files — that is what `make verify-catalog` checks.
 So no wall-clock timestamps, no random ordering, no set iteration leaking into output. The scan date
 comes from the fetch timestamp recorded *inside* the playlist, not from `datetime.now()`.
 

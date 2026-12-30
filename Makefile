@@ -1,5 +1,6 @@
-# Development commands. `make check` is what CI runs, so a green local run
-# means a green CI run. The test suites need nothing installed; `lint` and
+# Development commands. `make check` runs every check in one go, so a green
+# local run means the repo is in good shape. The test suites need nothing
+# installed; `lint` and
 # `typecheck` need pip install -r requirements-dev.txt, and `test-browser`
 # needs Chrome or Chromium.
 
@@ -9,7 +10,7 @@
 help: ## Show the available commands
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk -F':.*?## ' '{printf "  %-16s %s\n", $$1, $$2}'
 
-check: lint typecheck test verify-catalog ## Everything CI runs
+check: lint typecheck test verify-catalog ## Every check in one go
 
 lint: ## Lint the Python sources (needs ruff)
 	ruff check .

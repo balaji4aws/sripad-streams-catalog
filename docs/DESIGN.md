@@ -93,7 +93,7 @@ This project deliberately uses the smallest possible set of tools:
 | Processing the data | Python 3.10 or newer, standard library only (no third-party packages) | The processing here is straightforward text and list handling — no need for extra libraries. Keeping the dependency list at zero means anyone can run this without a package install step. |
 | The search page | Plain HTML, CSS, and JavaScript — no framework, no build step | The page does one job (search a small list and show it back nicely). A framework would add complexity without adding capability here. |
 | Tests | `unittest` (Python standard library) and `node --test` (built into Node) | Both ship with their runtime, so the tests run with nothing installed — which keeps the promise that a reader can clone this and run it immediately. |
-| Linting | [`ruff`](https://docs.astral.sh/ruff/), configured in `pyproject.toml` | The one development dependency. Config lives in the repository so a local run and CI flag the same things. |
+| Linting | [`ruff`](https://docs.astral.sh/ruff/), configured in `pyproject.toml` | The one development dependency. Config lives in the repository so every run flags the same things. |
 | Data storage between steps | Plain JSON files | No database needed for ~500 rows of data. Files are easy to inspect, easy to version, and easy to hand to someone else. |
 
 There is no server, no database, and no build pipeline. Every part of this project can be run and
@@ -107,11 +107,10 @@ understood by reading it directly.
 sripad-streams-catalog/
 ├── README.md                  what this is and how to run it
 ├── LICENSE                     MIT, covering the code
-├── Makefile                    the development commands, and what CI runs
+├── Makefile                    the development commands (`make check` runs them all)
 ├── pyproject.toml              lint and type-checker configuration (not an installable package)
 ├── requirements.txt            notes that no Python packages are needed; yt-dlp is required
 ├── requirements-dev.txt        the development dependencies (ruff, mypy), pinned
-├── .github/workflows/ci.yml    lint, types, both test suites, browser check, catalog freshness
 ├── .gitignore
 ├── search.html                 the search page — this is what a person actually opens
 ├── search.js                   the page's matching logic, separated so it can be tested
@@ -692,7 +691,7 @@ reader can tell a stale catalogue from a complete one without having to check th
 
 The scan date is deliberately read from the timestamp `yt-dlp` records **inside** the saved playlist
 at fetch time, not from the clock when the build runs. That keeps every output file a pure function
-of its input, which is what allows CI to rebuild the catalogue and assert the committed files still
+of its input, which is what lets `make verify-catalog` rebuild the catalogue and assert the committed files still
 match — a `datetime.now()` anywhere in the output would make that check fail on every run and it
 would have to be abandoned.
 
@@ -793,11 +792,11 @@ small built-in HTTP server. That buys a real CSS engine and real layout, which i
 section 7.4 possible.
 
 **A separate `make test-browser`, outside `make check`.** The browser check needs Chrome installed,
-which the Python and Node CI jobs do not have, so it is its own target and its own CI job. Keeping
+which the other checks do not need, so it is its own target (`make test-browser`), kept out of `make check`. Keeping
 it out of `make check` means the everyday command still runs anywhere with no browser.
 
 **A freshness check instead of golden files.** Rather than committing expected output files and
-diffing against them, CI regenerates `output/` from the saved playlist and fails if the result
+diffing against them, `make verify-catalog` regenerates `output/` from the saved playlist and fails if the result
 differs from what is committed. This catches the two failure modes that matter — a code change that
 silently alters the published catalog, and committed output that has drifted from the code that
 produced it — without a second copy of the data to keep in sync.
@@ -833,7 +832,7 @@ any pair drops below AA, so a future colour change cannot quietly regress this.
 ### 7.5 What is still not covered
 
 - **`fetch.py` and `fill_unknown_dates.py` against YouTube.** Both shell out to `yt-dlp` and need
-  network access and browser cookies, so neither is exercised by the suite or by CI. Their argument
+  network access and browser cookies, so neither is exercised by the test suite. Their argument
   handling and error paths are simple and readable; their happy paths are verified by the fact that
   `data/raw_playlist.json` and `data/known_upload_dates.json` exist and are consumed by everything
   downstream.
