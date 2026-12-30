@@ -9,7 +9,13 @@
 
 ---
 
-## Why this exists
+## What did I build?
+
+A simple web page that takes every class on the Sripad K YouTube channel and arranges it into clean,
+watch-in-order lists. You type a topic, and it gives you the whole series — numbered from the first
+session to the last — with a link to each video on YouTube.
+
+## Why I built it?
 
 The channel has 512 classes recorded since 2015, taught in Kannada, Marathi and English. Most of
 them are part of a *series* — one topic taught over many weekly sessions.
@@ -17,40 +23,51 @@ them are part of a *series* — one topic taught over many weekly sessions.
 The trouble is that YouTube just lists everything newest-first, with no playlists. So the sessions
 of a single series end up scattered among hundreds of other videos, and nothing tells you which one
 comes first or what to watch next. When a series was taught in two languages, those sessions get
-mixed together too.
+mixed together too. Even searching on YouTube brings back dozens of unrelated videos, in no useful
+order.
 
-Even searching on YouTube doesn't really help — one search brings back dozens of unrelated videos,
-in three languages, in no useful order.
+I wanted to be able to pick a topic, start at session 1, and simply work through it — so I built
+this.
 
-## What it does
-
-This page sorts all that out. Type a topic, and it shows you the matching series as a clean,
-numbered list, in the order the classes were taught — each row linking straight to the video (see
-the demo above).
-
-Now you always know where to begin and what comes next. Each language is listed on its own, so a
-Kannada series and its English version don't get tangled together. Every item links straight to the
-video on YouTube.
-
-## How to use it
+## How to use it?
 
 [Open the page](https://balaji4aws.github.io/sripad-streams-catalog/search.html) and start typing
-the name of a topic or a series. That's it — nothing to download, nothing to sign in to, and it's
-free.
+the name of a topic or a series — or pick one from the list of topics. That's it: nothing to
+download, nothing to sign in to, and it's free. Every result links straight to the video on YouTube.
 
-## A note on accuracy
+## Key Features
+
+- **Watch-in-order lists.** Each series is numbered from the first session to the last, so you
+  always know where to begin and what comes next.
+- **Languages kept apart.** The Kannada run of a series never gets mixed into the English or
+  Marathi one.
+- **Browse by topic.** Not sure what to search for? Pick from the list of topics, each showing how
+  many videos it has.
+- **Full details at a glance.** Every video shows its date, its length, and its view count.
+- **Shareable links.** "Copy link to this search" gives you a link that reopens the very same
+  results for someone else.
+- **"New" markers** on the videos added since the last update, so you can spot what's fresh.
+- **Works on your phone**, and every link goes straight to YouTube — nothing is copied or
+  re-hosted.
+
+## More to discover
+
+- A plain, browsable list of the entire catalogue: **[output/CATALOG.md](output/CATALOG.md)**
+- How the catalogue is kept up to date: **[docs/REFRESH.md](docs/REFRESH.md)**
+- The thinking and design behind it, including the parts that went wrong first:
+  **[docs/DESIGN.md](docs/DESIGN.md)**
+
+## Caution Notes
 
 The only information available is the title of each video, and those were typed by hand, so they are
-not always consistent. The rule followed here is simple: **never guess.** If a title doesn't give a
-full date, only what it does give is shown. If a title has a typo, it is left as written rather than
-quietly changed. And where a video doesn't say which language it is in, it is marked "assumed" — so
-you can tell an educated guess from a fact.
+not always consistent. The rule followed here is simple: **never guess.**
 
-A few small things to be aware of:
-
-- A handful of videos show a date that looks slightly out of order. That's a typo in the original
-  title; the watch order itself is still correct.
-- About a hundred videos don't state their language, so they are labelled "Kannada, assumed".
+- If a title doesn't give a full date, only what it does give is shown.
+- If a title has a typo, it is left as written rather than quietly changed — so a few videos may
+  show a date that looks slightly out of order. The watch order itself is still correct, because it
+  comes from the session numbers, not the dates.
+- About a hundred videos don't say which language they are in, so they are labelled "Kannada,
+  assumed" — an educated guess, clearly marked as one.
 - One video doesn't belong to any series and sits on its own.
 
 ## Author and licence
@@ -60,8 +77,3 @@ Built by **Balaji Venkatesh** (balaji4aws@gmail.com), and free to use under the
 
 The classes themselves belong to the Sripad K channel. This is an independent, unofficial index,
 made with appreciation for the teaching it points to.
-
----
-
-*Curious how the catalogue is generated and kept up to date? The technical details and the design
-decisions behind them are in [docs/DESIGN.md](docs/DESIGN.md) and [docs/REFRESH.md](docs/REFRESH.md).*
