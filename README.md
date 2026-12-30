@@ -5,6 +5,8 @@
 
 ### ▶ [Open the page](https://balaji4aws.github.io/sripad-streams-catalog/search.html)
 
+![The search page, showing a search box and every series listed as a topic you can pick](docs/img/landing.png)
+
 ---
 
 ## Why this exists
@@ -23,15 +25,9 @@ in three languages, in no useful order.
 ## What it does
 
 This page sorts all that out. Type a topic, and it shows you the matching series as a clean,
-numbered list, in the order the classes were taught:
+numbered list, in the order the classes were taught — each row linking straight to the video:
 
-```
-Bhagavata Saroddhara (Kannada)          118 videos, watch in order below
-   1/118   2023-04-08   Day 1 - Bhagavata Saroddhara - Shloka 1
-   2/118   2023-04-15   Day 2 - Bhagavata Saroddhara - Shloka 2-3
-   3/118   2023-04-22   Day 3 - Bhagavata Saroddhara - Shloka 4
-   ...
-```
+![Searching "bhagavata" returns the whole series as a numbered list, 1 to 118, each with its date and a link to the video](docs/img/results.png)
 
 Now you always know where to begin and what comes next. Each language is listed on its own, so a
 Kannada series and its English version don't get tangled together. Every item links straight to the
