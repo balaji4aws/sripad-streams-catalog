@@ -3,7 +3,7 @@
 **A free, simple way to watch the 512 recorded classes on the
 [Sripad K](https://www.youtube.com/@sripadk8492) YouTube channel in the right order.**
 
-### ▶ [Open the page](https://balaji4aws.github.io/sripad-streams-catalog/search.html)
+### ▶ [Open the catalogue](https://balaji4aws.github.io/sripad-streams-catalog/search.html)
 
 ![Animated demo: typing a topic into the search box and getting the whole series back as a numbered, watch-in-order list](docs/img/demo.gif)
 
@@ -31,7 +31,7 @@ this.
 
 ## How to use it?
 
-[Open the page](https://balaji4aws.github.io/sripad-streams-catalog/search.html) and start typing
+[Open the catalogue](https://balaji4aws.github.io/sripad-streams-catalog/search.html) and start typing
 the name of a topic or a series — or pick one from the list of topics. That's it: nothing to
 download, nothing to sign in to, and it's free. Every result links straight to the video on YouTube.
 
