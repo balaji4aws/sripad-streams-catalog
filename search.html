@@ -65,6 +65,25 @@
       min-height: 1.2em;
     }
 
+    /* The "did you mean?" line shown when a search matches nothing. Each
+       suggestion is a real button styled to read as an inline link so it
+       sits in the sentence rather than looking like a separate control. */
+    .suggest {
+      margin: 10px 0;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+    .suggest-link {
+      border: 0;
+      background: none;
+      padding: 0;
+      font: inherit;
+      color: var(--link);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .suggest-link:hover { color: #14539a; }
+
     /* The fieldset groups the topic buttons for assistive technology; its
        default chrome is removed so the layout is unchanged. */
     #topics-group {
@@ -493,6 +512,35 @@
         }
         if (matches.length === 0) {
           statusEl.textContent = 'No matching sequences found for "' + query + '".';
+          // Nothing matched, so offer the closest series as a "did you mean?"
+          // hint. suggestGroups() returns an empty list for genuine nonsense,
+          // in which case nothing is shown and the plain message stands.
+          const suggestions = catalogSearch.suggestGroups(groups, query);
+          if (suggestions.length > 0) {
+            const prompt = document.createElement('p');
+            prompt.className = 'suggest';
+            prompt.appendChild(document.createTextNode('Did you mean '));
+            suggestions.forEach(function (group, index) {
+              if (index > 0) {
+                prompt.appendChild(document.createTextNode(
+                  index === suggestions.length - 1 ? ' or ' : ', '));
+              }
+              // A real <button> so the hint is keyboard-operable and announced
+              // as a control, same as the topic boxes.
+              const button = document.createElement('button');
+              button.type = 'button';
+              button.className = 'suggest-link';
+              button.textContent = group.category;
+              button.addEventListener('click', function () {
+                qEl.value = group.category;
+                qEl.focus();
+                render(qEl.value);
+              });
+              prompt.appendChild(button);
+            });
+            prompt.appendChild(document.createTextNode('?'));
+            resultsEl.appendChild(prompt);
+          }
           return;
         }
 

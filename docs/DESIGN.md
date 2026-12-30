@@ -69,6 +69,10 @@ limitations are in section 6.
   both query and index, ASCII only (Devanagari untouched).
 - Curated aliases: nicknames the titles never use (e.g. "rayaru" → Raghavendra) are mapped in
   `data/aliases.json` and applied at build time.
+- "Did you mean?": when a search matches nothing but is a near-miss for a real series, the page
+  offers the closest one or two as clickable hints ("raghvendra" → "Did you mean SriRaghavendra
+  Swami?"). This runs only on an empty result and on a separate, looser fuzzy-substring path, so it
+  never loosens the matcher itself; genuine nonsense still suggests nothing.
 - Predictable edges: a bare number matches only a literal number; an empty query shows the prompt;
   nonsense returns nothing (no noise).
 
@@ -541,6 +545,25 @@ This changes what becomes *findable* as a search result. It does not change the 
 never writes to them, infers a spelling, or displays anything other than the sequence's actual
 recorded title. It is a second way to decide "does this typed word match this sequence," sitting
 next to the substring and exact rules, not a change to the data those rules are matching against.
+
+**"Did you mean?" — a suggestion on a dead end.** When a search matches nothing, the page offers
+the closest real series as a clickable hint rather than leaving the searcher at a bare "no results"
+("raghvendra" → *Did you mean SriRaghavendra Swami?*). This is a deliberately separate path from the
+matcher above: `suggestGroups()` runs only after `searchGroups()` has already returned an empty set,
+so loosening it cannot add a single false positive to any search that *did* match. It uses a looser
+fuzzy-substring distance (`fuzzySubstringDistance()`): it slides a window of about the query word's
+length across each sequence word and takes the smallest Levenshtein distance, so a correctly spelled
+fragment sitting inside a longer compound word ("ragvendra" inside "sriragavendra") scores well
+without the leading "sri" counting against it. A sequence is suggested only when every typed word is
+within `SUGGEST_MAX_DISTANCE` (0.34 of the word's length — roughly one edit per three letters) of
+some word in it, scored on the *worst* query word so a single on-target word can't drag an unrelated
+series into the hint. At most three distinct categories are offered, closest first, deduplicated so
+the same series name doesn't appear once per language. The bound is what keeps genuine nonsense
+("zzzqqq") silent: nothing is close enough, so nothing is suggested, and the plain "no results"
+message stands. Like the fuzzy fallback, this only changes what is *suggested*, never the data or
+the actual match set. The page renders each suggestion as a real `<button>` styled as an inline
+link (keyboard-operable, announced as a control) that loads the series name into the search box and
+re-runs the search — the same interaction as a topic box.
 
 **Accessibility.** The topic boxes are real buttons rather than clickable boxes, so they can be
 reached and activated from the keyboard and are announced as controls by a screen reader. The

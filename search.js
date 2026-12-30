@@ -231,6 +231,106 @@
     return scored.map(function (s) { return s.group; });
   }
 
+  // "Did you mean?" lives on a separate, more forgiving code path from the
+  // real matcher above. searchGroups() stays strict on purpose - loosening it
+  // would add false positives to every normal search. suggestGroups() only
+  // ever runs AFTER searchGroups() has returned nothing, so its looseness
+  // costs nothing except turning a dead end into a hint.
+  //
+  // SUGGEST_MAX_DISTANCE is the fraction of a query word's length that may
+  // differ from the nearest sequence word for the sequence to be suggested.
+  // At 0.34 a 9-letter word tolerates 3 edits and a 6-letter one tolerates 2,
+  // enough to catch a real misspelling ("raghvendra" -> "SriRaghavendra
+  // Swami") while leaving genuine nonsense ("zzzqqq") with no suggestion.
+  const SUGGEST_MAX_DISTANCE = 0.34;
+
+  // A query word must be at least this long to drive a suggestion. Shorter
+  // fragments sit within an edit or two of too many unrelated words to point
+  // anywhere useful.
+  const SUGGEST_MIN_WORD_LENGTH = 4;
+
+  // How many distinct categories a single "did you mean?" offers at most.
+  const SUGGEST_MAX_RESULTS = 3;
+
+  /**
+   * Smallest normalised edit distance between `queryWord` and any run of
+   * `targetWord` about the query's length. Sliding the window (lengths
+   * |q|-1, |q|, |q|+1) lets a short, correctly spelled fragment sit inside a
+   * longer word - "ragvendra" aligns against the "ragavendra" buried in
+   * "sriragavendra" - without the leading "sri" counting against it. When the
+   * query is the longer side there is nothing to slide over, so it falls back
+   * to a plain whole-word distance. The result is divided by the query length
+   * so the threshold means the same thing at every word length.
+   */
+  function fuzzySubstringDistance(queryWord, targetWord) {
+    const q = queryWord.length;
+    const t = targetWord.length;
+    if (q === 0) return 1;
+    if (t <= q) return levenshtein(queryWord, targetWord) / q;
+    let best = Infinity;
+    for (let len = Math.max(1, q - 1); len <= q + 1; len += 1) {
+      for (let start = 0; start + len <= t; start += 1) {
+        const d = levenshtein(queryWord, targetWord.substr(start, len));
+        if (d < best) best = d;
+        if (best === 0) return 0;
+      }
+    }
+    return best / q;
+  }
+
+  /**
+   * Nearest sequences to a query that matched nothing, as a "did you mean?"
+   * hint. Returns at most SUGGEST_MAX_RESULTS groups, one per category, best
+   * (closest) first; an empty array when nothing is close enough, so the page
+   * can stay silent rather than suggest noise.
+   *
+   * This is NOT a second matcher. It runs only when searchGroups() returned
+   * nothing, uses a looser fuzzy-substring distance, and scores a group by its
+   * WORST query word - every typed word must be plausibly close, so a single
+   * on-target word cannot drag an otherwise unrelated category into the hint.
+   */
+  function suggestGroups(groups, query) {
+    const queryWords = tokenize(query).filter(function (word) {
+      return isFuzzyEligible(word) && word.length >= SUGGEST_MIN_WORD_LENGTH;
+    });
+    if (queryWords.length === 0) return [];
+
+    const scored = [];
+    groups.forEach(function (group) {
+      let worst = 0;
+      for (let i = 0; i < queryWords.length; i += 1) {
+        let bestForWord = Infinity;
+        const words = group.search_words;
+        for (let j = 0; j < words.length; j += 1) {
+          if (!isFuzzyEligible(words[j])) continue;
+          const d = fuzzySubstringDistance(queryWords[i], words[j]);
+          if (d < bestForWord) bestForWord = d;
+          if (bestForWord === 0) break;
+        }
+        if (bestForWord > worst) worst = bestForWord;
+        if (worst > SUGGEST_MAX_DISTANCE) return; // this group is out
+      }
+      scored.push({ group: group, distance: worst });
+    });
+
+    // Closest first; within equal distance, the more-watched series. Then keep
+    // the best-scoring group of each category so the hint never offers the
+    // same series name twice (once per language).
+    scored.sort(function (a, b) {
+      return (a.distance - b.distance) ||
+        ((b.group.total_views || 0) - (a.group.total_views || 0));
+    });
+    const seen = new Set();
+    const picked = [];
+    for (let i = 0; i < scored.length && picked.length < SUGGEST_MAX_RESULTS; i += 1) {
+      const category = scored[i].group.category;
+      if (seen.has(category)) continue;
+      seen.add(category);
+      picked.push(scored[i].group);
+    }
+    return picked;
+  }
+
   /**
    * Per-category video totals, largest first.
    *
@@ -263,6 +363,8 @@
     wordHit: wordHit,
     wordMatchLevel: wordMatchLevel,
     searchGroups: searchGroups,
+    fuzzySubstringDistance: fuzzySubstringDistance,
+    suggestGroups: suggestGroups,
     topicTotals: topicTotals
   };
 });

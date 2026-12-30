@@ -18,7 +18,7 @@ import test from 'node:test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
+const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
   require(join(repoRoot, 'search.js'));
 
 /** A minimal sequence, so each test only states what it cares about. */
@@ -315,6 +315,66 @@ test('a missing total_views field is treated as zero, not a crash', () => {
   assert.deepEqual(searchGroups(groups, 'a').map((g) => g.label), ['Has views', 'No field']);
 });
 
+// --- "did you mean?" suggestions (suggestGroups) ----------------------------
+
+test('fuzzySubstringDistance finds a short fragment inside a longer word', () => {
+  // A correctly spelled fragment sits at distance 0 inside a longer word...
+  assert.equal(fuzzySubstringDistance('vendra', 'sriragavendra'), 0);
+  // ...and a one-letter typo of it is 1 edit over the query length.
+  assert.equal(fuzzySubstringDistance('vendro', 'sriragavendra'), 1 / 6);
+  // When the query is the longer side there is no window to slide, so it is a
+  // plain whole-word distance (one insertion here).
+  assert.equal(fuzzySubstringDistance('vendraa', 'vendra'), 1 / 7);
+});
+
+test('suggestGroups offers the nearest series for a zero-result typo', () => {
+  const groups = [
+    sequence('Raghavendra', 'SriRaghavendra Swami', ['sriragavendra', 'swami']),
+    sequence('Manimanjari', 'Manimanjari', ['manimanjari', 'kannada'])
+  ];
+  // "raghvendra" matches nothing exactly/fuzzily above, but is a clear
+  // misspelling of the Raghavendra series.
+  assert.equal(searchGroups(groups, 'raghvendra').length, 0);
+  assert.deepEqual(suggestGroups(groups, 'raghvendra').map((g) => g.category),
+    ['SriRaghavendra Swami']);
+});
+
+test('suggestGroups stays silent for genuine nonsense', () => {
+  const groups = [
+    sequence('Raghavendra', 'SriRaghavendra Swami', ['sriragavendra', 'swami']),
+    sequence('Manimanjari', 'Manimanjari', ['manimanjari', 'kannada'])
+  ];
+  assert.deepEqual(suggestGroups(groups, 'zzzqqq'), []);
+  assert.deepEqual(suggestGroups(groups, 'asdfghjk'), []);
+});
+
+test('suggestGroups ignores query words too short to point anywhere', () => {
+  const groups = [sequence('Raghavendra', 'SriRaghavendra Swami', ['sriragavendra'])];
+  // "rag" is below SUGGEST_MIN_WORD_LENGTH, so it drives no suggestion.
+  assert.deepEqual(suggestGroups(groups, 'rag'), []);
+  assert.deepEqual(suggestGroups(groups, 'x'), []);
+});
+
+test('suggestGroups returns one entry per category, closest first', () => {
+  const groups = [
+    sequenceWithViews('Raghavendra EN', 'SriRaghavendra Swami', ['sriragavendra'], 10),
+    sequenceWithViews('Raghavendra KN', 'SriRaghavendra Swami', ['sriragavendra'], 99),
+    sequence('Manimanjari', 'Manimanjari', ['manimanjari'])
+  ];
+  const picked = suggestGroups(groups, 'raghvendra');
+  // The category appears once (deduped), and the more-watched track wins the
+  // tie within it.
+  assert.deepEqual(picked.map((g) => g.category), ['SriRaghavendra Swami']);
+  assert.equal(picked[0].label, 'Raghavendra KN');
+});
+
+test('suggestGroups requires EVERY query word to be close, not just one', () => {
+  const groups = [sequence('Raghavendra', 'SriRaghavendra Swami', ['sriragavendra', 'swami'])];
+  // "raghvendra" alone is close; pairing it with a word that matches nothing
+  // in this group drops the group from the suggestions.
+  assert.deepEqual(suggestGroups(groups, 'raghvendra qwertyuiop'), []);
+});
+
 // --- against the committed catalog ------------------------------------------
 
 const sequencesPath = join(repoRoot, 'output', 'sequences.json');
@@ -518,5 +578,17 @@ test('real searches over the committed catalog', { skip: !existsSync(sequencesPa
       'Satyatma Sandhya (Kannada)'
     ]);
     assert.deepEqual(searchGroups(groups, 'ekadasi katha').map((g) => g.label), ['Ekadashi Katha (Marathi)']);
+  });
+
+  await t.test('"did you mean?" points a zero-result typo at the real series', () => {
+    // "raghvendra" matches nothing in the real catalog, but should suggest the
+    // Raghavendra series; genuine nonsense suggests nothing.
+    assert.equal(searchGroups(groups, 'raghvendra').length, 0);
+    assert.deepEqual(suggestGroups(groups, 'raghvendra').map((g) => g.category),
+      ['SriRaghavendra Swami']);
+    assert.deepEqual(suggestGroups(groups, 'zzzqqq'), []);
+    assert.deepEqual(suggestGroups(groups, 'asdfghjk'), []);
+    // The hint offers at most three distinct categories.
+    assert.ok(suggestGroups(groups, 'sandyavandna').length <= 3);
   });
 });
