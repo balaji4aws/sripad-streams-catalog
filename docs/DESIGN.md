@@ -93,6 +93,10 @@ limitations are in section 6.
 - Every video links straight to YouTube (new tab, `rel="noopener noreferrer"`); nothing is copied or
   re-hosted.
 - "Copy link to this search" produces a `?q=` link that reopens the same results.
+- "Copy all N links" (binge helper): one click copies every video URL of a series, in watch order,
+  newline-separated, to paste into a browser or a text file and work through a long series in one
+  sitting. Shown only on a multi-video series; falls back to a "select and copy yourself" message if
+  the browser blocks programmatic clipboard access.
 
 **Freshness**
 

@@ -18,7 +18,7 @@ import test from 'node:test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
+const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
   require(join(repoRoot, 'search.js'));
 
 /** A minimal sequence, so each test only states what it cares about. */
@@ -375,6 +375,41 @@ test('suggestGroups requires EVERY query word to be close, not just one', () => 
   assert.deepEqual(suggestGroups(groups, 'raghvendra qwertyuiop'), []);
 });
 
+// --- "copy all links" binge helper (seriesLinksText) ------------------------
+
+test('seriesLinksText returns every URL in watch order, newline-separated', () => {
+  const group = {
+    label: 'X', category: 'X', count: 3, search_words: ['x'],
+    videos: [
+      { seq: 1, url: 'https://www.youtube.com/watch?v=aaa' },
+      { seq: 2, url: 'https://www.youtube.com/watch?v=bbb' },
+      { seq: 3, url: 'https://www.youtube.com/watch?v=ccc' }
+    ]
+  };
+  assert.equal(seriesLinksText(group),
+    'https://www.youtube.com/watch?v=aaa\n' +
+    'https://www.youtube.com/watch?v=bbb\n' +
+    'https://www.youtube.com/watch?v=ccc');
+  // No trailing newline, so pasting adds no stray blank entry.
+  assert.equal(seriesLinksText(group).endsWith('\n'), false);
+});
+
+test('seriesLinksText preserves the stored order rather than re-sorting', () => {
+  // build_sequences.py owns the ordering; this copies it verbatim.
+  const group = { count: 2, videos: [{ url: 'u2' }, { url: 'u1' }] };
+  assert.equal(seriesLinksText(group), 'u2\nu1');
+});
+
+test('seriesLinksText skips a video with no URL instead of emitting a blank line', () => {
+  const group = { count: 3, videos: [{ url: 'u1' }, { url: '' }, { url: 'u3' }] };
+  assert.equal(seriesLinksText(group), 'u1\nu3');
+});
+
+test('seriesLinksText is empty (not a crash) for a group with no videos', () => {
+  assert.equal(seriesLinksText({ count: 0 }), '');
+  assert.equal(seriesLinksText({ count: 0, videos: [] }), '');
+});
+
 // --- against the committed catalog ------------------------------------------
 
 const sequencesPath = join(repoRoot, 'output', 'sequences.json');
@@ -590,5 +625,16 @@ test('real searches over the committed catalog', { skip: !existsSync(sequencesPa
     assert.deepEqual(suggestGroups(groups, 'asdfghjk'), []);
     // The hint offers at most three distinct categories.
     assert.ok(suggestGroups(groups, 'sandyavandna').length <= 3);
+  });
+
+  await t.test('"copy all links" yields one real YouTube URL per video, in order', () => {
+    // Pick the largest series - the binge helper's whole reason to exist.
+    const biggest = groups.slice().sort((a, b) => b.count - a.count)[0];
+    const text = seriesLinksText(biggest);
+    const lines = text.split('\n');
+    assert.equal(lines.length, biggest.videos.length);
+    // Every line is a real watch URL, and the order matches the table exactly.
+    assert.ok(lines.every((u) => u.startsWith('https://www.youtube.com/watch?v=')));
+    assert.deepEqual(lines, biggest.videos.map((v) => v.url));
   });
 });

@@ -332,6 +332,23 @@
   }
 
   /**
+   * Every video URL in a series, in watch order, as one newline-separated
+   * string ready to paste into a text file, a browser, or a playlist builder.
+   *
+   * build_sequences.py already emits group.videos in watch order (seq
+   * ascending), and this preserves that order rather than re-sorting, so the
+   * copied list reads top-to-bottom exactly like the on-screen table. A video
+   * with no URL is skipped rather than copied as a blank line. The text has no
+   * trailing newline, so pasting it adds no stray empty entry.
+   */
+  function seriesLinksText(group) {
+    return ((group && group.videos) || [])
+      .map(function (video) { return video && video.url; })
+      .filter(function (url) { return typeof url === 'string' && url.length > 0; })
+      .join('\n');
+  }
+
+  /**
    * Per-category video totals, largest first.
    *
    * A category's languages are summed into one entry, so "Satyatma Sandhya"
@@ -365,6 +382,7 @@
     searchGroups: searchGroups,
     fuzzySubstringDistance: fuzzySubstringDistance,
     suggestGroups: suggestGroups,
+    seriesLinksText: seriesLinksText,
     topicTotals: topicTotals
   };
 });

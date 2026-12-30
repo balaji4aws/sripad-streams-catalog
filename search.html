@@ -263,6 +263,45 @@
       display: none;
     }
 
+    /* The per-series "copy all links" binge helper, shown under each series
+       heading. The button borrows the topic-box look so the page has one
+       button style; the status line sits beside it and stays muted. */
+    .copy-all {
+      margin: 2px 0 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .copy-all-btn {
+      font: inherit;
+      font-size: 13px;
+      border: 1px solid #767676;
+      border-radius: 6px;
+      padding: 6px 12px;
+      background: #f7f7f7;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .copy-all-btn:hover {
+      background: #eaf1fb;
+      border-color: var(--link);
+    }
+    .copy-all-btn:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .copy-all-status {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    @media (max-width: 480px) {
+      .copy-all-btn {
+        min-height: 44px;
+        padding: 12px 14px;
+      }
+    }
+
     #site-footer {
       margin: 44px 0 0;
       padding-top: 16px;
@@ -415,6 +454,55 @@
         freshnessEl.textContent = parts.join(' · ');
       }
 
+      // A "copy all links" control for one series: a real button plus a live
+      // status line. Clicking it copies every video URL in watch order (built
+      // by search.js so the ordering is tested without a browser). The status
+      // span is aria-live so a screen reader hears the result, and the button
+      // text flips to a confirmation briefly so a sighted user sees it too.
+      function buildCopyAllControl(group) {
+        const wrap = document.createElement('div');
+        wrap.className = 'copy-all';
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'copy-all-btn';
+        const label = 'Copy all ' + group.count + ' links';
+        button.textContent = label;
+        button.setAttribute('aria-label',
+          label + ' for ' + group.label + ', in watch order');
+
+        const status = document.createElement('span');
+        status.className = 'copy-all-status';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+
+        let resetTimer = null;
+        button.addEventListener('click', function () {
+          const text = catalogSearch.seriesLinksText(group);
+          const count = text ? text.split('\n').length : 0;
+          const done = function (ok) {
+            status.textContent = ok
+              ? 'Copied ' + count + ' links — paste them into a browser or a text file.'
+              : 'Could not copy automatically. Select the titles above and copy them yourself.';
+            button.textContent = ok ? 'Copied ✓' : label;
+            if (resetTimer) clearTimeout(resetTimer);
+            resetTimer = setTimeout(function () { button.textContent = label; }, 2500);
+          };
+          // navigator.clipboard needs a secure context (the live HTTPS page
+          // has one); the catch covers an older browser or a denied permission.
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); },
+              function () { done(false); });
+          } else {
+            done(false);
+          }
+        });
+
+        wrap.appendChild(button);
+        wrap.appendChild(status);
+        return wrap;
+      }
+
       function buildSequenceTable(group) {
         const table = document.createElement('table');
 
@@ -559,6 +647,15 @@
             ', watch in order below)';
           heading.appendChild(count);
           section.appendChild(heading);
+
+          // Binge helper: one click copies every video URL in this series, in
+          // watch order, so a long series (the whole point of this catalogue)
+          // can be queued into a text file or a browser in one go rather than
+          // right-clicked row by row. Only shown when there is more than one
+          // video - a single-video series already has its title link.
+          if (group.count > 1) {
+            section.appendChild(buildCopyAllControl(group));
+          }
 
           section.appendChild(buildSequenceTable(group));
 
