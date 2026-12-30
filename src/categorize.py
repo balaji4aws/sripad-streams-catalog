@@ -47,7 +47,6 @@ How dates are resolved:
 
 import argparse
 import calendar
-import csv
 import datetime as dt
 import json
 import re
@@ -521,13 +520,6 @@ def build_rows(
     return rows
 
 
-def _write_csv(path: Path, rows: list[dict[str, Any]], fieldnames: list[str]) -> None:
-    with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(rows)
-
-
 def _write_json(path: Path, payload: Any) -> None:
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -672,23 +664,19 @@ def main(argv: list[str] | None = None) -> int:
 
     outdir = catalog_paths.resolve(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
-    fieldnames = list(rows[0].keys())
 
-    # Master CSV / JSON: every stream, newest-first (the channel's own order).
-    _write_csv(outdir / "streams_master.csv", rows, fieldnames)
+    # streams_master.json: every stream, newest-first (the channel's own order).
+    # It is the working file build_sequences.py reads next, so it stays even
+    # though the search page itself only loads sequences.json.
     _write_json(outdir / "streams_master.json", rows)
 
     # Grouped by category, largest category first; each list stays newest-first.
+    # Not written out on its own any more, but still used to build CATALOG.md
+    # and to count categories for the metadata.
     by_category: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
         by_category[row["category"]].append(row)
     grouped = dict(sorted(by_category.items(), key=lambda item: -len(item[1])))
-    _write_json(outdir / "streams_by_category.json", grouped)
-
-    category_dir = outdir / "by_category"
-    category_dir.mkdir(exist_ok=True)
-    for category, items in grouped.items():
-        _write_csv(category_dir / f"{_slugify(category)}.csv", items, fieldnames)
 
     meta = build_catalog_meta(raw, rows, len(grouped))
     _write_json(outdir / "catalog_meta.json", meta)
@@ -703,8 +691,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{len(rows)} videos -> {len(grouped)} categories ({unknown_dates} with unresolved dates)")
     print(f"Channel last scanned {meta['scanned_on'] or 'unknown'}; "
           f"next scan due {meta['next_scan_due'] or 'unknown'}")
-    print(f"Wrote {outdir}/: streams_master.csv/.json, streams_by_category.json, "
-          f"catalog_meta.json, CATALOG.md, by_category/*.csv")
+    print(f"Wrote {outdir}/: streams_master.json, catalog_meta.json, CATALOG.md")
     return 0
 
 

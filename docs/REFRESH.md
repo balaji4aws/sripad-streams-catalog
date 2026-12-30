@@ -66,7 +66,7 @@ Then look at what actually changed, and check these five things:
 
 - [ ] **Did any new video land in `Uncategorized / Other`?**
       ```bash
-      grep -c 'Uncategorized' output/streams_master.csv
+      grep -c '"category": "Uncategorized' output/streams_master.json
       ```
       One known video sits there (`Marathi saturday 10th April`, which names no series at all). A
       count above that means a new title didn't match any rule — add or widen a spelling in `RULES`

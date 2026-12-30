@@ -8,7 +8,6 @@ once wrong are still right.
 """
 
 import contextlib
-import csv
 import io
 import json
 import tempfile
@@ -200,21 +199,10 @@ class PipelineTests(unittest.TestCase):
 
     # --- output files -------------------------------------------------------
 
-    def test_master_csv_matches_master_json(self):
-        with (self.outdir / "streams_master.csv").open(encoding="utf-8") as handle:
-            csv_rows = list(csv.DictReader(handle))
-        self.assertEqual(len(csv_rows), len(self.rows))
-        self.assertEqual([r["video_id"] for r in csv_rows], [r["video_id"] for r in self.rows])
-
-    def test_a_csv_exists_for_every_category(self):
-        grouped = json.loads((self.outdir / "streams_by_category.json").read_text(encoding="utf-8"))
-        written = {path.name for path in (self.outdir / "by_category").glob("*.csv")}
-        self.assertEqual(len(written), len(grouped))
-
     def test_catalog_markdown_lists_every_category(self):
-        grouped = json.loads((self.outdir / "streams_by_category.json").read_text(encoding="utf-8"))
+        categories = {row["category"] for row in self.rows}
         catalog = (self.outdir / "CATALOG.md").read_text(encoding="utf-8")
-        for category in grouped:
+        for category in categories:
             with self.subTest(category=category):
                 self.assertIn(f"## {category}", catalog)
 

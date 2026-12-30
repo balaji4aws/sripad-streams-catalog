@@ -133,11 +133,9 @@ sripad-streams-catalog/
 │   ├── known_upload_dates.json real per-video dates fetched by Step 2b, for titles with no date
 │   └── known_video_ids.json    the previous scan's video IDs, so the page can mark what's "new"
 └── output/                      everything Steps 2 and 3 produce
-    ├── streams_master.csv        every video, one row each, with its series and date
-    ├── streams_master.json       the same data as JSON
-    ├── streams_by_category.json  the same videos, grouped by series
+    ├── streams_master.json       every video, one row each, with its series and date; the working
+    │                              file build_sequences.py reads next
     ├── catalog_meta.json         when the channel was scanned, when the next scan is due, counts
-    ├── by_category/*.csv          one small CSV file per series (48 files)
     ├── sequences.json             the final file — series split by language, with watch order.
     │                              This is the ONE file search.html actually loads.
     └── CATALOG.md                 a single, browsable Markdown version of the whole catalog
@@ -319,16 +317,18 @@ video in the catalog a real date.
 
 #### 4.2.5 What this step writes out
 
-- `streams_master.csv` / `.json` — the full list of 342 videos, each with its series, resolved
+- `streams_master.json` — the full list of videos, each with its series, resolved
   date, video link, duration, and view count. Each row also carries `is_new`: whether this
   video's ID was absent from `data/known_video_ids.json`, the snapshot `fetch.py` wrote of the
   previous scan (see section 4.1) — "new" here means newly found by this tool, not newly
-  uploaded by the channel, and it says nothing about upload date or view-count growth.
-- `streams_by_category.json` — the same videos, grouped by series.
-- `by_category/*.csv` — one small file per series (useful if someone wants just one series'
-  video list without opening the full catalog).
+  uploaded by the channel, and it says nothing about upload date or view-count growth. This is a
+  working file: `build_sequences.py` reads it in Step 3 to produce `sequences.json`.
 - `CATALOG.md` — a single Markdown document listing every series and its videos, viewable
   directly on any site that renders Markdown, with no extra tooling needed.
+
+  (Earlier versions also wrote `streams_master.csv`, `streams_by_category.json`, and a
+  `by_category/` folder of per-series CSVs. Nothing read them except the tests, so they were
+  dropped to keep `output/` small; the same data lives in `streams_master.json`.)
 
 ### 4.3 `src/build_sequences.py` — Step 3: working out watch order
 
@@ -601,10 +601,10 @@ would not say enough.
                                   │
                                   ▼
                      ┌─────────────────────────┐
-                     │    src/categorize.py    │  → output/streams_master.csv / .json
-                     │  (sorts each video into │  → output/streams_by_category.json
-                     │   a series; works out   │  → output/by_category/*.csv
-                     │   a date from the title)│  → output/CATALOG.md
+                     │    src/categorize.py    │  → output/streams_master.json
+                     │  (sorts each video into │  → output/catalog_meta.json
+                     │   a series; works out   │  → output/CATALOG.md
+                     │   a date from the title)│
                      └─────────────────────────┘
                                   │
                                   ▼ (for any video still missing a date)
