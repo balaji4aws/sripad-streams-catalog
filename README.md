@@ -75,6 +75,9 @@ not always consistent. The rule followed here is simple: **never guess.**
   assumed" — an educated guess, clearly marked as one.
 - One video doesn't belong to any series and sits on its own.
 
+Why each of these choices was made — and the bugs that shaped them — is spelled out in full in
+[docs/DESIGN.md](docs/DESIGN.md).
+
 Built by **Balaji Venkatesh** (balaji4aws@gmail.com), and free to use under the
 [MIT licence](LICENSE). The classes themselves belong to the Sripad K channel — this is an
 independent, unofficial index, made with appreciation for the teaching it points to.
