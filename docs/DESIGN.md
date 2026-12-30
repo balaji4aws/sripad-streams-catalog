@@ -77,6 +77,10 @@ limitations are in section 6.
   offers the closest one or two as clickable hints ("raghvendra" → "Did you mean SriRaghavendra
   Swami?"). This runs only on an empty result and on a separate, looser fuzzy-substring path, so it
   never loosens the matcher itself; genuine nonsense still suggests nothing.
+- Match highlighting: the matched word is bolded and lightly highlighted in each result's title and
+  series heading, so it is obvious why a result showed up. It marks the real word even when the
+  match was fuzzy or folded ("bhagwat" bolds "Bhagavata", "sandyavandana" bolds "Sandhyavandana"),
+  which is exactly where "why did this match?" is least obvious.
 - Predictable edges: a bare number matches only a literal number; an empty query shows the prompt;
   nonsense returns nothing (no noise).
 

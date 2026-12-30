@@ -672,6 +672,43 @@ test('date and duration cells carry a data-label for the narrow stacked-table CS
   assert.equal(viewsCell.getAttribute('data-label'), 'Views');
 });
 
+// --- match highlighting ----------------------------------------------------
+
+test('a matching search bolds the matched word in the title and the heading', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+
+  page.elements.q.value = 'satyatma';
+  page.elements.q.dispatch('input');
+
+  const section = page.elements.results.children[0];
+  const headingMarks = section.findAll('h2')[0].findAll('mark');
+  assert.ok(headingMarks.some((m) => /Satyatma/i.test(m.textContent)),
+    'the series heading bolds the matched word');
+  assert.ok(headingMarks.every((m) => m.className === 'match'));
+
+  const link = section.findAll('a')[0];
+  const linkMarks = link.findAll('mark');
+  assert.ok(linkMarks.some((m) => /Satyatma/i.test(m.textContent)),
+    'the video title bolds the matched word');
+  // The full title text is preserved - highlighting only wraps, never drops.
+  assert.match(link.textContent, /Satyatma Sandhya Kannada Day1/);
+});
+
+test('highlighting marks only matched words, leaving the rest of the title plain', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+
+  page.elements.q.value = 'kannada';
+  page.elements.q.dispatch('input');
+
+  const link = page.elements.results.children[0].findAll('a')[0];
+  const marks = link.findAll('mark');
+  assert.ok(marks.length >= 1);
+  assert.ok(marks.every((m) => /kannada/i.test(m.textContent)),
+    'only the Kannada word is marked, not the whole title');
+});
+
 // --- type-ahead autocomplete -----------------------------------------------
 
 test('typing opens the autocomplete listbox with matching series', async () => {

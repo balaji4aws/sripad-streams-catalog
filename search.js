@@ -378,6 +378,57 @@
   }
 
   /**
+   * Split display text into segments, marking which ones matched the query, so
+   * the page can bold the part of a title (or series name) that caused the
+   * result to show - including a fuzzy or transliteration match, where the
+   * bolded word is NOT a literal substring of what was typed.
+   *
+   * Works at the WORD level, not by string search, which is the only way to be
+   * honest about folded and fuzzy hits. Each word of `text` is tokenized and
+   * folded exactly as the index is (tokenize/canon), then tested against every
+   * query word with the SAME wordMatchLevel() the matcher uses. A word counts
+   * as matched when any query word matches it (exact, substring or fuzzy), so
+   * "sandyavandana" bolds "Sandhyavandana" (dh->d folding) and "bhagwat" bolds
+   * "Bhagavata" (fuzzy). The ORIGINAL characters are returned untouched - only
+   * whether each run is matched - so punctuation, case and spacing are kept and
+   * the segments rejoin into the exact input text.
+   *
+   * Returns an array of { text, matched }. A blank query (or text that is all
+   * separators) yields a single unmatched segment covering the whole string.
+   */
+  function highlightSegments(text, query) {
+    const str = String(text);
+    const queryWords = tokenize(query);
+    if (queryWords.length === 0 || str.length === 0) {
+      return [{ text: str, matched: false }];
+    }
+    const segments = [];
+    const wordPattern = /[\p{L}\p{N}\p{M}]+/gu;
+    let lastIndex = 0;
+    let match;
+    while ((match = wordPattern.exec(str)) !== null) {
+      const token = match[0];
+      const start = match.index;
+      if (start > lastIndex) {
+        segments.push({ text: str.slice(lastIndex, start), matched: false });
+      }
+      // Fold the token the same way the index is folded. tokenize() of a single
+      // regex-extracted token yields exactly its one folded key (or none, for a
+      // token that folds away to nothing), so the comparison keys line up.
+      const key = tokenize(token)[0];
+      const matched = typeof key === 'string' && queryWords.some(function (queryWord) {
+        return wordMatchLevel(queryWord, [key]) > 0;
+      });
+      segments.push({ text: token, matched: matched });
+      lastIndex = start + token.length;
+    }
+    if (lastIndex < str.length) {
+      segments.push({ text: str.slice(lastIndex), matched: false });
+    }
+    return segments;
+  }
+
+  /**
    * Every video URL in a series, in watch order, as one newline-separated
    * string ready to paste into a text file, a browser, or a playlist builder.
    *
@@ -429,6 +480,7 @@
     fuzzySubstringDistance: fuzzySubstringDistance,
     suggestGroups: suggestGroups,
     seriesLinksText: seriesLinksText,
+    highlightSegments: highlightSegments,
     COMPLETION_LIMIT: COMPLETION_LIMIT,
     suggestCompletions: suggestCompletions,
     topicTotals: topicTotals

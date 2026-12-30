@@ -278,6 +278,18 @@
       text-decoration: underline;
     }
 
+    /* The matched part of a title or series name. A light highlight plus bold
+       so it stands out on a normal title AND on the already-bold series
+       heading; colour is inherited so a matched run inside a blue link stays
+       blue. */
+    mark.match {
+      background: #fff0b3;
+      color: inherit;
+      font-weight: 700;
+      border-radius: 2px;
+      padding: 0 1px;
+    }
+
     .note {
       margin: 10px 0 0;
       padding: 8px 10px;
@@ -553,7 +565,25 @@
         return wrap;
       }
 
-      function buildSequenceTable(group) {
+      // Append `text` to `parent`, wrapping in <mark class="match"> the words
+      // that matched `query` - so the reader sees which part of a title or
+      // series name caused the result, including a fuzzy/folded match whose
+      // bolded word is not literally what they typed. The matched runs are
+      // decided by search.js (highlightSegments), so this stays pure DOM.
+      function appendHighlighted(parent, text, query) {
+        catalogSearch.highlightSegments(text, query).forEach(function (segment) {
+          if (segment.matched) {
+            const mark = document.createElement('mark');
+            mark.className = 'match';
+            mark.textContent = segment.text;
+            parent.appendChild(mark);
+          } else {
+            parent.appendChild(document.createTextNode(segment.text));
+          }
+        });
+      }
+
+      function buildSequenceTable(group, query) {
         const table = document.createElement('table');
 
         const caption = document.createElement('caption');
@@ -594,7 +624,7 @@
           link.href = video.url;
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
-          link.textContent = video.title;
+          appendHighlighted(link, video.title, query);
           titleCell.appendChild(link);
           if (video.is_new) {
             const badge = document.createElement('span');
@@ -690,7 +720,8 @@
           section.className = 'group';
 
           const heading = document.createElement('h2');
-          heading.textContent = group.label + ' ';
+          appendHighlighted(heading, group.label, query);
+          heading.appendChild(document.createTextNode(' '));
           const count = document.createElement('span');
           count.className = 'count';
           count.textContent = '(' + group.count + (group.count === 1 ? ' video' : ' videos') +
@@ -707,7 +738,7 @@
             section.appendChild(buildCopyAllControl(group));
           }
 
-          section.appendChild(buildSequenceTable(group));
+          section.appendChild(buildSequenceTable(group, query));
 
           // Anything a reader needs to know before working through this
           // sequence: a session the channel never posted, one uploaded twice,

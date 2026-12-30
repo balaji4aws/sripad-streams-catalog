@@ -18,8 +18,14 @@ import test from 'node:test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
+const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, highlightSegments, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
   require(join(repoRoot, 'search.js'));
+
+/** Collapse highlightSegments output to a readable "[matched] plain" string. */
+function marked(text, query) {
+  return highlightSegments(text, query)
+    .map((s) => (s.matched ? '[' + s.text + ']' : s.text)).join('');
+}
 
 /** A minimal sequence, so each test only states what it cares about. */
 function sequence(label, category, words, count = 1) {
@@ -410,6 +416,52 @@ test('seriesLinksText is empty (not a crash) for a group with no videos', () => 
   assert.equal(seriesLinksText({ count: 0, videos: [] }), '');
 });
 
+// --- match highlighting (highlightSegments) ---------------------------------
+
+test('highlightSegments marks an exact word match and leaves the rest alone', () => {
+  assert.equal(marked('Manimanjari Kannada Day2', 'kannada'), 'Manimanjari [Kannada] Day2');
+});
+
+test('highlightSegments marks every matched word of a multi-word query', () => {
+  assert.equal(marked('Manimanjari Kannada Day2', 'manimanjari kannada'),
+    '[Manimanjari] [Kannada] Day2');
+});
+
+test('highlightSegments marks a transliteration/folded match, not a literal substring', () => {
+  // "sandyavandana" is not a substring of "Sandhyavandana" (dh vs d), yet the
+  // folded forms match, so the original word is still marked.
+  assert.equal(marked('Sandhyavandana Shala', 'sandyavandana'), '[Sandhyavandana] Shala');
+  // Doubled vowel: "pooja" folds to match "Pooja".
+  assert.equal(marked('Deva Pooja Kannada', 'pooja'), 'Deva [Pooja] Kannada');
+});
+
+test('highlightSegments marks a fuzzy (misspelled) match, showing why it matched', () => {
+  assert.equal(marked('Bhagavata Saroddhara', 'bhagwat'), '[Bhagavata] Saroddhara');
+});
+
+test('highlightSegments marks nothing when no word matches', () => {
+  assert.equal(marked('Narasimha Stuti', 'krishna'), 'Narasimha Stuti');
+});
+
+test('highlightSegments returns the whole string unmarked for a blank query', () => {
+  assert.deepEqual(highlightSegments('Manimanjari Kannada', ''), [{ text: 'Manimanjari Kannada', matched: false }]);
+  assert.deepEqual(highlightSegments('', 'kannada'), [{ text: '', matched: false }]);
+});
+
+test('highlightSegments preserves punctuation, case and spacing exactly', () => {
+  const text = 'Day 1- Bhagavata Saroddhara - 8th April 2023 - Shloka 1';
+  const segments = highlightSegments(text, 'bhagwat');
+  assert.equal(segments.map((s) => s.text).join(''), text, 'segments rejoin to the exact input');
+  assert.equal(marked(text, 'bhagwat'),
+    'Day 1- [Bhagavata] Saroddhara - 8th April 2023 - Shloka 1');
+});
+
+test('highlightSegments does not mark a bare number unless the number was typed', () => {
+  // A substring/fuzzy rule never applies to numbers, matching the real matcher.
+  assert.equal(marked('Shloka 2023', 'bhagwat'), 'Shloka 2023');
+  assert.equal(marked('Shloka 2023', '2023'), 'Shloka [2023]');
+});
+
 // --- type-ahead completions (suggestCompletions) ----------------------------
 
 test('suggestCompletions returns empty for a blank query', () => {
@@ -680,6 +732,16 @@ test('real searches over the committed catalog', { skip: !existsSync(sequencesPa
     assert.deepEqual(suggestGroups(groups, 'asdfghjk'), []);
     // The hint offers at most three distinct categories.
     assert.ok(suggestGroups(groups, 'sandyavandna').length <= 3);
+  });
+
+  await t.test('highlighting marks the matched word in a real title, including a fuzzy hit', () => {
+    const bhagavata = groups.find((g) => g.category === 'Bhagavata Saroddhara');
+    const title = bhagavata.videos[0].title;
+    const segs = highlightSegments(title, 'bhagwat'); // misspelled -> fuzzy
+    assert.equal(segs.map((s) => s.text).join(''), title, 'segments rejoin to the real title');
+    const marked = segs.filter((s) => s.matched).map((s) => s.text.toLowerCase());
+    assert.ok(marked.length > 0 && marked.every((w) => w.startsWith('bhagavata')),
+      'only the Bhagavata word is marked, by fuzzy match: ' + JSON.stringify(marked));
   });
 
   await t.test('type-ahead completes real series names as you type', () => {
