@@ -5,7 +5,7 @@
 
 ### ▶ [Open the page](https://balaji4aws.github.io/sripad-streams-catalog/search.html)
 
-![The search page, showing a search box and every series listed as a topic you can pick](docs/img/landing.png)
+![Animated demo: typing a topic into the search box and getting the whole series back as a numbered, watch-in-order list](docs/img/demo.gif)
 
 ---
 
@@ -25,9 +25,8 @@ in three languages, in no useful order.
 ## What it does
 
 This page sorts all that out. Type a topic, and it shows you the matching series as a clean,
-numbered list, in the order the classes were taught — each row linking straight to the video:
-
-![Searching "bhagavata" returns the whole series as a numbered list, 1 to 118, each with its date and a link to the video](docs/img/results.png)
+numbered list, in the order the classes were taught — each row linking straight to the video (see
+the demo above).
 
 Now you always know where to begin and what comes next. Each language is listed on its own, so a
 Kannada series and its English version don't get tangled together. Every item links straight to the
