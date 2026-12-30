@@ -39,16 +39,27 @@ download, nothing to sign in to, and it's free. Every result links straight to t
 
 - **Watch-in-order lists.** Each series is numbered from the first session to the last, so you
   always know where to begin and what comes next.
-- **Languages kept apart.** The Kannada run of a series never gets mixed into the English or
-  Marathi one.
 - **Browse by topic.** Not sure what to search for? Pick from the list of topics, each showing how
   many videos it has.
+- **Forgiving search.** Typos and misspellings still find the series — "bhagwat saroddara" lands on
+  Bhagavata Saroddhara.
+- **Narrow as you type.** Add a word — a language, or a second keyword — and the results filter
+  down to what you meant.
+- **Most-watched first.** When several series match, the most-viewed ones are listed first.
+- **Languages kept apart.** The Kannada run of a series never gets mixed into the English or
+  Marathi one.
 - **Full details at a glance.** Every video shows its date, its length, and its view count.
+- **"New" markers** on the videos added since the last update, so you can spot what's fresh.
+- **Honest about gaps.** Where a session was never posted, or the same one was uploaded twice, the
+  series says so instead of quietly renumbering.
+- **Tells you how current it is.** It shows when the channel was last scanned and when the next one
+  is due — and warns you when a refresh is overdue, so you know if anything recent is missing.
 - **Shareable links.** "Copy link to this search" gives you a link that reopens the very same
   results for someone else.
-- **"New" markers** on the videos added since the last update, so you can spot what's fresh.
-- **Works on your phone**, and every link goes straight to YouTube — nothing is copied or
-  re-hosted.
+- **Private, no tracking.** The page loads only its own data — no analytics, no third-party calls —
+  and every video link goes straight to YouTube, nothing copied or re-hosted.
+- **Accessible everywhere.** Works on a phone, is fully keyboard-navigable, and meets WCAG-AA
+  colour contrast.
 
 ## Repo structure
 
