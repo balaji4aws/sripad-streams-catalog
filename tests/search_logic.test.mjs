@@ -18,7 +18,7 @@ import test from 'node:test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, highlightSegments, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
+const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, highlightSegments, watchProgress, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
   require(join(repoRoot, 'search.js'));
 
 /** Collapse highlightSegments output to a readable "[matched] plain" string. */
@@ -414,6 +414,51 @@ test('seriesLinksText skips a video with no URL instead of emitting a blank line
 test('seriesLinksText is empty (not a crash) for a group with no videos', () => {
   assert.equal(seriesLinksText({ count: 0 }), '');
   assert.equal(seriesLinksText({ count: 0, videos: [] }), '');
+});
+
+// --- watch progress (watchProgress) -----------------------------------------
+
+const episodes = [
+  { seq: 1, video_id: 'v1', title: 'Day 1' },
+  { seq: 2, video_id: 'v2', title: 'Day 2' },
+  { seq: 3, video_id: 'v3', title: 'Day 3' }
+];
+
+test('watchProgress counts watched and points at the first unwatched video', () => {
+  const p = watchProgress(episodes, new Set(['v1', 'v2']));
+  assert.equal(p.watched, 2);
+  assert.equal(p.total, 3);
+  assert.equal(p.nextUp.video_id, 'v3');
+  assert.equal(p.complete, false);
+});
+
+test('watchProgress next-up is the FIRST unwatched, even when watched out of order', () => {
+  // v1 and v3 watched, v2 not: next up is v2, not v4-or-end.
+  const p = watchProgress(episodes, new Set(['v1', 'v3']));
+  assert.equal(p.watched, 2);
+  assert.equal(p.nextUp.video_id, 'v2');
+  assert.equal(p.complete, false);
+});
+
+test('watchProgress with nothing watched points at the very first video', () => {
+  const p = watchProgress(episodes, new Set());
+  assert.equal(p.watched, 0);
+  assert.equal(p.nextUp.video_id, 'v1');
+  assert.equal(p.complete, false);
+});
+
+test('watchProgress is complete with no next-up once every video is watched', () => {
+  const p = watchProgress(episodes, new Set(['v1', 'v2', 'v3']));
+  assert.equal(p.watched, 3);
+  assert.equal(p.nextUp, null);
+  assert.equal(p.complete, true);
+});
+
+test('watchProgress handles an empty series without crashing', () => {
+  const p = watchProgress([], new Set(['v1']));
+  assert.deepEqual(p, { watched: 0, total: 0, nextUp: null, complete: false });
+  const q = watchProgress(undefined, new Set());
+  assert.equal(q.total, 0);
 });
 
 // --- match highlighting (highlightSegments) ---------------------------------

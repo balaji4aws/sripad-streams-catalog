@@ -378,6 +378,41 @@
   }
 
   /**
+   * Watch progress for one series, given the set of video ids already watched.
+   *
+   * The page keeps the watched set in the browser's localStorage (nothing
+   * leaves the machine); this is the pure arithmetic over it, kept here so it
+   * is tested without a browser. `watchedSet` is anything with a `.has(id)` -
+   * a real Set in the page, a Set in the tests.
+   *
+   * "Next up" is the FIRST video in watch order that has not been watched, not
+   * simply watched+1, so it stays correct when someone watches out of order or
+   * re-watches an earlier session. It is null once every video is watched
+   * (complete) and is the first video when none are.
+   *
+   * Returns { watched, total, nextUp, complete }.
+   */
+  function watchProgress(videos, watchedSet) {
+    const list = videos || [];
+    let watched = 0;
+    let nextUp = null;
+    for (let i = 0; i < list.length; i += 1) {
+      const id = list[i].video_id;
+      if (watchedSet && watchedSet.has(id)) {
+        watched += 1;
+      } else if (nextUp === null) {
+        nextUp = list[i];
+      }
+    }
+    return {
+      watched: watched,
+      total: list.length,
+      nextUp: nextUp,
+      complete: list.length > 0 && watched === list.length
+    };
+  }
+
+  /**
    * Split display text into segments, marking which ones matched the query, so
    * the page can bold the part of a title (or series name) that caused the
    * result to show - including a fuzzy or transliteration match, where the
@@ -480,6 +515,7 @@
     fuzzySubstringDistance: fuzzySubstringDistance,
     suggestGroups: suggestGroups,
     seriesLinksText: seriesLinksText,
+    watchProgress: watchProgress,
     highlightSegments: highlightSegments,
     COMPLETION_LIMIT: COMPLETION_LIMIT,
     suggestCompletions: suggestCompletions,

@@ -86,6 +86,12 @@ limitations are in section 6.
 
 **Showing a series**
 
+- Watch-progress tracking: mark each video watched with its "Seen" checkbox; a per-series bar and
+  line show how far through you are ("5 of 118 watched · Next up: #6 …") with a one-click resume
+  link to the first unwatched session, and a Reset. Watched rows are tinted. State is kept privately
+  in the browser's own localStorage (keyed by video id), so it survives reloads and never leaves the
+  machine; it is per-browser/per-device, not synced, and clearing site data clears it. With
+  localStorage unavailable (a private window) it still works for the session but does not persist.
 - Watch-in-order: videos numbered first→last, ordered by the stated session number, falling back to
   the channel's listing position when a title states none.
 - Languages kept apart: the Kannada, English and Marathi runs of a series are separate results.

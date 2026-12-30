@@ -290,6 +290,57 @@
       padding: 0 1px;
     }
 
+    /* Watch-progress: a thin bar, a "N of M watched / Next up" line, and a
+       Reset. Sits under the series heading, above the copy-all button. */
+    .watch-progress {
+      margin: 6px 0 2px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .progress-bar {
+      flex: 1 1 160px;
+      min-width: 120px;
+      max-width: 280px;
+      height: 8px;
+      background: var(--line-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar > span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: #2e7d32;
+      border-radius: 999px;
+      transition: width 0.15s ease;
+    }
+    .watch-progress-text {
+      flex: 1 1 100%;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .watch-reset {
+      flex: none;
+      font: inherit;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 2px 8px;
+      background: #f7f7f7;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .watch-reset:hover { border-color: var(--link); color: var(--link); }
+    .watch-reset[hidden] { display: none; }
+
+    /* The "Seen" checkbox column and the tint on a watched row. */
+    th.seen, td.seen { width: 1%; white-space: nowrap; text-align: center; }
+    .seen-box { width: 18px; height: 18px; cursor: pointer; }
+    tbody tr.watched { background: #f1f8f1; }
+    tbody tr.watched a.watch { color: #5a7a5a; }
+
     .note {
       margin: 10px 0 0;
       padding: 8px 10px;
@@ -396,6 +447,9 @@
         padding: 2px 0;
       }
 
+      td.seen { text-align: left; }
+
+      td.seen::before,
       td.date::before,
       td.dur::before,
       td.views::before {
@@ -486,6 +540,47 @@
       let topicsExpanded = false;
 
       let groups = [];
+
+      // --- Watch progress (private, client-side) ----------------------------
+      // Which videos the reader has marked watched, kept in the browser's
+      // localStorage so progress through a long series survives reloads and
+      // never leaves this machine. Keyed by the stable video_id. The whole
+      // feature degrades to in-memory-only (works for the session, does not
+      // persist) if localStorage is unavailable - a private window, or storage
+      // disabled - rather than breaking the page.
+      const WATCHED_STORAGE_KEY = 'sripad-streams-watched-v1';
+
+      function storage() {
+        try {
+          return window.localStorage || null;
+        } catch (error) {
+          return null; // access itself can throw in a locked-down browser
+        }
+      }
+
+      function loadWatched() {
+        const store = storage();
+        if (!store) return new Set();
+        try {
+          const raw = store.getItem(WATCHED_STORAGE_KEY);
+          const ids = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(ids) ? ids : []);
+        } catch (error) {
+          return new Set();
+        }
+      }
+
+      const watched = loadWatched();
+
+      function saveWatched() {
+        const store = storage();
+        if (!store) return;
+        try {
+          store.setItem(WATCHED_STORAGE_KEY, JSON.stringify(Array.from(watched)));
+        } catch (error) {
+          // Quota or a disabled store: keep the in-memory set working anyway.
+        }
+      }
 
       // "2026-09-07" -> "7 September 2026", left as-is if it isn't a date.
       function formatDate(iso) {
@@ -583,7 +678,71 @@
         });
       }
 
-      function buildSequenceTable(group, query) {
+      // The watch-progress block for one series: a bar, a "N of M watched"
+      // line with a "Next up" resume link, and a Reset. Returns the element
+      // plus refresh(), which recomputes from the current watched set and is
+      // called whenever one of this series' checkboxes is toggled.
+      function buildWatchProgress(group) {
+        const wrap = document.createElement('div');
+        wrap.className = 'watch-progress';
+
+        const bar = document.createElement('div');
+        bar.className = 'progress-bar';
+        bar.setAttribute('role', 'progressbar');
+        bar.setAttribute('aria-label', 'Watched progress for ' + group.label);
+        bar.setAttribute('aria-valuemin', '0');
+        bar.setAttribute('aria-valuemax', String(group.videos.length));
+        const fill = document.createElement('span');
+        bar.appendChild(fill);
+
+        const text = document.createElement('span');
+        text.className = 'watch-progress-text';
+
+        const reset = document.createElement('button');
+        reset.type = 'button';
+        reset.className = 'watch-reset';
+        reset.textContent = 'Reset';
+        reset.setAttribute('aria-label', 'Clear watched progress for ' + group.label);
+
+        function refresh() {
+          const progress = catalogSearch.watchProgress(group.videos, watched);
+          const pct = progress.total ? Math.round((progress.watched / progress.total) * 100) : 0;
+          fill.style.width = pct + '%';
+          bar.setAttribute('aria-valuenow', String(progress.watched));
+
+          text.replaceChildren();
+          if (progress.complete) {
+            text.appendChild(document.createTextNode(
+              'All ' + progress.total + ' watched \u2713 — nothing left in this series.'));
+          } else {
+            text.appendChild(document.createTextNode(
+              progress.watched + ' of ' + progress.total + ' watched · Next up: '));
+            const link = document.createElement('a');
+            link.className = 'watch';
+            link.href = progress.nextUp.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = '#' + progress.nextUp.seq + ' — ' + progress.nextUp.title;
+            text.appendChild(link);
+          }
+          reset.hidden = progress.watched === 0;
+        }
+
+        reset.addEventListener('click', function () {
+          group.videos.forEach(function (video) { watched.delete(video.video_id); });
+          saveWatched();
+          // Re-render so the table's checkboxes and row tints clear too.
+          render(qEl.value);
+        });
+
+        wrap.appendChild(bar);
+        wrap.appendChild(text);
+        wrap.appendChild(reset);
+        refresh();
+        return { element: wrap, refresh: refresh };
+      }
+
+      function buildSequenceTable(group, query, onToggle) {
         const table = document.createElement('table');
 
         const caption = document.createElement('caption');
@@ -594,6 +753,7 @@
         const thead = document.createElement('thead');
         const headRow = document.createElement('tr');
         [
+          { text: 'Seen', className: 'seen' },
           { text: '#', className: 'seq' },
           { text: 'Title', className: '' },
           { text: 'Date', className: 'date' },
@@ -612,6 +772,32 @@
         const tbody = document.createElement('tbody');
         group.videos.forEach(function (video) {
           const row = document.createElement('tr');
+          if (watched.has(video.video_id)) row.className = 'watched';
+
+          // "Watched" checkbox: toggling it updates the private localStorage
+          // set, tints the row, and refreshes this series' progress line via
+          // onToggle - no full re-render, so scroll position and focus stay put.
+          const seenCell = document.createElement('td');
+          seenCell.className = 'seen';
+          seenCell.setAttribute('data-label', 'Watched');
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.className = 'seen-box';
+          checkbox.checked = watched.has(video.video_id);
+          checkbox.setAttribute('aria-label', 'Mark "' + video.title + '" watched');
+          checkbox.addEventListener('change', function () {
+            if (checkbox.checked) {
+              watched.add(video.video_id);
+              row.className = 'watched';
+            } else {
+              watched.delete(video.video_id);
+              row.className = '';
+            }
+            saveWatched();
+            if (typeof onToggle === 'function') onToggle();
+          });
+          seenCell.appendChild(checkbox);
+          row.appendChild(seenCell);
 
           const seqCell = document.createElement('td');
           seqCell.className = 'seq';
@@ -729,6 +915,16 @@
           heading.appendChild(count);
           section.appendChild(heading);
 
+          // Watch-progress: how far through this series the reader is, with a
+          // resume link. Only for a multi-video series - a single video's own
+          // checkbox already says everything a progress bar would.
+          let progressRefresh = null;
+          if (group.count > 1) {
+            const progress = buildWatchProgress(group);
+            section.appendChild(progress.element);
+            progressRefresh = progress.refresh;
+          }
+
           // Binge helper: one click copies every video URL in this series, in
           // watch order, so a long series (the whole point of this catalogue)
           // can be queued into a text file or a browser in one go rather than
@@ -738,7 +934,9 @@
             section.appendChild(buildCopyAllControl(group));
           }
 
-          section.appendChild(buildSequenceTable(group, query));
+          // The table's checkboxes drive the progress block above, so a toggle
+          // refreshes it in place rather than re-rendering the whole page.
+          section.appendChild(buildSequenceTable(group, query, progressRefresh));
 
           // Anything a reader needs to know before working through this
           // sequence: a session the channel never posted, one uploaded twice,

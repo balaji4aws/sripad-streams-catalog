@@ -36,6 +36,7 @@ class StubElement {
     this.listeners = {};
     this._text = '';
     this.className = '';
+    this.style = {}; // enough for the progress bar's fill.style.width
   }
 
   set textContent(value) {
@@ -139,7 +140,21 @@ class StubTextNode {
  * `window.matchMedia('(max-width: 480px)').matches` check Feature 4's topic
  * truncation reads.
  */
-function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow = false } = {}) {
+// A tiny in-memory stand-in for window.localStorage. `seedWatched`, when
+// given, pre-stores the watched-ids list under the page's storage key so a
+// test can load the page as a returning reader.
+function makeStorage(seedWatched) {
+  const map = new Map();
+  if (seedWatched) map.set('sripad-streams-watched-v1', JSON.stringify(seedWatched));
+  return {
+    getItem: (key) => (map.has(key) ? map.get(key) : null),
+    setItem: (key, value) => { map.set(key, String(value)); },
+    removeItem: (key) => { map.delete(key); },
+    _raw: () => map.get('sripad-streams-watched-v1') || null
+  };
+}
+
+function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow = false, seedWatched = null, storage = makeStorage(seedWatched) } = {}) {
   const html = readFileSync(join(repoRoot, 'search.html'), 'utf8');
   const inline = html.split('<script>')[1].split('</script>')[0];
 
@@ -181,7 +196,8 @@ function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow 
       search: locationSearch,
       href: 'http://localhost/search.html' + locationSearch
     },
-    matchMedia: () => ({ matches: narrow })
+    matchMedia: () => ({ matches: narrow }),
+    localStorage: storage
   };
 
   // `navigator` is never passed into the inline script as a parameter (only
@@ -196,6 +212,7 @@ function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow 
 
   return {
     elements,
+    storage,
     /** Let the script's promise chain settle. */
     settle: () => new Promise((resolve) => setImmediate(resolve))
   };
@@ -297,7 +314,9 @@ test('typing renders one section per matching sequence, in watch order', async (
   assert.match(sections[0].findAll('h2')[0].textContent,
     /Satyatma Sandhya \(Kannada\) \(2 videos, watch in order below\)/);
 
-  const links = sections[0].findAll('a');
+  // Scope to the table body: a multi-video series also has a "Next up" resume
+  // link in its progress block, which is not a title link.
+  const links = sections[0].findAll('tbody')[0].findAll('a');
   assert.deepEqual(links.map((a) => a.textContent),
     ['Satyatma Sandhya Kannada Day1', 'Satyatma Sandhya Kannada Final Day']);
   // Oldest first, so the sequence reads as watch order.
@@ -329,7 +348,7 @@ test('each result table is described and its headers are marked as headers', asy
   assert.equal(caption.className, 'visually-hidden', 'the caption is for screen readers only');
 
   const headers = section.findAll('th');
-  assert.deepEqual(headers.map((th) => th.textContent), ['#', 'Title', 'Date', 'Min', 'Views']);
+  assert.deepEqual(headers.map((th) => th.textContent), ['Seen', '#', 'Title', 'Date', 'Min', 'Views']);
   assert.ok(headers.every((th) => th.scope === 'col'));
 });
 
@@ -341,7 +360,7 @@ test('titles are written as text, never as markup', async () => {
   page.elements.q.value = 'manimanjari';
   page.elements.q.dispatch('input');
 
-  const link = page.elements.results.children[0].findAll('a')[0];
+  const link = page.elements.results.children[0].findAll('tbody')[0].findAll('a')[0];
   // textContent, not innerHTML: the string is shown, not interpreted.
   assert.equal(link.textContent, '<img src=x onerror="alert(1)">');
 });
@@ -672,6 +691,114 @@ test('date and duration cells carry a data-label for the narrow stacked-table CS
   assert.equal(viewsCell.getAttribute('data-label'), 'Views');
 });
 
+// --- watch-progress tracking ------------------------------------------------
+
+const progressText = (section) =>
+  section.findAll('span').find((s) => s.className === 'watch-progress-text');
+const watchedRows = (section) =>
+  section.findAll('tr').filter((r) => r.className === 'watched');
+const resetButton = (section) =>
+  section.findAll('button').find((b) => b.className === 'watch-reset');
+
+function manimanjariSection(page) {
+  page.elements.q.value = 'manimanjari';
+  page.elements.q.dispatch('input');
+  return page.elements.results.children[0];
+}
+
+test('each video row carries an unchecked watched checkbox by default', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  const section = manimanjariSection(page);
+
+  const boxes = section.findAll('input');
+  assert.equal(boxes.length, 3, 'one checkbox per video');
+  assert.ok(boxes.every((b) => b.type === 'checkbox' && b.checked === false));
+  assert.ok(boxes.every((b) => /^Mark ".+" watched$/.test(b.getAttribute('aria-label'))));
+  // Nothing watched yet: progress reads 0 of 3, next up is Day1.
+  assert.match(progressText(section).textContent, /0 of 3 watched · Next up:.*Manimanjari Kannada Day1/);
+});
+
+test('checking a box tints the row, updates progress, and persists privately', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  const section = manimanjariSection(page);
+  const boxes = section.findAll('input');
+
+  boxes[0].checked = true;
+  boxes[0].dispatch('change');
+
+  assert.equal(watchedRows(section).length, 1, 'the watched row is tinted');
+  assert.match(progressText(section).textContent, /1 of 3 watched · Next up:.*Manimanjari Kannada Day2/);
+  // Next-up is a resume link to the next unwatched video.
+  const nextLink = progressText(section).findAll('a')[0];
+  assert.equal(nextLink.href, 'https://www.youtube.com/watch?v=c2');
+  // Persisted to localStorage, keyed by video_id.
+  assert.deepEqual(JSON.parse(page.storage._raw()), ['c1']);
+});
+
+test('watching every video shows the complete message and no next-up link', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  const section = manimanjariSection(page);
+
+  section.findAll('input').forEach((box) => { box.checked = true; box.dispatch('change'); });
+
+  assert.match(progressText(section).textContent, /All 3 watched/);
+  assert.equal(progressText(section).findAll('a').length, 0, 'nothing left to resume');
+  assert.deepEqual(JSON.parse(page.storage._raw()).sort(), ['c1', 'c2', 'c3']);
+});
+
+test('a returning reader loads with their watched boxes checked and progress restored', async () => {
+  const page = loadPage({ fetchResult: { body: catalog }, seedWatched: ['c1', 'c2'] });
+  await page.settle();
+  const section = manimanjariSection(page);
+
+  const boxes = section.findAll('input');
+  assert.deepEqual(boxes.map((b) => b.checked), [true, true, false]);
+  assert.equal(watchedRows(section).length, 2);
+  assert.match(progressText(section).textContent, /2 of 3 watched · Next up:.*Manimanjari Kannada Day3/);
+});
+
+test('Reset clears the series progress and the stored state', async () => {
+  const page = loadPage({ fetchResult: { body: catalog }, seedWatched: ['c1', 'c2'] });
+  await page.settle();
+  let section = manimanjariSection(page);
+
+  resetButton(section).dispatch('click');
+  section = page.elements.results.children[0]; // render() rebuilt the section
+
+  assert.equal(watchedRows(section).length, 0);
+  assert.ok(section.findAll('input').every((b) => b.checked === false));
+  assert.match(progressText(section).textContent, /0 of 3 watched/);
+  assert.deepEqual(JSON.parse(page.storage._raw() || '[]'), []);
+});
+
+test('a single-video series has a checkbox but no progress bar', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  page.elements.q.value = 'english';
+  page.elements.q.dispatch('input');
+  const section = page.elements.results.children[0];
+
+  assert.equal(section.findAll('input').length, 1, 'still markable');
+  assert.equal(section.findAll('div').filter((d) => d.className === 'watch-progress').length, 0);
+});
+
+test('with localStorage unavailable the page still renders and toggles in memory', async () => {
+  // storage: null (not undefined, so the default stays out of the way) models
+  // a browser with no usable localStorage - a private window, storage disabled.
+  const page = loadPage({ fetchResult: { body: catalog }, storage: null });
+  await page.settle();
+  const section = manimanjariSection(page);
+
+  const box = section.findAll('input')[0];
+  box.checked = true;
+  box.dispatch('change'); // must not throw despite no store
+  assert.equal(watchedRows(section).length, 1, 'still works for this session');
+  assert.match(progressText(section).textContent, /1 of 3 watched/);
+});
+
 // --- match highlighting ----------------------------------------------------
 
 test('a matching search bolds the matched word in the title and the heading', async () => {
@@ -687,7 +814,7 @@ test('a matching search bolds the matched word in the title and the heading', as
     'the series heading bolds the matched word');
   assert.ok(headingMarks.every((m) => m.className === 'match'));
 
-  const link = section.findAll('a')[0];
+  const link = section.findAll('tbody')[0].findAll('a')[0];
   const linkMarks = link.findAll('mark');
   assert.ok(linkMarks.some((m) => /Satyatma/i.test(m.textContent)),
     'the video title bolds the matched word');
@@ -702,7 +829,7 @@ test('highlighting marks only matched words, leaving the rest of the title plain
   page.elements.q.value = 'kannada';
   page.elements.q.dispatch('input');
 
-  const link = page.elements.results.children[0].findAll('a')[0];
+  const link = page.elements.results.children[0].findAll('tbody')[0].findAll('a')[0];
   const marks = link.findAll('mark');
   assert.ok(marks.length >= 1);
   assert.ok(marks.every((m) => /kannada/i.test(m.textContent)),
