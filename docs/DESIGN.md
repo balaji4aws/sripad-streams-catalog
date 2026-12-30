@@ -11,7 +11,7 @@ understand the whole system.
 
 ### 1.1 The situation
 
-A YouTube channel has 342 recorded live streams. These are devotional lectures, classes, and
+A YouTube channel has 512 recordings. These are devotional lectures, classes, and
 readings, delivered across several long-running series, in three languages (Kannada, Marathi,
 and English). The channel has no playlists. Every video sits in one long list on the channel's
 "Streams" tab, sorted only by upload date.
@@ -20,7 +20,7 @@ and English). The channel has no playlists. Every video sits in one long list on
 
 A viewer who wants to watch a specific series faces three separate problems:
 
-1. **Finding the videos.** The videos for one series are scattered across the full list of 342,
+1. **Finding the videos.** The videos for one series are scattered across the full list of 512,
    mixed in with videos from every other series.
 2. **Not knowing the order.** Even after finding a handful of matching videos, nothing tells the
    viewer which one comes first, second, or last. Series were recorded over months or years, with
@@ -94,7 +94,7 @@ This project deliberately uses the smallest possible set of tools:
 | The search page | Plain HTML, CSS, and JavaScript — no framework, no build step | The page does one job (search a small list and show it back nicely). A framework would add complexity without adding capability here. |
 | Tests | `unittest` (Python standard library) and `node --test` (built into Node) | Both ship with their runtime, so the tests run with nothing installed — which keeps the promise that a reader can clone this and run it immediately. |
 | Linting | [`ruff`](https://docs.astral.sh/ruff/), configured in `pyproject.toml` | The one development dependency. Config lives in the repository so a local run and CI flag the same things. |
-| Data storage between steps | Plain JSON and CSV files | No database needed for 342 rows of data. Files are easy to inspect, easy to version, and easy to hand to someone else. |
+| Data storage between steps | Plain JSON files | No database needed for ~500 rows of data. Files are easy to inspect, easy to version, and easy to hand to someone else. |
 
 There is no server, no database, and no build pipeline. Every part of this project can be run and
 understood by reading it directly.
@@ -150,13 +150,13 @@ view count from the channel's Streams tab. Saves the result to `data/raw_playlis
 
 - **It does not fetch video descriptions.** A spot-check across a sample of videos on this
   channel found every description empty. There is nothing to gain from fetching them, so the
-  fetch step skips it entirely — this keeps the download fast (one request, not 342).
+  fetch step skips it entirely — this keeps the download fast (one request, not 512).
 - **It does not use `yt-dlp`'s "approximate date" feature**, even though that feature sounds like
   exactly what is needed. It was tried and rejected: on this channel, it returned a small number
   of made-up placeholder dates, each one reused across dozens of unrelated videos (one single
   fake date was attached to 67 different videos). A genuine upload date for every video would
   require opening each video's page individually, which takes several seconds per video with the
-  login step this channel requires — for 342 videos that is 25 minutes or more. Given titles
+  login step this channel requires — for 512 videos that is well over half an hour. Given titles
   already carry real, useful date information most of the time (see Step 2), that trade-off was
   not worth it for this project's goal.
 - **It reads login cookies from a local Chrome browser.** YouTube blocks plain, un-authenticated
@@ -209,7 +209,7 @@ general*, and the **first matching rule wins**. For example:
   one-off talks) is checked only after every more specific series name has already been ruled
   out, so it only catches videos that truly don't belong to a bigger, named series.
 - If nothing matches at all, the video is placed in `"Uncategorized / Other"` rather than being
-  forced into the wrong bucket. Out of 342 videos, exactly one landed here.
+  forced into the wrong bucket. Out of 512 videos, exactly one landed here.
 
 This produces **40 series** in total.
 
@@ -310,7 +310,7 @@ of truth everywhere it exists; the real upload date is used only to fill a genui
 **Why this is its own separate script, run only for a handful of videos, instead of just having
 `fetch.py` grab every video's real date up front:** opening one video's page individually — the
 only way to get its real upload date — takes several seconds with the login this channel
-requires. Doing that for all 342 videos would take 25 minutes or more, which is not worth it when
+requires. Doing that for all 512 videos would take well over half an hour, which is not worth it when
 the vast majority of titles already state a usable date on their own (see 4.2.2). Doing it only
 for the small remainder that truly need it keeps this extra step fast, while still giving every
 video in the catalog a real date.
@@ -667,7 +667,7 @@ often as useful as fixing it:
   needs to be run again any time the catalog is refreshed with newly uploaded videos, to pick up
   any brand-new video that also happens to have no date in its title.
 - **Series-matching is rule-based, not manually checked video by video.** It was validated by
-  checking that only one video (out of 342) failed to match any rule, but an unusually worded
+  checking that only one video (out of 512) failed to match any rule, but an unusually worded
   title for an existing series could theoretically still be missed or mis-matched. Adding a new
   series, or fixing a mismatch, means adding or adjusting one line in the rule list in
   `categorize.py`.
@@ -685,8 +685,8 @@ often as useful as fixing it:
 The channel keeps streaming, so a catalogue built once is wrong soon after. Two things address that.
 
 **The page says how current it is.** `output/catalog_meta.json` records the date the channel was
-scanned and the date the next scan is due, and `search.html` shows both under the heading — "342
-recordings · channel last scanned 7 September 2026 · next scan due 21 September 2026". Once that due
+scanned and the date the next scan is due, and `search.html` shows both under the heading — "512
+recordings · channel last scanned 29 December 2026 · next scan due 12 January 2027". Once that due
 date passes, the wording changes to say the scan is overdue and that anything newer is missing, so a
 reader can tell a stale catalogue from a complete one without having to check the commit history.
 
@@ -850,12 +850,12 @@ any pair drops below AA, so a future colour change cannot quietly regress this.
 
 The catalogue originally covered only the channel's Streams tab, 342 recordings. That turned out to
 be a real gap rather than a scoping choice: YouTube splits this channel's recordings across
-`/streams` (live sessions, 342) and `/videos` (regular uploads, 123), and the second tab is not
+`/streams` (live sessions, 379) and `/videos` (regular uploads, 133), and the second tab is not
 incidental.
 
 ### 9.1 What was missing
 
-- **Bhagavata Saroddhara — 108 videos, sessions 1 to 102, no gaps, 92 hours.** The channel's longest
+- **Bhagavata Saroddhara — 118 videos, sessions 1 to 112, no gaps, about 101 hours.** The channel's longest
   and most complete series, larger than anything on the Streams tab, and entirely absent from the
   catalogue.
 - **Eleven more Pratah Sankalpa Gadya sessions.** This is the worse of the two problems, because it
@@ -893,7 +893,7 @@ several of its dates carry typos — one reads `3oth Nov` with a letter *o*, and
 between December 2024 and February 2025 and plainly means 2025. Neither the listing order nor the
 dates can be trusted for this series.
 
-But its titles number every session, 1 to 102, with no gaps. That is the teacher's own statement of
+But its titles number every session, 1 to 112, with no gaps. That is the teacher's own statement of
 the order, which beats anything this project could infer from position or date. So `order_videos()`
 in `build_sequences.py` uses the session number **when every video in a sequence states one**, and
 falls back to merged channel position otherwise.
@@ -949,7 +949,7 @@ and this section records what was decided and why, so nobody quietly reverses it
 
 ### 10.1 An assumed language, stated as assumed
 
-200 videos name no language anywhere in their titles - 108 of them the whole Bhagavata Saroddhara
+220 videos name no language anywhere in their titles - 118 of them the whole Bhagavata Saroddhara
 series. Leaving them in a separate "Language not stated" group was accurate but not much use to a
 reader trying to find Kannada teaching.
 
