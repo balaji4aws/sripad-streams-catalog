@@ -35,7 +35,7 @@ this.
 the name of a topic or a series — or pick one from the list of topics. That's it: nothing to
 download, nothing to sign in to, and it's free. Every result links straight to the video on YouTube.
 
-## Key Features
+## Product Features
 
 - **Watch-in-order lists.** Each series is numbered from the first session to the last, so you
   always know where to begin and what comes next.
