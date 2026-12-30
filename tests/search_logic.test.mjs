@@ -18,7 +18,7 @@ import test from 'node:test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, highlightSegments, watchProgress, seriesTime, formatMinutes, continueWatching, availableLanguages, applyFilterSort, playAllUrl, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
+const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, highlightSegments, watchProgress, sessionQueryString, seriesTime, formatMinutes, continueWatching, availableLanguages, applyFilterSort, playAllUrl, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
   require(join(repoRoot, 'search.js'));
 
 /** Collapse highlightSegments output to a readable "[matched] plain" string. */
@@ -459,6 +459,21 @@ test('watchProgress handles an empty series without crashing', () => {
   assert.deepEqual(p, { watched: 0, total: 0, nextUp: null, complete: false });
   const q = watchProgress(undefined, new Set());
   assert.equal(q.total, 0);
+});
+
+// --- session deep link (sessionQueryString) ---------------------------------
+
+test('sessionQueryString builds a series+session deep link that round-trips', () => {
+  const qs = sessionQueryString('Bhagavata Saroddhara (Kannada)', 11);
+  const p = new URLSearchParams(qs);
+  assert.equal(p.get('series'), 'Bhagavata Saroddhara (Kannada)');
+  assert.equal(p.get('session'), '11');
+});
+
+test('sessionQueryString omits session when there is none (plain series link)', () => {
+  assert.equal(new URLSearchParams(sessionQueryString('X', '')).has('session'), false);
+  assert.equal(new URLSearchParams(sessionQueryString('X', null)).has('session'), false);
+  assert.equal(new URLSearchParams(sessionQueryString('X', 3)).get('series'), 'X');
 });
 
 // --- series running time (seriesTime / formatMinutes) -----------------------

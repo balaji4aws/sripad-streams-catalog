@@ -121,6 +121,9 @@ limitations are in section 6.
 - Every video links straight to YouTube (new tab, `rel="noopener noreferrer"`); nothing is copied or
   re-hosted.
 - "Copy link to this search" produces a `?q=` link that reopens the same results.
+- Deep link to a session: the session number in each row is a button that copies a
+  `?series=<label>&session=<n>` link; opening it pre-fills the search with that series and scrolls
+  to (and briefly flashes) that session, so "start at session 47" is shareable.
 - "Copy all N links" (binge helper): one click copies every video URL of a series, in watch order,
   newline-separated, to paste into a browser or a text file and work through a long series in one
   sitting. Shown only on a multi-video series; falls back to a "select and copy yourself" message if

@@ -481,6 +481,19 @@
   }
 
   /**
+   * The query string for a deep link to one session of a series:
+   * "series=<label>&session=<seq>", URL-encoded. The page prefixes the page
+   * URL; opening it pre-fills the search with the series and scrolls to that
+   * session. `seq` is omitted when absent, giving a plain series link.
+   */
+  function sessionQueryString(seriesLabel, seq) {
+    const params = new URLSearchParams();
+    params.set('series', String(seriesLabel == null ? '' : seriesLabel));
+    if (seq != null && String(seq) !== '') params.set('session', String(seq));
+    return params.toString();
+  }
+
+  /**
    * Total, watched and remaining running time of a series, in minutes, from
    * each video's duration_min. Watched time sums only the videos in
    * `watchedSet`, so remaining = total - watched tells a reader how much
@@ -668,6 +681,7 @@
     suggestGroups: suggestGroups,
     seriesLinksText: seriesLinksText,
     watchProgress: watchProgress,
+    sessionQueryString: sessionQueryString,
     seriesTime: seriesTime,
     formatMinutes: formatMinutes,
     continueWatching: continueWatching,

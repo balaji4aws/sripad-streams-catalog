@@ -966,7 +966,50 @@ test('once every video is watched, jump disappears but Show-watched remains', as
   assert.match(hideBtn(section).textContent, /Hide 12 watched/);
 });
 
-// --- language filter + sort -------------------------------------------------
+// --- session deep link ------------------------------------------------------
+
+test('a ?series=&session= deep link opens that series and flashes the session', async () => {
+  const page = loadPage({
+    fetchResult: { body: catalog },
+    locationSearch: '?series=Manimanjari%20(Kannada)&session=2'
+  });
+  await page.settle();
+
+  assert.equal(page.elements.q.value, 'Manimanjari (Kannada)', 'box pre-filled with the series');
+  const section = page.elements.results.findAll('section').find((s) => s.className === 'group');
+  const flashed = section.findAll('tr').filter((r) => /\bflash\b/.test(r.className));
+  assert.equal(flashed.length, 1, 'exactly the targeted session row is flashed');
+  const seq = flashed[0].findAll('td').find((td) => td.className === 'seq');
+  assert.equal(seq.textContent, '2/3', 'session #2 is the flashed row');
+});
+
+test('a plain ?series= deep link (no session) just opens the series, nothing flashed', async () => {
+  const page = loadPage({
+    fetchResult: { body: catalog },
+    locationSearch: '?series=Manimanjari%20(Kannada)'
+  });
+  await page.settle();
+  assert.equal(page.elements.q.value, 'Manimanjari (Kannada)');
+  const section = page.elements.results.findAll('section').find((s) => s.className === 'group');
+  assert.equal(section.findAll('tr').filter((r) => /\bflash\b/.test(r.className)).length, 0);
+});
+
+test('the session number copies a deep link back to that session', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  const section = manimanjariSection(page);
+
+  const seqButton = section.findAll('button').find((b) => b.className === 'seq-link');
+  assert.ok(seqButton, 'the session number is a copy-link button');
+  assert.equal(seqButton.textContent, '1/3');
+  seqButton.dispatch('click');
+
+  // No clipboard in the stub, so the status region carries the link (the
+  // builder runs on both the success and fallback paths).
+  const status = page.elements['copy-link-status'].textContent;
+  assert.match(status, /series=Manimanjari/);
+  assert.match(status, /session=1/);
+});
 
 const filterBar = (page) =>
   page.elements.results.findAll('div').find((d) => d.className === 'filter-bar');
