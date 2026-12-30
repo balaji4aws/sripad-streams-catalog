@@ -622,41 +622,63 @@
       }
     }
 
-    /* Dark mode: follow the OS/browser preference. Most colours are CSS
-       variables, so overriding :root recolours text, borders and links; the
-       few hardcoded surfaces (buttons, highlights, row tints) are overridden
-       by selector. Placed last so it wins over the light rules above when the
-       preference is dark. Greys keep small text readable on the dark page. */
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --ink: #e9e4dc;
-        --ink-muted: #b6afa4;
-        --ink-subtle: #a49d91;
-        --line: #4a443c;
-        --line-soft: #37322b;
-        --link: #7cb0f2;
-        --focus: #7cb0f2;
-      }
-      body { background: #17130f; }
-      #q, #q-listbox, .filter-select, .catch-up-select {
-        background: #221c16;
-        color: var(--ink);
-        border-color: #5a5248;
-      }
-      #q::placeholder { color: var(--ink-subtle); }
-      .topic-box, .copy-all-btn, .series-jump, .series-hide, .watch-reset {
-        background: #262019;
-        border-color: #5a5248;
-      }
-      .topic-box:hover, .copy-all-btn:hover,
-      .combobox-option:hover, .combobox-option.active { background: #2b384a; }
-      mark.match, tbody tr.flash { background: #5e4a16; }
-      tbody tr.watched { background: #1b241b; }
-      tbody tr.watched a.watch { color: #9cbf9c; }
-      .suggest-link:hover { color: var(--link); }
-      .note { background: #241f16; }
-      .progress-bar > span { background: #5bbf61; }
+    /* Dark mode is applied by a data-theme="dark" attribute on <html>, set
+       before first paint by the head script and changed by the theme toggle,
+       so the reader can override the OS setting. Preference 'auto' resolves to
+       light/dark from the OS; an explicit choice wins and persists. Most
+       colours are CSS variables (recoloured via :root), the few hardcoded
+       surfaces are overridden by selector. Greys keep small text readable. */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e9e4dc;
+      --ink-muted: #b6afa4;
+      --ink-subtle: #a49d91;
+      --line: #4a443c;
+      --line-soft: #37322b;
+      --link: #7cb0f2;
+      --focus: #7cb0f2;
     }
+    :root[data-theme="light"] { color-scheme: light; }
+    [data-theme="dark"] body { background: #17130f; }
+    [data-theme="dark"] #q,
+    [data-theme="dark"] #q-listbox,
+    [data-theme="dark"] .filter-select,
+    [data-theme="dark"] .catch-up-select { background: #221c16; color: var(--ink); border-color: #5a5248; }
+    [data-theme="dark"] #q::placeholder { color: var(--ink-subtle); }
+    [data-theme="dark"] .topic-box,
+    [data-theme="dark"] .copy-all-btn,
+    [data-theme="dark"] .series-jump,
+    [data-theme="dark"] .series-hide,
+    [data-theme="dark"] .watch-reset { background: #262019; border-color: #5a5248; }
+    [data-theme="dark"] .topic-box:hover,
+    [data-theme="dark"] .copy-all-btn:hover,
+    [data-theme="dark"] .combobox-option:hover,
+    [data-theme="dark"] .combobox-option.active { background: #2b384a; }
+    [data-theme="dark"] mark.match,
+    [data-theme="dark"] tbody tr.flash { background: #5e4a16; }
+    [data-theme="dark"] tbody tr.watched { background: #1b241b; }
+    [data-theme="dark"] tbody tr.watched a.watch { color: #9cbf9c; }
+    [data-theme="dark"] .suggest-link:hover { color: var(--link); }
+    [data-theme="dark"] .note { background: #241f16; }
+    [data-theme="dark"] .progress-bar > span { background: #5bbf61; }
+
+    /* The theme toggle, pinned top-right. */
+    #theme-toggle {
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 30;
+      font: inherit;
+      font-size: 13px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--bg-surface, #f7f7f7);
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    [data-theme="dark"] #theme-toggle { background: #262019; border-color: #5a5248; }
+    #theme-toggle:hover { border-color: var(--link); color: var(--link); }
 
     /* Design pass: the per-series utility controls (Reset, catch-up, jump,
        hide, play-all, copy-all) had accreted into several heavy, equal-weight
@@ -689,9 +711,30 @@
       }
     }
   </style>
+  <script>
+    /* Set the theme BEFORE first paint so there is no light/dark flash.
+       'sripad-theme' in localStorage holds the reader's choice; absent or
+       'auto' follows the OS. The toggle button (wired in the main script) is
+       what changes it. Kept tiny and standalone on purpose. */
+    (function () {
+      try {
+        var pref = localStorage.getItem('sripad-theme') || 'auto';
+        var osDark = window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var dark = pref === 'dark' || (pref !== 'light' && osDark);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
 </head>
 
 <body>
+
+  <!-- Light/dark toggle. Starts on "Auto" (follows the OS); clicking cycles
+       Auto -> Light -> Dark and remembers the choice. -->
+  <button id="theme-toggle" type="button" aria-label="Theme: follow system"></button>
 
   <h1>Sripad K — Sequenced Video Search</h1>
   <p class="hint">
@@ -753,6 +796,44 @@
       const copyLinkStatusEl = document.getElementById('copy-link-status');
       const listboxEl = document.getElementById('q-listbox');
       const continueEl = document.getElementById('continue');
+      const themeToggleEl = document.getElementById('theme-toggle');
+
+      // Light/dark toggle. The head script already set the initial theme (no
+      // flash); this wires the button to cycle Auto -> Light -> Dark, persist
+      // the choice, and — while on Auto — keep following the OS if it changes.
+      (function () {
+        const KEY = 'sripad-theme';
+        const LABELS = { auto: 'Theme: Auto', light: 'Theme: Light', dark: 'Theme: Dark' };
+        const osDark = function () {
+          return !!(window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        };
+        let pref;
+        try { pref = window.localStorage.getItem(KEY) || 'auto'; } catch (e) { pref = 'auto'; }
+        if (catalogSearch.THEME_ORDER.indexOf(pref) === -1) pref = 'auto';
+
+        function apply() {
+          document.documentElement.setAttribute('data-theme',
+            catalogSearch.effectiveTheme(pref, osDark()));
+          themeToggleEl.textContent = LABELS[pref];
+          themeToggleEl.setAttribute('aria-label',
+            'Theme: ' + pref + '. Click to change (Auto, Light, Dark).');
+        }
+        apply();
+
+        themeToggleEl.addEventListener('click', function () {
+          pref = catalogSearch.nextTheme(pref);
+          try { window.localStorage.setItem(KEY, pref); } catch (e) { /* ignore */ }
+          apply();
+        });
+
+        if (window.matchMedia) {
+          const mq = window.matchMedia('(prefers-color-scheme: dark)');
+          const onOsChange = function () { if (pref === 'auto') apply(); };
+          if (mq.addEventListener) mq.addEventListener('change', onOsChange);
+          else if (mq.addListener) mq.addListener(onOsChange);
+        }
+      })();
 
       // A shareable link: search.html?q=<term> pre-fills the search box with
       // that term, so opening a shared link shows the same results

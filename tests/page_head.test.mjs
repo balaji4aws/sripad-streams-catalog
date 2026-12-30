@@ -1,0 +1,63 @@
+/**
+ * Static checks for the page <head> and appearance: social-link previews
+ * (Open Graph + Twitter Card), the favicon, dark-mode support, and the
+ * theme colour. These were previously only verified live in a browser; this
+ * guards them in the no-browser suite so a future edit can't quietly drop a
+ * share tag or the dark palette.
+ *
+ * Run with:  node --test tests/*.test.mjs
+ */
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync, statSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import test from 'node:test';
+
+const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
+const html = readFileSync(join(repoRoot, 'search.html'), 'utf8');
+const head = html.slice(0, html.indexOf('</head>'));
+
+test('Open Graph tags are present and complete', () => {
+  for (const prop of ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:url', 'og:image', 'og:image:width', 'og:image:height']) {
+    assert.ok(new RegExp(`property="${prop}"`).test(head), 'missing ' + prop);
+  }
+  // og:image is an absolute https URL ending in the share image.
+  assert.match(head, /property="og:image"\s+content="https:\/\/[^"]+\/og-image\.png"/);
+});
+
+test('Twitter Card tags are present', () => {
+  assert.match(head, /name="twitter:card"\s+content="summary_large_image"/);
+  for (const name of ['twitter:title', 'twitter:description', 'twitter:image']) {
+    assert.ok(new RegExp(`name="${name}"`).test(head), 'missing ' + name);
+  }
+});
+
+test('the share image exists and is non-empty', () => {
+  const p = join(repoRoot, 'og-image.png');
+  assert.ok(existsSync(p), 'og-image.png missing');
+  assert.ok(statSync(p).size > 10000, 'og-image.png looks too small');
+});
+
+test('a real SVG favicon replaces the empty placeholder', () => {
+  assert.match(head, /rel="icon"\s+href="data:image\/svg\+xml,/);
+  assert.doesNotMatch(head, /rel="icon"\s+href="data:,"/);
+});
+
+test('dark mode is declared, defined, and user-toggleable', () => {
+  assert.match(head, /name="color-scheme"\s+content="light dark"/);
+  assert.match(head, /name="theme-color"[^>]*media="\(prefers-color-scheme: light\)"/);
+  assert.match(head, /name="theme-color"[^>]*media="\(prefers-color-scheme: dark\)"/);
+  // Dark mode is a data-theme attribute (toggleable), not an OS-only media query.
+  assert.match(html, /\[data-theme="dark"\]\s*body\s*\{\s*background:/);
+  assert.match(html, /:root\[data-theme="dark"\]\s*\{/);
+  // A head script sets the theme before first paint (reads the saved choice,
+  // falls back to the OS) so there is no flash.
+  assert.match(head, /localStorage\.getItem\('sripad-theme'\)/);
+  assert.match(head, /setAttribute\('data-theme'/);
+  // A visible toggle button exists.
+  assert.match(html, /id="theme-toggle"/);
+});
+
+test('a plain-text description is set for search engines and shares', () => {
+  assert.match(head, /name="description"\s+content="[^"]{40,}"/);
+});

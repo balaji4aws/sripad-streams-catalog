@@ -165,7 +165,11 @@ function makeStorage(seedWatched) {
 
 function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow = false, seedWatched = null, storage = makeStorage(seedWatched) } = {}) {
   const html = readFileSync(join(repoRoot, 'search.html'), 'utf8');
-  const inline = html.split('<script>')[1].split('</script>')[0];
+  // The page's own (last) inline <script> is the app code. There is now also a
+  // tiny theme-init <script> in the head; take the LAST bare <script> block so
+  // the app script is extracted regardless of how many precede it.
+  const scripts = html.split('<script>');
+  const inline = scripts[scripts.length - 1].split('</script>')[0];
 
   const elements = {
     results: new StubElement('div'),
@@ -176,13 +180,16 @@ function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow 
     'copy-link': new StubElement('button'),
     'copy-link-status': new StubElement('div'),
     'q-listbox': new StubElement('ul'),
-    continue: new StubElement('section')
+    continue: new StubElement('section'),
+    'theme-toggle': new StubElement('button')
   };
   elements.q.value = initialQuery;
   elements['copy-link'].hidden = true;
   elements['q-listbox'].hidden = true;
 
+  const documentElement = new StubElement('html');
   const document = {
+    documentElement,
     getElementById: (id) => {
       const element = elements[id];
       if (!element) throw new Error(`stub DOM has no element with id "${id}"`);
@@ -224,6 +231,7 @@ function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow 
   return {
     elements,
     storage,
+    documentElement,
     /** Let the script's promise chain settle. */
     settle: () => new Promise((resolve) => setImmediate(resolve))
   };
@@ -964,6 +972,45 @@ test('once every video is watched, jump disappears but Show-watched remains', as
   assert.equal(jumpBtn(section).hidden, true, 'nothing left to jump to');
   assert.equal(hideBtn(section).hidden, false, 'can still fold the watched rows');
   assert.match(hideBtn(section).textContent, /Hide 12 watched/);
+});
+
+// --- theme toggle -----------------------------------------------------------
+
+test('the theme toggle starts on Auto and follows the OS preference', async () => {
+  // OS reports light (narrow:false path also drives matchMedia().matches=false).
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  assert.match(page.elements['theme-toggle'].textContent, /Auto/);
+  assert.equal(page.documentElement.getAttribute('data-theme'), 'light', 'auto + OS light -> light');
+});
+
+test('clicking the theme toggle cycles Auto -> Light -> Dark and persists', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  const btn = page.elements['theme-toggle'];
+
+  btn.dispatch('click'); // Auto -> Light
+  assert.match(btn.textContent, /Light/);
+  assert.equal(page.documentElement.getAttribute('data-theme'), 'light');
+  assert.equal(page.storage.getItem('sripad-theme'), 'light', 'choice persisted');
+
+  btn.dispatch('click'); // Light -> Dark
+  assert.match(btn.textContent, /Dark/);
+  assert.equal(page.documentElement.getAttribute('data-theme'), 'dark');
+  assert.equal(page.storage.getItem('sripad-theme'), 'dark');
+
+  btn.dispatch('click'); // Dark -> Auto
+  assert.match(btn.textContent, /Auto/);
+  assert.equal(page.storage.getItem('sripad-theme'), 'auto');
+});
+
+test('a returning reader with a saved dark choice loads dark', async () => {
+  const storage = makeStorage();
+  storage.setItem('sripad-theme', 'dark');
+  const page = loadPage({ fetchResult: { body: catalog }, storage });
+  await page.settle();
+  assert.match(page.elements['theme-toggle'].textContent, /Dark/);
+  assert.equal(page.documentElement.getAttribute('data-theme'), 'dark');
 });
 
 // --- session deep link ------------------------------------------------------

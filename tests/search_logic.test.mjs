@@ -18,7 +18,7 @@ import test from 'node:test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, highlightSegments, watchProgress, sessionQueryString, seriesTime, formatMinutes, continueWatching, availableLanguages, applyFilterSort, playAllUrl, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
+const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, highlightSegments, watchProgress, nextTheme, effectiveTheme, sessionQueryString, seriesTime, formatMinutes, continueWatching, availableLanguages, applyFilterSort, playAllUrl, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
   require(join(repoRoot, 'search.js'));
 
 /** Collapse highlightSegments output to a readable "[matched] plain" string. */
@@ -459,6 +459,25 @@ test('watchProgress handles an empty series without crashing', () => {
   assert.deepEqual(p, { watched: 0, total: 0, nextUp: null, complete: false });
   const q = watchProgress(undefined, new Set());
   assert.equal(q.total, 0);
+});
+
+// --- theme toggle (nextTheme / effectiveTheme) ------------------------------
+
+test('nextTheme cycles Auto -> Light -> Dark -> Auto', () => {
+  assert.equal(nextTheme('auto'), 'light');
+  assert.equal(nextTheme('light'), 'dark');
+  assert.equal(nextTheme('dark'), 'auto');
+  // An unrecognised value (indexOf -1) resolves to the first entry, 'auto'.
+  assert.equal(nextTheme('nonsense'), 'auto');
+});
+
+test('effectiveTheme: explicit wins, auto follows the OS', () => {
+  assert.equal(effectiveTheme('light', true), 'light');
+  assert.equal(effectiveTheme('dark', false), 'dark');
+  assert.equal(effectiveTheme('auto', true), 'dark');
+  assert.equal(effectiveTheme('auto', false), 'light');
+  // Anything unknown is treated as auto.
+  assert.equal(effectiveTheme('', true), 'dark');
 });
 
 // --- session deep link (sessionQueryString) ---------------------------------

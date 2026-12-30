@@ -480,6 +480,27 @@
     };
   }
 
+  // Theme preference cycle for the light/dark toggle: Auto (follow the OS) ->
+  // Light -> Dark -> Auto. "Auto" is the default so the page matches the
+  // system appearance until the reader overrides it.
+  const THEME_ORDER = ['auto', 'light', 'dark'];
+
+  /** The next preference when the toggle is clicked. */
+  function nextTheme(pref) {
+    const index = THEME_ORDER.indexOf(pref);
+    return THEME_ORDER[(index + 1) % THEME_ORDER.length];
+  }
+
+  /**
+   * The theme actually applied ('light' or 'dark') for a preference and the
+   * current OS setting: an explicit light/dark wins; 'auto' (or anything
+   * unrecognised) follows the OS.
+   */
+  function effectiveTheme(pref, prefersDark) {
+    if (pref === 'light' || pref === 'dark') return pref;
+    return prefersDark ? 'dark' : 'light';
+  }
+
   /**
    * The query string for a deep link to one session of a series:
    * "series=<label>&session=<seq>", URL-encoded. The page prefixes the page
@@ -681,6 +702,9 @@
     suggestGroups: suggestGroups,
     seriesLinksText: seriesLinksText,
     watchProgress: watchProgress,
+    THEME_ORDER: THEME_ORDER,
+    nextTheme: nextTheme,
+    effectiveTheme: effectiveTheme,
     sessionQueryString: sessionQueryString,
     seriesTime: seriesTime,
     formatMinutes: formatMinutes,
