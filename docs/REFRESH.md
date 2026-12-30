@@ -170,9 +170,11 @@ a new parsing bug turns up, add the case there before fixing it.
 
 **Where things live.** `src/categorize.py` holds the series rules (`RULES`) and all date parsing.
 `src/build_sequences.py` holds the language split and watch order. `search.js` holds the matching
-rules; `search.html` holds only rendering. `DESIGN.md` explains why each of them works the way it
-does — read the relevant section before changing behaviour, because most of the odd-looking rules
-exist to handle a specific real title.
+rules; `search.html` holds only rendering. `data/aliases.json` is a hand-curated list of search
+nicknames/alternate spellings (e.g. "rayaru" → Raghavendra); add verified ones there and re-run
+`build_sequences.py`. `DESIGN.md` explains why each of them works the way it does — read the
+relevant section before changing behaviour, because most of the odd-looking rules exist to handle a
+specific real title.
 
 **`data/known_video_ids.json` is a snapshot, not stale cruft.** It is written by `fetch.py` at the
 very start of a refresh, from whatever `raw_playlist.json` was on disk *before* that refresh's own

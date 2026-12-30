@@ -227,6 +227,16 @@ class BuildGroupsTests(unittest.TestCase):
         words = build_groups(rows)[0]["search_words"]
         self.assertEqual(words, sorted(set(words)))
 
+    def test_aliases_add_extra_searchable_words_to_the_matching_series(self):
+        rows = [row(1, "SriRaghavendra Swami", "SriRaghavendra Swami Marathi Day1")]
+        words = build_groups(rows, [("raghavendra", ["rayaru"])])[0]["search_words"]
+        self.assertIn("rayaru", words)
+
+    def test_aliases_do_not_leak_into_unrelated_series(self):
+        rows = [row(1, "Tulasi Stotra", "Tulasi Stotra Kannada Day1")]
+        words = build_groups(rows, [("raghavendra", ["rayaru"])])[0]["search_words"]
+        self.assertNotIn("rayaru", words)
+
     def test_empty_input_produces_no_groups(self):
         self.assertEqual(build_groups([]), [])
 

@@ -379,8 +379,40 @@ def sequence_label(category: str, language: str, *, assumed: bool = False) -> st
     return f"{category} ({suffix})"
 
 
-def build_groups(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Group rows into (category, language) sequences, ordered oldest-first."""
+def load_aliases(path: Path) -> list[tuple[str, list[str]]]:
+    """Load the hand-curated search-alias table, if present.
+
+    Each entry maps a trigger substring to extra searchable words. Missing or
+    unreadable files are not fatal: the catalogue just has no aliases. Returns a
+    list of (trigger_lowercased, [alias, ...]) pairs. See data/aliases.json.
+    """
+    if not path.exists():
+        return []
+    try:
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as err:
+        print(f"warning: ignoring unreadable {path}: {err}", file=sys.stderr)
+        return []
+    pairs: list[tuple[str, list[str]]] = []
+    for entry in (loaded.get("entries", []) if isinstance(loaded, dict) else []):
+        trigger = str(entry.get("when_title_contains", "")).lower().strip()
+        words = [str(w) for w in entry.get("aliases", []) if str(w).strip()]
+        if trigger and words:
+            pairs.append((trigger, words))
+    return pairs
+
+
+def build_groups(
+    rows: list[dict[str, Any]],
+    aliases: list[tuple[str, list[str]]] = (),
+) -> list[dict[str, Any]]:
+    """Group rows into (category, language) sequences, ordered oldest-first.
+
+    `aliases` is the optional (trigger, [word, ...]) table from load_aliases():
+    when a trigger is found in a sequence's searchable text, its words are added
+    to that sequence's search index, so a nickname a title never uses still
+    finds the series.
+    """
     # Keyed on category and language only. Whether the language was stated or
     # assumed is recorded per video, NOT used to split the group: doing that put
     # "Deva Pooja (Kannada)" beside "Deva Pooja (Kannada, assumed)" and made one
@@ -412,6 +444,13 @@ def build_groups(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
             language,
             *(item["title"].lower() for item in ordered),
         ])
+
+        # Add hand-curated aliases whose trigger appears in this sequence's text,
+        # so a nickname the titles never use (e.g. "rayaru" for Raghavendra) is
+        # searchable. They flow through normalize_words() like any other word.
+        alias_words = [word for trigger, words in aliases if trigger in searchable for word in words]
+        if alias_words:
+            searchable = " ".join([searchable, *alias_words])
 
         videos = [
             {
@@ -491,6 +530,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="Sequence JSON file the search page loads")
     parser.add_argument("--meta", dest="metafile", default=str(catalog_paths.CATALOG_META_JSON),
                         help="Catalog summary written by categorize.py")
+    parser.add_argument("--aliases", dest="aliasfile", default=str(catalog_paths.ALIASES),
+                        help="Hand-curated search-alias table (optional)")
     return parser.parse_args(argv)
 
 
@@ -507,7 +548,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: cannot use {infile}: {err}", file=sys.stderr)
         return 1
 
-    groups = build_groups(rows)
+    aliases = load_aliases(catalog_paths.resolve(args.aliasfile))
+    groups = build_groups(rows, aliases)
     meta = load_meta(catalog_paths.resolve(args.metafile))
 
     out_path: Path = catalog_paths.resolve(args.outfile)

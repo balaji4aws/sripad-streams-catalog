@@ -1,0 +1,6 @@
+{
+  "_note": "Hand-curated search aliases: nicknames and alternate spellings people might type that do not appear in the video titles. For each entry, when `when_title_contains` is found in a series' category or titles (case-insensitive substring), the words in `aliases` become searchable words for that series. This is applied by build_sequences.py at build time, so a search for an alias matches through the normal search logic. ONLY add aliases you are sure of: a wrong mapping sends people to the wrong teaching. Rebuild with `python3 src/build_sequences.py` after editing.",
+  "entries": [
+    { "when_title_contains": "raghavendra", "aliases": ["rayaru"] }
+  ]
+}
