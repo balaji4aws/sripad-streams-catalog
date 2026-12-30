@@ -34,9 +34,11 @@ this.
 
 ## How to use it?
 
-[Open the catalogue](https://balaji4aws.github.io/sripad-streams-catalog/search.html) and start typing
-the name of a topic or a series — or pick one from the list of topics. That's it: nothing to
-download, nothing to sign in to, and it's free. Every result links straight to the video on YouTube.
+1. [Open the catalogue](https://balaji4aws.github.io/sripad-streams-catalog/search.html).
+2. Type the name of a topic or a series — or just pick one from the list of topics.
+3. Click any video to watch it on YouTube.
+
+Nothing to download, nothing to sign in to, and it's free.
 
 ## Product Features
 
