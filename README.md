@@ -11,9 +11,12 @@
 
 ## What did I build?
 
-A simple web page that takes every class on the Sripad K YouTube channel and arranges it into clean,
-watch-in-order lists. You type a topic, and it gives you the whole series — numbered from the first
-session to the last — with a link to each video on YouTube.
+A simple web page that turns the Sripad K YouTube channel into something you can actually watch in
+order. It:
+
+- takes every class on the channel and sorts it into clean, series-by-series lists;
+- lets you type a topic and get the whole series back, numbered from the first session to the last;
+- links each video straight to YouTube, so you just click and watch.
 
 ## Why I built it?
 
