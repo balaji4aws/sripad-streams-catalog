@@ -413,6 +413,53 @@
   }
 
   /**
+   * The series a reader is part-way through, newest activity first, for a
+   * "Continue watching" home section.
+   *
+   * A group qualifies when some but not all of its videos are watched (a
+   * finished series has nothing to continue; an untouched one was never
+   * started). `watchedIds` is the watched set as an ARRAY in the order ids
+   * were added - exactly what the page stores - so "newest activity" is read
+   * from that order for free, with no separate timestamp store: a group ranks
+   * by the latest position any of its watched videos holds in the array, so
+   * the series you last ticked a box in floats to the top. Ties break on the
+   * label so the order is stable.
+   *
+   * Returns an array of { group, watched, total, nextUp }.
+   */
+  function continueWatching(groups, watchedIds) {
+    const list = groups || [];
+    const ids = watchedIds || [];
+    const order = new Map();
+    ids.forEach(function (id, index) { order.set(id, index); });
+    const watchedSet = new Set(ids);
+    const items = [];
+    list.forEach(function (group) {
+      const progress = watchProgress(group.videos, watchedSet);
+      if (progress.watched === 0 || progress.complete) return;
+      let recency = -1;
+      (group.videos || []).forEach(function (video) {
+        if (order.has(video.video_id)) {
+          recency = Math.max(recency, order.get(video.video_id));
+        }
+      });
+      items.push({
+        group: group,
+        watched: progress.watched,
+        total: progress.total,
+        nextUp: progress.nextUp,
+        recency: recency
+      });
+    });
+    items.sort(function (a, b) {
+      return (b.recency - a.recency) || String(a.group.label).localeCompare(String(b.group.label));
+    });
+    return items.map(function (item) {
+      return { group: item.group, watched: item.watched, total: item.total, nextUp: item.nextUp };
+    });
+  }
+
+  /**
    * Split display text into segments, marking which ones matched the query, so
    * the page can bold the part of a title (or series name) that caused the
    * result to show - including a fuzzy or transliteration match, where the
@@ -516,6 +563,7 @@
     suggestGroups: suggestGroups,
     seriesLinksText: seriesLinksText,
     watchProgress: watchProgress,
+    continueWatching: continueWatching,
     highlightSegments: highlightSegments,
     COMPLETION_LIMIT: COMPLETION_LIMIT,
     suggestCompletions: suggestCompletions,

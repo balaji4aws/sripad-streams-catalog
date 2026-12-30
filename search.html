@@ -341,6 +341,43 @@
     tbody tr.watched { background: #f1f8f1; }
     tbody tr.watched a.watch { color: #5a7a5a; }
 
+    /* "Continue watching" home section. Hidden entirely when empty so a reader
+       with no progress never sees a stray heading. */
+    #continue {
+      margin: 4px 0 20px;
+    }
+    #continue:empty { display: none; }
+    .continue-heading {
+      font-size: 16px;
+      margin: 0 0 8px;
+    }
+    .cw-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .cw-item:last-child { border-bottom: 0; }
+    .cw-title {
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--link);
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .cw-title:hover { text-decoration: underline; }
+    .cw-item .progress-bar {
+      margin: 6px 0;
+      max-width: 280px;
+    }
+    .cw-meta {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
     .note {
       margin: 10px 0 0;
       padding: 8px 10px;
@@ -486,6 +523,10 @@
   <button id="copy-link" type="button" class="topic-box" hidden>Copy link to this search</button>
   <div id="copy-link-status" role="status" aria-live="polite" class="visually-hidden"></div>
 
+  <!-- "Continue watching" - populated on the empty-query home view with the
+       series the reader is part-way through; empty (and hidden) otherwise. -->
+  <section id="continue"></section>
+
   <fieldset id="topics-group">
     <legend id="topics-label">Browse by topic (choose one to load it into the search box, then edit as needed):</legend>
     <div id="topics"></div>
@@ -517,6 +558,7 @@
       const copyLinkEl = document.getElementById('copy-link');
       const copyLinkStatusEl = document.getElementById('copy-link-status');
       const listboxEl = document.getElementById('q-listbox');
+      const continueEl = document.getElementById('continue');
 
       // A shareable link: search.html?q=<term> pre-fills the search box with
       // that term, so opening a shared link shows the same results
@@ -742,6 +784,68 @@
         return { element: wrap, refresh: refresh };
       }
 
+      // The "Continue watching" home section: the series the reader is
+      // part-way through (search.js decides which and in what order), each with
+      // a progress bar and a one-click resume link to its next unwatched
+      // session. Clicking the series name loads it into the search box so the
+      // full list opens, where boxes can be ticked. Appends into continueEl;
+      // does nothing when nothing is in progress, so a fresh visitor sees it
+      // not at all.
+      function renderContinueWatching() {
+        const items = catalogSearch.continueWatching(groups, Array.from(watched));
+        if (items.length === 0) return;
+
+        const heading = document.createElement('h2');
+        heading.className = 'continue-heading';
+        heading.textContent = 'Continue watching';
+        continueEl.appendChild(heading);
+
+        items.forEach(function (item) {
+          const row = document.createElement('div');
+          row.className = 'cw-item';
+
+          const title = document.createElement('button');
+          title.type = 'button';
+          title.className = 'cw-title';
+          title.textContent = item.group.label;
+          title.setAttribute('aria-label', 'Open ' + item.group.label + ', ' +
+            item.watched + ' of ' + item.total + ' watched');
+          title.addEventListener('click', function () {
+            qEl.value = item.group.label;
+            render(qEl.value);
+            window.scrollTo(0, 0);
+          });
+          row.appendChild(title);
+
+          const bar = document.createElement('div');
+          bar.className = 'progress-bar';
+          bar.setAttribute('role', 'progressbar');
+          bar.setAttribute('aria-label', 'Watched progress for ' + item.group.label);
+          bar.setAttribute('aria-valuemin', '0');
+          bar.setAttribute('aria-valuemax', String(item.total));
+          bar.setAttribute('aria-valuenow', String(item.watched));
+          const fill = document.createElement('span');
+          fill.style.width = (item.total ? Math.round((item.watched / item.total) * 100) : 0) + '%';
+          bar.appendChild(fill);
+          row.appendChild(bar);
+
+          const meta = document.createElement('span');
+          meta.className = 'cw-meta';
+          meta.appendChild(document.createTextNode(
+            item.watched + ' of ' + item.total + ' watched · Next up: '));
+          const resume = document.createElement('a');
+          resume.className = 'watch';
+          resume.href = item.nextUp.url;
+          resume.target = '_blank';
+          resume.rel = 'noopener noreferrer';
+          resume.textContent = '#' + item.nextUp.seq + ' — ' + item.nextUp.title;
+          meta.appendChild(resume);
+          row.appendChild(meta);
+
+          continueEl.appendChild(row);
+        });
+      }
+
       function buildSequenceTable(group, query, onToggle) {
         const table = document.createElement('table');
 
@@ -850,6 +954,7 @@
       function render(query) {
         const matches = catalogSearch.searchGroups(groups, query);
         resultsEl.replaceChildren();
+        continueEl.replaceChildren(); // rebuilt only on the empty-query home view
 
         // The topic buttons filter along with the search: with no query they
         // show every category, and once something is typed they are rebuilt
@@ -862,6 +967,7 @@
 
         if (!hasQuery) {
           statusEl.textContent = 'Type a search term above, or choose a topic below.';
+          renderContinueWatching();
           return;
         }
         if (matches.length === 0) {

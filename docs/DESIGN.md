@@ -59,6 +59,10 @@ limitations are in section 6.
 - Type-to-search with AND semantics: each extra word narrows the results rather than widening them.
 - Browse by topic: one button per series, each showing its video count; clicking one loads it into
   the search box.
+- "Continue watching": on the empty home view, the series you are part-way through are listed
+  (newest activity first), each with a progress bar and a one-click resume link to the next
+  unwatched session, so you land and pick up where you left off without searching. Built from the
+  same private localStorage watch state; shown only when something is in progress.
 - Type-ahead autocomplete: as you type, a dropdown offers the series whose name matches (same
   folding as the matcher, so "ragav" completes "SriRaghavendra Swami"), prefix matches first, each
   with its video count. Mouse or keyboard (↑/↓, Enter, Escape) selects; it overlays the live

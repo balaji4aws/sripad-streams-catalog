@@ -166,7 +166,8 @@ function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow 
     freshness: new StubElement('p'),
     'copy-link': new StubElement('button'),
     'copy-link-status': new StubElement('div'),
-    'q-listbox': new StubElement('ul')
+    'q-listbox': new StubElement('ul'),
+    continue: new StubElement('section')
   };
   elements.q.value = initialQuery;
   elements['copy-link'].hidden = true;
@@ -197,7 +198,8 @@ function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow 
       href: 'http://localhost/search.html' + locationSearch
     },
     matchMedia: () => ({ matches: narrow }),
-    localStorage: storage
+    localStorage: storage,
+    scrollTo: () => {}
   };
 
   // `navigator` is never passed into the inline script as a parameter (only
@@ -834,6 +836,62 @@ test('highlighting marks only matched words, leaving the rest of the title plain
   assert.ok(marks.length >= 1);
   assert.ok(marks.every((m) => /kannada/i.test(m.textContent)),
     'only the Kannada word is marked, not the whole title');
+});
+
+// --- "continue watching" home section --------------------------------------
+
+test('the home view shows a "Continue watching" section for part-way series', async () => {
+  // Returning reader: 1 of Manimanjari's 3 watched -> in progress.
+  const page = loadPage({ fetchResult: { body: catalog }, seedWatched: ['c1'] });
+  await page.settle();
+
+  const cont = page.elements.continue;
+  assert.match(cont.findAll('h2')[0].textContent, /Continue watching/);
+  const items = cont.findAll('div').filter((d) => d.className === 'cw-item');
+  assert.equal(items.length, 1);
+  const title = items[0].findAll('button')[0];
+  assert.equal(title.textContent, 'Manimanjari (Kannada)');
+  const meta = items[0].findAll('span').find((s) => s.className === 'cw-meta');
+  assert.match(meta.textContent, /1 of 3 watched · Next up:.*Manimanjari Kannada Day2/);
+  // The resume link points at the next unwatched video.
+  assert.equal(meta.findAll('a')[0].href, 'https://www.youtube.com/watch?v=c2');
+});
+
+test('a fully-watched or untouched series does not appear in Continue watching', async () => {
+  // Manimanjari fully watched; nothing else touched.
+  const page = loadPage({ fetchResult: { body: catalog }, seedWatched: ['c1', 'c2', 'c3'] });
+  await page.settle();
+  const items = page.elements.continue.findAll('div').filter((d) => d.className === 'cw-item');
+  assert.equal(items.length, 0, 'completed series is not something to continue');
+  assert.equal(page.elements.continue.findAll('h2').length, 0, 'no heading when the list is empty');
+});
+
+test('Continue watching is absent for a reader with no progress', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  assert.equal(page.elements.continue.children.length, 0);
+});
+
+test('clicking a Continue-watching series opens it in the results', async () => {
+  const page = loadPage({ fetchResult: { body: catalog }, seedWatched: ['c1'] });
+  await page.settle();
+
+  const title = page.elements.continue.findAll('button').find((b) => b.className === 'cw-title');
+  title.dispatch('click');
+
+  assert.equal(page.elements.q.value, 'Manimanjari (Kannada)');
+  assert.equal(page.elements.results.children.length, 1, 'the series is now shown in results');
+  assert.equal(page.elements.continue.children.length, 0, 'the home section clears once searching');
+});
+
+test('Continue watching clears when a search is run', async () => {
+  const page = loadPage({ fetchResult: { body: catalog }, seedWatched: ['c1'] });
+  await page.settle();
+  assert.ok(page.elements.continue.children.length > 0);
+
+  page.elements.q.value = 'satyatma';
+  page.elements.q.dispatch('input');
+  assert.equal(page.elements.continue.children.length, 0);
 });
 
 // --- type-ahead autocomplete -----------------------------------------------

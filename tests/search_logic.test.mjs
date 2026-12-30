@@ -18,7 +18,7 @@ import test from 'node:test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, highlightSegments, watchProgress, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
+const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, highlightSegments, watchProgress, continueWatching, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
   require(join(repoRoot, 'search.js'));
 
 /** Collapse highlightSegments output to a readable "[matched] plain" string. */
@@ -459,6 +459,48 @@ test('watchProgress handles an empty series without crashing', () => {
   assert.deepEqual(p, { watched: 0, total: 0, nextUp: null, complete: false });
   const q = watchProgress(undefined, new Set());
   assert.equal(q.total, 0);
+});
+
+// --- "continue watching" (continueWatching) ---------------------------------
+
+function seriesGroup(label, ids) {
+  return {
+    label: label, category: label, count: ids.length, search_words: [label.toLowerCase()],
+    videos: ids.map((id, i) => ({ seq: i + 1, total: ids.length, video_id: id, title: label + ' Day' + (i + 1), url: 'u-' + id }))
+  };
+}
+
+test('continueWatching lists only part-way series, with next-up', () => {
+  const groups = [
+    seriesGroup('Alpha', ['a1', 'a2', 'a3']),  // 1 of 3 watched -> in progress
+    seriesGroup('Beta', ['b1', 'b2']),          // fully watched -> excluded
+    seriesGroup('Gamma', ['g1', 'g2'])          // untouched -> excluded
+  ];
+  const items = continueWatching(groups, ['a1', 'b1', 'b2']);
+  assert.equal(items.length, 1);
+  assert.equal(items[0].group.label, 'Alpha');
+  assert.equal(items[0].watched, 1);
+  assert.equal(items[0].total, 3);
+  assert.equal(items[0].nextUp.video_id, 'a2');
+});
+
+test('continueWatching orders by most recent activity (watched-array order)', () => {
+  const groups = [
+    seriesGroup('Alpha', ['a1', 'a2', 'a3']),
+    seriesGroup('Beta', ['b1', 'b2', 'b3'])
+  ];
+  // Beta's box was ticked last, so Beta comes first.
+  const items = continueWatching(groups, ['a1', 'a2', 'b1']);
+  assert.deepEqual(items.map((i) => i.group.label), ['Beta', 'Alpha']);
+  // Tick Alpha again (most recent) and it floats to the top.
+  const items2 = continueWatching(groups, ['b1', 'a1', 'a2']);
+  assert.deepEqual(items2.map((i) => i.group.label), ['Alpha', 'Beta']);
+});
+
+test('continueWatching is empty when nothing is in progress', () => {
+  const groups = [seriesGroup('Alpha', ['a1', 'a2'])];
+  assert.deepEqual(continueWatching(groups, []), []);
+  assert.deepEqual(continueWatching(groups, ['a1', 'a2']), []); // complete, not "in progress"
 });
 
 // --- match highlighting (highlightSegments) ---------------------------------
