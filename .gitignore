@@ -5,6 +5,7 @@ __pycache__/
 venv/
 .ruff_cache/
 .mypy_cache/
+docs/to_review.md
 .idea/
 .vscode/
 .agents/

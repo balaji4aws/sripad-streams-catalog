@@ -116,8 +116,7 @@ sripad-streams-catalog/
 ├── search.js                   the page's matching logic, separated so it can be tested
 ├── docs/
 │   ├── DESIGN.md                this file — every decision and why
-│   ├── REFRESH.md               runbook for re-scanning the channel, and the checks that matter
-│   └── to_review.md             running, dated log of questions needing a human decision
+│   └── REFRESH.md               runbook for re-scanning the channel, and the checks that matter
 ├── tests/                      the test suite (see section 7)
 ├── src/
 │   ├── fetch.py                 STEP 1 — downloads the raw video list

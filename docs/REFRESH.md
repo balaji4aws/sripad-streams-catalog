@@ -116,8 +116,7 @@ Then look at what actually changed, and check these five things:
       unstated-language / assumed-language breakdown), the **Known-good numbers** table at the
       bottom of this file, and `BASELINE` at the top of `tests/test_pipeline.py`. The test `BASELINE`
       fails on purpose when the channel gains videos, which is the reminder; the README has no such
-      guard, so it is the one most likely to be forgotten. The dated log in `to_review.md` is a
-      historical record — leave its past entries as written.
+      guard, so it is the one most likely to be forgotten.
 
 ## 4. Commit and publish
 
