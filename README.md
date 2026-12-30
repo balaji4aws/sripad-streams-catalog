@@ -1,30 +1,29 @@
 # Sripad K — Video Catalogue
 
-**The [Sripad K](https://www.youtube.com/@sripadk8492) YouTube channel has 512 recorded classes and
-no playlists. This turns them into something you can actually watch in order.**
+**A free, simple way to watch the 512 recorded classes on the
+[Sripad K](https://www.youtube.com/@sripadk8492) YouTube channel in the right order.**
 
-### ▶ [Open the search page](https://balaji4aws.github.io/sripad-streams-catalog/search.html)
+### ▶ [Open the page](https://balaji4aws.github.io/sripad-streams-catalog/search.html)
 
 ---
 
 ## Why this exists
 
-The channel has 512 devotional classes going back to 2015, in Kannada, Marathi and English. They are
-taught as *series* — one subject spread over dozens of weekly sessions.
+The channel has 512 classes recorded since 2015, taught in Kannada, Marathi and English. Most of
+them are part of a *series* — one topic taught over many weekly sessions.
 
-But YouTube shows them as one long list in upload order, with no playlists. So:
+The trouble is that YouTube just lists everything newest-first, with no playlists. So the sessions
+of a single series end up scattered among hundreds of other videos, and nothing tells you which one
+comes first or what to watch next. When a series was taught in two languages, those sessions get
+mixed together too.
 
-- A single series of 118 sessions is scattered among all 512 videos.
-- Nothing tells you which session is first, or what to watch next.
-- Some series were taught more than once in different languages, all mixed together.
-
-Searching on YouTube doesn't help either: type "sandhyavandana" and you get dozens of videos from
-unrelated series, in three languages, in no useful order. If you just want to start at the beginning
-and work through, you can't.
+Even searching on YouTube doesn't really help — one search brings back dozens of unrelated videos,
+in three languages, in no useful order.
 
 ## What it does
 
-Open the page, type a topic, and you get each matching series as a **numbered, in-order list**:
+This page sorts all that out. Type a topic, and it shows you the matching series as a clean,
+numbered list, in the order the classes were taught:
 
 ```
 Bhagavata Saroddhara (Kannada)          118 videos, watch in order below
@@ -34,58 +33,40 @@ Bhagavata Saroddhara (Kannada)          118 videos, watch in order below
    ...
 ```
 
-You always know where to start and what comes next. Each language is kept separate, so the Kannada
-run of a series doesn't get mixed into the English one. Every link goes straight to the video on
-YouTube — nothing is copied or re-hosted.
+Now you always know where to begin and what comes next. Each language is listed on its own, so a
+Kannada series and its English version don't get tangled together. Every item links straight to the
+video on YouTube.
 
 ## How to use it
 
-Just [open the page](https://balaji4aws.github.io/sripad-streams-catalog/search.html) and start
-typing. There is nothing to install and nothing to sign in to.
+[Open the page](https://balaji4aws.github.io/sripad-streams-catalog/search.html) and start typing
+the name of a topic or a series. That's it — nothing to download, nothing to sign in to, and it's
+free.
 
-## How it's built (for the curious)
+## A note on accuracy
 
-The only thing the channel gives is each video's *title* — every description is empty, and the
-titles are handwritten and inconsistent. A few small scripts read those titles, sort the videos into
-series, work out each video's date and the right watch order, and save the data the search page
-reads.
+The only information available is the title of each video, and those were typed by hand, so they are
+not always consistent. The rule followed here is simple: **never guess.** If a title doesn't give a
+full date, only what it does give is shown. If a title has a typo, it is left as written rather than
+quietly changed. And where a video doesn't say which language it is in, it is marked "assumed" — so
+you can tell an educated guess from a fact.
 
-One rule runs through all of it: **never guess.** A date keeps only the precision the title actually
-gives, a typo is shown as written rather than quietly "corrected", and where a video's language
-isn't stated it is labelled **"Kannada, assumed"** — so you can always tell what was written down
-from what was worked out.
+A few small things to be aware of:
 
-The full reasoning, including the decisions that turned out wrong at first, is in
-**[docs/DESIGN.md](docs/DESIGN.md)**.
-
-## What it doesn't do perfectly
-
-- **220 videos don't state their language.** The 118-session Bhagavata Saroddhara series is
-  confirmed Kannada; the other 102 are a labelled guess ("Kannada, assumed", and one "Marathi,
-  assumed").
-- **A few dates look out of order**, because those titles contain typos — reproduced as written, not
-  corrected. Watch order is unaffected: it comes from session numbers, not dates.
-- **One video** matches no series and sits in a catch-all.
-
-## For developers
-
-No dependencies — the scripts use only the Python standard library, and the page is plain HTML, CSS
-and JavaScript with no build step.
-
-```bash
-python3 src/fetch.py               # download the video list from the channel
-python3 src/categorize.py          # sort into series, work out dates
-python3 src/build_sequences.py     # work out watch order
-make serve                         # then open http://localhost:8000/search.html
-```
-
-To refresh the catalogue with newly uploaded videos, follow
-**[docs/REFRESH.md](docs/REFRESH.md)**.
+- A handful of videos show a date that looks slightly out of order. That's a typo in the original
+  title; the watch order itself is still correct.
+- About a hundred videos don't state their language, so they are labelled "Kannada, assumed".
+- One video doesn't belong to any series and sits on its own.
 
 ## Author and licence
 
-Built by **Balaji Venkatesh** (balaji4aws@gmail.com). Code is [MIT licensed](LICENSE).
+Built by **Balaji Venkatesh** (balaji4aws@gmail.com), and free to use under the
+[MIT licence](LICENSE).
 
-The recordings remain the channel's, and the catalogue data in `data/` and `output/` is derived from
-the channel's public listing. This is an independent, unofficial index, made with appreciation for
-the teaching it points to.
+The classes themselves belong to the Sripad K channel. This is an independent, unofficial index,
+made with appreciation for the teaching it points to.
+
+---
+
+*Curious how the catalogue is generated and kept up to date? The technical details and the design
+decisions behind them are in [docs/DESIGN.md](docs/DESIGN.md) and [docs/REFRESH.md](docs/REFRESH.md).*
