@@ -321,6 +321,11 @@
       font-size: 13px;
       color: var(--ink-muted);
     }
+    .watch-time {
+      flex: 1 1 100%;
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
     .watch-reset {
       flex: none;
       font: inherit;
@@ -797,6 +802,9 @@
         const text = document.createElement('span');
         text.className = 'watch-progress-text';
 
+        const time = document.createElement('span');
+        time.className = 'watch-time';
+
         const reset = document.createElement('button');
         reset.type = 'button';
         reset.className = 'watch-reset';
@@ -825,6 +833,16 @@
             text.appendChild(link);
           }
           reset.hidden = progress.watched === 0;
+
+          // Running time: how much viewing is left of the whole series. Uses
+          // the per-video durations already in the data. When nothing is
+          // watched (or all is), "left of" would be redundant, so just state
+          // the total.
+          const t = catalogSearch.seriesTime(group.videos, watched);
+          const totalStr = catalogSearch.formatMinutes(t.totalMin);
+          time.textContent = (progress.watched > 0 && !progress.complete)
+            ? '~' + catalogSearch.formatMinutes(t.remainingMin) + ' left of ~' + totalStr
+            : '~' + totalStr + ' total';
         }
 
         reset.addEventListener('click', function () {
@@ -871,6 +889,7 @@
 
         wrap.appendChild(bar);
         wrap.appendChild(text);
+        wrap.appendChild(time);
         wrap.appendChild(reset);
         wrap.appendChild(catchUp);
         refresh();

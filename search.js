@@ -413,6 +413,39 @@
   }
 
   /**
+   * Total, watched and remaining running time of a series, in minutes, from
+   * each video's duration_min. Watched time sums only the videos in
+   * `watchedSet`, so remaining = total - watched tells a reader how much
+   * viewing is left. A missing or non-numeric duration counts as 0 rather
+   * than breaking the sum.
+   *
+   * Returns { totalMin, watchedMin, remainingMin }.
+   */
+  function seriesTime(videos, watchedSet) {
+    let total = 0;
+    let watchedMin = 0;
+    (videos || []).forEach(function (video) {
+      const minutes = Number(video.duration_min) || 0;
+      total += minutes;
+      if (watchedSet && watchedSet.has(video.video_id)) watchedMin += minutes;
+    });
+    return { totalMin: total, watchedMin: watchedMin, remainingMin: total - watchedMin };
+  }
+
+  /**
+   * A minutes count as a short human string: "45 min" under an hour, "1.5 h"
+   * up to ten hours (one decimal), "93 h" beyond (whole hours). Rounded, so
+   * the page prefixes "~" when it shows one. Negative or missing reads as
+   * "0 min".
+   */
+  function formatMinutes(minutes) {
+    const total = Math.max(0, Math.round(Number(minutes) || 0));
+    if (total < 60) return total + ' min';
+    const hours = total / 60;
+    return (hours < 10 ? Math.round(hours * 10) / 10 : Math.round(hours)) + ' h';
+  }
+
+  /**
    * The series a reader is part-way through, newest activity first, for a
    * "Continue watching" home section.
    *
@@ -563,6 +596,8 @@
     suggestGroups: suggestGroups,
     seriesLinksText: seriesLinksText,
     watchProgress: watchProgress,
+    seriesTime: seriesTime,
+    formatMinutes: formatMinutes,
     continueWatching: continueWatching,
     highlightSegments: highlightSegments,
     COMPLETION_LIMIT: COMPLETION_LIMIT,

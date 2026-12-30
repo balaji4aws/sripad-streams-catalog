@@ -92,7 +92,8 @@ limitations are in section 6.
 
 - Watch-progress tracking: mark each video watched with its "Seen" checkbox; a per-series bar and
   line show how far through you are ("5 of 118 watched · Next up: #6 …") with a one-click resume
-  link to the first unwatched session, and a Reset. Watched rows are tinted. A "Catching up? Mark
+  link to the first unwatched session, and a Reset. It also shows the running time left ("~93 h left
+  of ~101 h", summed from the per-video durations). Watched rows are tinted. A "Catching up? Mark
   watched through …" session picker marks every video up to and including a chosen one in one go,
   for onboarding an already-part-watched series without ticking every box. For a long series (10+
   videos) two more controls keep the list manageable: "Jump to next unwatched" scrolls to and

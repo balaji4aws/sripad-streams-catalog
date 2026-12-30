@@ -748,6 +748,25 @@ test('checking a box tints the row, updates progress, and persists privately', a
   assert.deepEqual(JSON.parse(page.storage._raw()), ['c1']);
 });
 
+const watchTime = (section) =>
+  section.findAll('span').find((s) => s.className === 'watch-time');
+
+test('the progress block shows the series total running time, and remaining once watching', async () => {
+  // Manimanjari (Kannada): 3 videos x 50 min = 150 min = 2.5 h.
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  let section = manimanjariSection(page);
+  // Nothing watched yet: just the total.
+  assert.match(watchTime(section).textContent, /^~2\.5 h total$/);
+
+  // Watch one (50 min): 100 min = 1.7 h left of 2.5 h.
+  const box = section.findAll('input')[0];
+  box.checked = true;
+  box.dispatch('change');
+  section = page.elements.results.children[0];
+  assert.match(watchTime(section).textContent, /~1\.7 h left of ~2\.5 h/);
+});
+
 test('watching every video shows the complete message and no next-up link', async () => {
   const page = loadPage({ fetchResult: { body: catalog } });
   await page.settle();

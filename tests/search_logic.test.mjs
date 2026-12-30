@@ -18,7 +18,7 @@ import test from 'node:test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, highlightSegments, watchProgress, continueWatching, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
+const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, highlightSegments, watchProgress, seriesTime, formatMinutes, continueWatching, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
   require(join(repoRoot, 'search.js'));
 
 /** Collapse highlightSegments output to a readable "[matched] plain" string. */
@@ -461,6 +461,38 @@ test('watchProgress handles an empty series without crashing', () => {
   assert.equal(q.total, 0);
 });
 
+// --- series running time (seriesTime / formatMinutes) -----------------------
+
+test('seriesTime sums total, watched and remaining minutes', () => {
+  const videos = [
+    { video_id: 'a', duration_min: 30 },
+    { video_id: 'b', duration_min: 45 },
+    { video_id: 'c', duration_min: 15 }
+  ];
+  const t = seriesTime(videos, new Set(['a', 'b']));
+  assert.equal(t.totalMin, 90);
+  assert.equal(t.watchedMin, 75);
+  assert.equal(t.remainingMin, 15);
+});
+
+test('seriesTime treats a missing or non-numeric duration as zero', () => {
+  const videos = [{ video_id: 'a' }, { video_id: 'b', duration_min: 'oops' }, { video_id: 'c', duration_min: 20 }];
+  const t = seriesTime(videos, new Set());
+  assert.equal(t.totalMin, 20);
+  assert.equal(t.remainingMin, 20);
+});
+
+test('formatMinutes reads minutes under an hour, hours above', () => {
+  assert.equal(formatMinutes(45), '45 min');
+  assert.equal(formatMinutes(59), '59 min');
+  assert.equal(formatMinutes(60), '1 h');
+  assert.equal(formatMinutes(90), '1.5 h');
+  assert.equal(formatMinutes(468), '7.8 h');  // one decimal under ten hours
+  assert.equal(formatMinutes(5600), '93 h');  // whole hours beyond ten
+  assert.equal(formatMinutes(0), '0 min');
+  assert.equal(formatMinutes(-5), '0 min');
+});
+
 // --- "continue watching" (continueWatching) ---------------------------------
 
 function seriesGroup(label, ids) {
@@ -844,6 +876,17 @@ test('real searches over the committed catalog', { skip: !existsSync(sequencesPa
     assert.ok(sand.every((c) => tokenize(c.category).join(' ').indexOf('sand') !== -1));
     // Nonsense completes to nothing.
     assert.deepEqual(suggestCompletions(groups, 'zzzzz'), []);
+  });
+
+  await t.test('series running time sums the real per-video durations', () => {
+    const bhagavata = groups.find((g) => g.category === 'Bhagavata Saroddhara');
+    const all = new Set(bhagavata.videos.map((v) => v.video_id));
+    const t = seriesTime(bhagavata.videos, all);
+    // A 118-session series of ~45-55 min each is tens of hours; sanity-bound it.
+    assert.ok(t.totalMin > 60 * 40, 'over 40 hours total: ' + t.totalMin);
+    assert.equal(t.watchedMin, t.totalMin, 'all watched => remaining 0');
+    assert.equal(t.remainingMin, 0);
+    assert.match(formatMinutes(t.totalMin), /^\d+ h$/);
   });
 
   await t.test('"copy all links" yields one real YouTube URL per video, in order', () => {
