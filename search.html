@@ -512,6 +512,14 @@
       background: #eaf1fb;
       border-color: var(--link);
     }
+    /* The play-all link wears the button styling; as an <a> it must drop the
+       default underline and link colour. */
+    a.play-all-btn {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    a.play-all-btn:hover { color: var(--ink); }
     .copy-all-btn:focus-visible {
       outline: 3px solid var(--focus);
       outline-offset: 2px;
@@ -785,6 +793,27 @@
             done(false);
           }
         });
+
+        // "Play all in order": opens YouTube's temporary-playlist endpoint for
+        // the series. That endpoint caps around 50 videos, so a longer series
+        // is labelled honestly ("Play first 50 in order") rather than silently
+        // truncated, and the copy-all button above covers the rest.
+        const play = catalogSearch.playAllUrl(group.videos);
+        if (play.url) {
+          const playLink = document.createElement('a');
+          playLink.className = 'copy-all-btn play-all-btn';
+          playLink.href = play.url;
+          playLink.target = '_blank';
+          playLink.rel = 'noopener noreferrer';
+          playLink.textContent = play.truncated
+            ? '▶ Play first ' + play.count + ' in order'
+            : '▶ Play all ' + play.count + ' in order';
+          playLink.title = play.truncated
+            ? 'Opens a temporary YouTube playlist. YouTube caps this at ' + play.count +
+              ' videos, so it plays the first ' + play.count + '; use "Copy all links" for the rest.'
+            : 'Opens these videos as a temporary YouTube playlist, in order.';
+          wrap.appendChild(playLink);
+        }
 
         wrap.appendChild(button);
         wrap.appendChild(status);

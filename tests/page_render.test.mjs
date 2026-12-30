@@ -1026,6 +1026,21 @@ test('the sort control reorders the results (A–Z) without changing the match',
   assert.deepEqual(headings(page).map((h) => /English/.test(h) ? 'E' : 'K'), ['E', 'K']);
 });
 
+// --- "play all in order" link -----------------------------------------------
+
+test('a multi-video series offers a "Play all in order" YouTube link', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  const section = manimanjariSection(page); // 3 videos c1,c2,c3
+
+  const play = section.findAll('a').find((a) => /play-all-btn/.test(a.className));
+  assert.ok(play, 'play-all link present');
+  assert.equal(play.textContent, '▶ Play all 3 in order');
+  assert.equal(play.href, 'https://www.youtube.com/watch_videos?video_ids=c1,c2,c3');
+  assert.equal(play.target, '_blank');
+  assert.match(play.rel, /noopener/);
+});
+
 // --- match highlighting ----------------------------------------------------
 
 test('a matching search bolds the matched word in the title and the heading', async () => {

@@ -63,6 +63,10 @@ limitations are in section 6.
   (newest activity first), each with a progress bar and a one-click resume link to the next
   unwatched session, so you land and pick up where you left off without searching. Built from the
   same private localStorage watch state; shown only when something is in progress.
+- Filter and sort results: when a search matches several series, a bar offers a language filter
+  (All + whichever of Kannada/English/Marathi are present) and a sort (Relevance / Most watched /
+  Longest / A–Z). It is a view over the result — applied after the match, never changing what
+  matched — and only appears when it would do something.
 - Type-ahead autocomplete: as you type, a dropdown offers the series whose name matches (same
   folding as the matcher, so "ragav" completes "SriRaghavendra Swami"), prefix matches first, each
   with its video count. Mouse or keyboard (↑/↓, Enter, Escape) selects; it overlays the live
@@ -121,6 +125,10 @@ limitations are in section 6.
   newline-separated, to paste into a browser or a text file and work through a long series in one
   sitting. Shown only on a multi-video series; falls back to a "select and copy yourself" message if
   the browser blocks programmatic clipboard access.
+- "Play all in order": opens the series as a temporary YouTube playlist (watch_videos endpoint).
+  That endpoint caps around 50 videos, so a longer series is labelled honestly ("Play first 50 in
+  order") rather than silently truncated — the copy-all links cover the rest. It depends on YouTube
+  keeping the endpoint working, which is outside this project's control.
 
 **Freshness**
 
