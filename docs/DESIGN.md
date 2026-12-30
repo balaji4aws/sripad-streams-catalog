@@ -92,7 +92,9 @@ limitations are in section 6.
 
 - Watch-progress tracking: mark each video watched with its "Seen" checkbox; a per-series bar and
   line show how far through you are ("5 of 118 watched · Next up: #6 …") with a one-click resume
-  link to the first unwatched session, and a Reset. Watched rows are tinted. State is kept privately
+  link to the first unwatched session, and a Reset. Watched rows are tinted. A "Catching up? Mark
+  watched through …" session picker marks every video up to and including a chosen one in one go,
+  for onboarding an already-part-watched series without ticking every box. State is kept privately
   in the browser's own localStorage (keyed by video id), so it survives reloads and never leaves the
   machine; it is per-browser/per-device, not synced, and clearing site data clears it. With
   localStorage unavailable (a private window) it still works for the session but does not persist.

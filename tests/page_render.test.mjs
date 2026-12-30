@@ -801,6 +801,48 @@ test('with localStorage unavailable the page still renders and toggles in memory
   assert.match(progressText(section).textContent, /1 of 3 watched/);
 });
 
+test('"mark all up to here" offers a session per video plus a placeholder', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  const section = manimanjariSection(page);
+
+  const picker = section.findAll('select')[0];
+  assert.ok(picker, 'a catch-up picker exists for a multi-video series');
+  const options = picker.findAll('option');
+  assert.equal(options.length, 4, 'a placeholder plus one option per video');
+  assert.match(options[0].textContent, /session/); // placeholder
+  assert.match(options[1].textContent, /#1 — Manimanjari Kannada Day1/);
+  assert.match(options[3].textContent, /#3 — Manimanjari Kannada Day3/);
+});
+
+test('choosing a session marks every video up to and including it watched', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  let section = manimanjariSection(page);
+
+  const picker = section.findAll('select')[0];
+  picker.value = '1';            // index 1 = through session #2
+  picker.dispatch('change');
+  section = page.elements.results.children[0]; // render() rebuilt it
+
+  assert.deepEqual(section.findAll('input').map((b) => b.checked), [true, true, false]);
+  assert.equal(watchedRows(section).length, 2);
+  assert.match(progressText(section).textContent, /2 of 3 watched · Next up:.*Manimanjari Kannada Day3/);
+  assert.deepEqual(JSON.parse(page.storage._raw()).sort(), ['c1', 'c2']);
+});
+
+test('the catch-up placeholder (no real session) marks nothing', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  const section = manimanjariSection(page);
+
+  const picker = section.findAll('select')[0];
+  picker.value = '-1';
+  picker.dispatch('change');
+  assert.equal(watchedRows(page.elements.results.children[0]).length, 0);
+  assert.equal(page.storage._raw(), null, 'nothing was stored');
+});
+
 // --- match highlighting ----------------------------------------------------
 
 test('a matching search bolds the matched word in the title and the heading', async () => {

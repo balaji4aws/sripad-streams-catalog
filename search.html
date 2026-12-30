@@ -335,6 +335,29 @@
     .watch-reset:hover { border-color: var(--link); color: var(--link); }
     .watch-reset[hidden] { display: none; }
 
+    /* "Mark all up to here" session picker, on its own line in the progress
+       block. */
+    .catch-up {
+      flex: 1 1 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .catch-up-select {
+      font: inherit;
+      font-size: 13px;
+      max-width: 340px;
+      padding: 3px 6px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
     /* The "Seen" checkbox column and the tint on a watched row. */
     th.seen, td.seen { width: 1%; white-space: nowrap; text-align: center; }
     .seen-box { width: 18px; height: 18px; cursor: pointer; }
@@ -777,9 +800,45 @@
           render(qEl.value);
         });
 
+        // "Mark all up to here": catching up on a long series without ticking
+        // every box. A session picker marks every video up to and including
+        // the chosen one as watched in one go. One labelled control beats a
+        // cryptic per-row button on 100+ rows, and a native <select> is
+        // keyboard- and touch-friendly.
+        const catchUp = document.createElement('label');
+        catchUp.className = 'catch-up';
+        catchUp.appendChild(document.createTextNode('Catching up? Mark watched through '));
+        const picker = document.createElement('select');
+        picker.className = 'catch-up-select';
+        const placeholder = document.createElement('option');
+        placeholder.value = '-1';
+        placeholder.textContent = 'a session…';
+        picker.appendChild(placeholder);
+        group.videos.forEach(function (video, index) {
+          const option = document.createElement('option');
+          option.value = String(index);
+          option.textContent = '#' + video.seq + ' — ' + video.title;
+          picker.appendChild(option);
+        });
+        picker.addEventListener('change', function () {
+          const index = parseInt(picker.value, 10);
+          if (isNaN(index) || index < 0) return;
+          for (let i = 0; i <= index; i += 1) {
+            watched.add(group.videos[i].video_id);
+          }
+          saveWatched();
+          // Re-render so every newly-marked row reflects it; keep the reader's
+          // place in a long list rather than jumping to the top.
+          const y = window.scrollY || 0;
+          render(qEl.value);
+          window.scrollTo(0, y);
+        });
+        catchUp.appendChild(picker);
+
         wrap.appendChild(bar);
         wrap.appendChild(text);
         wrap.appendChild(reset);
+        wrap.appendChild(catchUp);
         refresh();
         return { element: wrap, refresh: refresh };
       }
