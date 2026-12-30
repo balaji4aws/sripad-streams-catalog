@@ -50,12 +50,17 @@ download, nothing to sign in to, and it's free. Every result links straight to t
 - **Works on your phone**, and every link goes straight to YouTube — nothing is copied or
   re-hosted.
 
-## More to discover
+## Repo structure
 
-- A plain, browsable list of the entire catalogue: **[output/CATALOG.md](output/CATALOG.md)**
-- How the catalogue is kept up to date: **[docs/REFRESH.md](docs/REFRESH.md)**
-- The thinking and design behind it, including the parts that went wrong first:
-  **[docs/DESIGN.md](docs/DESIGN.md)**
+| Path | What's in it |
+|------|--------------|
+| `search.html` | The page you open — the search interface itself |
+| `search.js` | The search and matching logic behind the page |
+| `src/` | The scripts that build the catalogue from the channel's video list |
+| `data/` | The raw list of videos pulled from the channel |
+| `output/` | The generated catalogue the page reads, including a plain browsable list — [CATALOG.md](output/CATALOG.md) |
+| `docs/` | How it works and how it's kept up to date — [DESIGN.md](docs/DESIGN.md), [REFRESH.md](docs/REFRESH.md) |
+| `tests/` | Automated checks for the catalogue and the page |
 
 ## Caution Notes
 
