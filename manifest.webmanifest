@@ -1,0 +1,15 @@
+{
+  "name": "Sripad K — Sequenced Video Search",
+  "short_name": "Sripad K",
+  "description": "Every recording on the Sripad K channel, grouped into watch-in-order sequences, with private watch-progress tracking.",
+  "start_url": "search.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#D4760A",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

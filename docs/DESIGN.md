@@ -130,6 +130,14 @@ limitations are in section 6.
   order") rather than silently truncated — the copy-all links cover the rest. It depends on YouTube
   keeping the endpoint working, which is outside this project's control.
 
+**Installable / offline**
+
+- The page is a small PWA: a web manifest makes it installable ("Add to Home Screen" / "Install"),
+  and a service worker caches the app shell and catalogue so browsing, search and watch-progress
+  work with no network (YouTube playback still needs one). The worker is network-first, so an update
+  is picked up as soon as you are back online — the cache is only an offline safety net, never a
+  version pin.
+
 **Freshness**
 
 - The page shows when the channel was last scanned and when the next scan is due, and changes its

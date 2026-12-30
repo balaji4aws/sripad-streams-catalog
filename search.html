@@ -9,6 +9,12 @@
        404 from whatever static server is in front of this folder, and logs a
        console error on every page load. -->
   <link rel="icon" href="data:," />
+  <!-- Installable, offline-capable (PWA). The manifest makes "Add to Home
+       Screen"/"Install" work; the service worker caches the app shell so the
+       catalogue, search and watch-progress work with no network. -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#D4760A" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <style>
     :root {
       /* Greys chosen to keep small text at or above the WCAG AA 4.5:1
@@ -1602,6 +1608,17 @@
             '). Serve this folder over HTTP - for example "python3 -m http.server 8000" - ' +
             'then open http://localhost:8000/search.html';
         });
+
+      // Register the service worker so the page is installable and works
+      // offline. Guarded so it is inert where there is no service-worker
+      // support (and under the Node-based tests, which run this same script).
+      // A failure here never affects the page - it just means no offline cache.
+      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator &&
+          typeof window !== 'undefined' && window.addEventListener) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js').catch(function () {});
+        });
+      }
     })();
   </script>
 
