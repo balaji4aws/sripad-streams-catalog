@@ -48,6 +48,55 @@ This project builds exactly that, as a small set of scripts plus one self-contai
 
 ---
 
+## 1a. Product capabilities — what works
+
+The full list of what the catalogue does today, grouped by area. Everything here is exercised by
+the test suites (`make check` for the logic, `make test-browser` for the rendered page). Known
+limitations are in section 6.
+
+**Finding things**
+
+- Type-to-search with AND semantics: each extra word narrows the results rather than widening them.
+- Browse by topic: one button per series, each showing its video count; clicking one loads it into
+  the search box.
+- Typo-tolerant: a misspelling still finds the series, via a length-aware Levenshtein fuzzy fallback
+  ("bhagwat saroddara" → Bhagavata Saroddhara).
+- Accent-folding: an academic transliteration ("rāghavendra", "Śrīpāda") folds to the plain-ASCII
+  titles; Devanagari section names stay searchable in Devanagari.
+- Curated aliases: nicknames the titles never use (e.g. "rayaru" → Raghavendra) are mapped in
+  `data/aliases.json` and applied at build time.
+- Predictable edges: a bare number matches only a literal number; an empty query shows the prompt;
+  nonsense returns nothing (no noise).
+
+**Showing a series**
+
+- Watch-in-order: videos numbered first→last, ordered by the stated session number, falling back to
+  the channel's listing position when a title states none.
+- Languages kept apart: the Kannada, English and Marathi runs of a series are separate results.
+- Per-video detail: date, length (minutes) and view count in every row.
+- "New" markers on videos found since the previous scan.
+- Honest notes under a series when a session was never posted or was uploaded more than once.
+- Multi-match ranking by total view count — most-watched first.
+
+**Links and sharing**
+
+- Every video links straight to YouTube (new tab, `rel="noopener noreferrer"`); nothing is copied or
+  re-hosted.
+- "Copy link to this search" produces a `?q=` link that reopens the same results.
+
+**Freshness**
+
+- The page shows when the channel was last scanned and when the next scan is due, and changes its
+  wording to warn when a refresh is overdue.
+
+**Quality and privacy**
+
+- Responsive: no horizontal overflow at phone width; topic buttons meet the 44px tap-target minimum.
+- Accessible: real `<button>` controls (keyboard-navigable) and text that meets WCAG-AA contrast.
+- Private: the page loads only its own data file — no analytics, no third-party requests.
+- Reproducible: the published output is a pure function of the saved input (verified by
+  `make verify-catalog`).
+
 ## 2. Approach
 
 The problem breaks into four separate steps, and the project has one file for each step:
@@ -675,6 +724,18 @@ often as useful as fixing it:
   sum. A sequence that is genuinely about to become popular but hasn't accumulated views yet will
   rank below an older, already-popular one until its own view count catches up — an accepted
   tradeoff of "no decay formula, no upload-date term," not a bug.
+- **Result ranking has no relevance tier.** Matched sequences are ordered by views alone, so a
+  series that matched only through a loose fuzzy guess can rank above one that matched exactly, if
+  it has more views. Distinct from the recency point above: this is about match quality, not age.
+  A "rank exact > substring > fuzzy, then views within each tier" change would close it.
+- **Typo tolerance is tuned for precision, so it is not exhaustive.** It catches most realistic
+  misspellings but deliberately misses some — a single dropped letter in "raghvendra" returns
+  nothing — and it occasionally over-matches (searching "parayana" also pulls in unrelated
+  "pranayama"-adjacent results). Loosening the threshold would trade those misses for more false
+  positives.
+- **Accent-folding covers Latin diacritics only** (the U+0300–U+036F range). Devanagari is left
+  intact on purpose, so a Devanagari term matches only when typed in Devanagari, not via its
+  Latin romanisation.
 
 ---
 
