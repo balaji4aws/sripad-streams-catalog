@@ -244,6 +244,16 @@
       display: none;
     }
 
+    #site-footer {
+      margin: 44px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    #site-footer a { color: var(--link); }
+
     /* Phones in general, not any one of the three widths this is tested
        against (375/390/414px) - 480px is a conventional, slightly-generous
        cutoff that covers all three with margin, leaving the table layout
@@ -309,6 +319,11 @@
   </fieldset>
 
   <div id="results"></div>
+
+  <footer id="site-footer">
+    Something look wrong — a video in the wrong series, or a date that's off?
+    <a href="https://github.com/balaji4aws/sripad-streams-catalog/issues/new?title=Catalogue+correction&amp;body=Which+video+or+series+looks+wrong%2C+and+what+should+it+be%3F+A+link+to+the+video+helps.">Report a correction</a>.
+  </footer>
 
   <script src="search.js"></script>
   <script>

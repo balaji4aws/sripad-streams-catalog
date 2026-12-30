@@ -1,6 +1,6 @@
 # Sripad K — Video Catalogue
 
-**A free, simple way to watch the 512 recorded classes on the
+**A free, simple way to watch every recorded class on the
 [Sripad K](https://www.youtube.com/@sripadk8492) YouTube channel in the right order.**
 
 ### ▶ [Open the catalogue](https://balaji4aws.github.io/sripad-streams-catalog/search.html)
@@ -20,7 +20,7 @@ order. It:
 
 ## Why I built it?
 
-The channel has 512 classes recorded since 2015, taught in Kannada, Marathi and English. Most of
+The channel has well over a decade of classes going back to 2015, taught in Kannada, Marathi and English. Most of
 them are part of a *series* — one topic taught over many weekly sessions.
 
 The trouble is that YouTube just lists everything newest-first, with no playlists. So the sessions

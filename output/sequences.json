@@ -1701,7 +1701,7 @@
         "feb",
         "feb2026",
         "grp",
-        "gurupoornima",
+        "gurupornima",
         "jan",
         "jan26",
         "july",
@@ -1721,10 +1721,10 @@
         "sarga2",
         "sep",
         "sep2026",
-        "sumadhawavijaya",
-        "sumadhwavijay",
-        "sumadhwavijaya",
-        "sumdhwavijaya"
+        "sumadhavavijaya",
+        "sumadhvavijay",
+        "sumadhvavijaya",
+        "sumdhvavijaya"
       ],
       "videos": [
         {
@@ -3850,7 +3850,7 @@
         "day3",
         "day4",
         "dec",
-        "devapooja",
+        "devapoja",
         "final",
         "friday",
         "jan",
@@ -4831,7 +4831,7 @@
         "30th",
         "aug",
         "day1",
-        "dwadasha",
+        "dvadasha",
         "july",
         "june",
         "marathi",
@@ -4839,7 +4839,7 @@
         "may",
         "nkhk",
         "other",
-        "raghuvaryateertha",
+        "raghuvaryatertha",
         "ramapanchakam",
         "sandhya",
         "satsanga",
@@ -5128,8 +5128,8 @@
         "shloka2",
         "shloka3",
         "shloka8",
-        "srijayateertha",
-        "srijayateerthastuti",
+        "srijayatertha",
+        "srijayaterthastuti",
         "stuti"
       ],
       "videos": [
@@ -5248,14 +5248,14 @@
         "day2",
         "dec",
         "deva",
-        "devapooja",
+        "devapoja",
         "devara",
         "kannada",
         "mangala",
         "march",
         "nkhk",
         "oct",
-        "pooja",
+        "poja",
         "sandya",
         "satyatma"
       ],
@@ -5372,11 +5372,11 @@
         "mahima",
         "march",
         "may",
-        "moorti",
+        "morti",
         "nkhk",
         "other",
         "pt",
-        "sanjeevaacharya",
+        "sanjevacharya",
         "satsang",
         "satsanga",
         "spl",
@@ -5484,12 +5484,12 @@
         "day",
         "day1",
         "deva",
-        "devapooja",
+        "devapoja",
         "marathi",
         "march",
         "nkhk",
         "oct",
-        "pooja",
+        "poja",
         "sept"
       ],
       "videos": [
@@ -5591,12 +5591,12 @@
         "sept",
         "sri",
         "srikrishna",
-        "srikrishnaashtottarashatanama",
-        "srikrishnaashtottarashatanamastotra",
         "srikrishnashtaka",
+        "srikrishnashtottarashatanama",
+        "srikrishnashtottarashatanamastotra",
         "stotra",
         "stuti",
-        "vadirajateertha"
+        "vadirajatertha"
       ],
       "videos": [
         {
@@ -5691,12 +5691,11 @@
         "march",
         "nkhk",
         "parayana",
-        "sriraghoottama",
-        "sriraghoottamastotra",
-        "sriraghoottamateertha",
-        "sriraghottamateertha",
+        "sriraghottama",
+        "sriraghottamastotra",
+        "sriraghottamatertha",
         "stotra",
-        "teertha"
+        "tertha"
       ],
       "videos": [
         {
@@ -5798,7 +5797,7 @@
         "srinivasa",
         "srinivasakalyana",
         "srivadirajacharya",
-        "tatwagalu"
+        "tatvagalu"
       ],
       "videos": [
         {
@@ -5992,12 +5991,12 @@
         "mahima1st",
         "nkhk",
         "sri",
-        "srijayateertha",
-        "sriteekacharyara",
-        "sriteekachrayara",
-        "swamiji",
-        "teekacharya",
-        "teekacharyara"
+        "srijayatertha",
+        "sritekacharyara",
+        "sritekachrayara",
+        "svamiji",
+        "tekacharya",
+        "tekacharyara"
       ],
       "videos": [
         {
@@ -6088,11 +6087,11 @@
         "nkhk",
         "s",
         "shloka12",
-        "srijayateertha",
-        "srijayateerthastiti",
-        "sriteekacharya",
-        "swamiji",
-        "teekacharya"
+        "srijayatertha",
+        "srijayaterthastiti",
+        "sritekacharya",
+        "svamiji",
+        "tekacharya"
       ],
       "videos": [
         {
@@ -6168,7 +6167,7 @@
         "2023",
         "25th",
         "28",
-        "28moorthi",
+        "28morthi",
         "2nd",
         "day2",
         "day3",
@@ -6176,7 +6175,7 @@
         "june",
         "mangala",
         "marathi",
-        "moorthi",
+        "morthi",
         "nkhk",
         "session",
         "stuti"
@@ -6313,10 +6312,10 @@
         "hari",
         "kannada",
         "karta",
-        "meeting",
+        "meting",
         "naham",
         "personal",
-        "room",
+        "rom",
         "s"
       ],
       "videos": [
@@ -6453,14 +6452,14 @@
         "21",
         "27th",
         "28",
-        "28moorthi",
-        "28moorti",
+        "28morthi",
+        "28morti",
         "day2",
         "day3",
         "june",
         "kannada",
         "mangala",
-        "moorthi",
+        "morthi",
         "nkhk",
         "stuti"
       ],
@@ -6698,7 +6697,7 @@
         "feb",
         "in",
         "jan",
-        "jeevan",
+        "jevan",
         "mahima",
         "mahimamarathi",
         "mangala",
@@ -6706,9 +6705,9 @@
         "satyadhyana",
         "satyagnana",
         "srisatyadhyana",
-        "srisatyagnanateertha",
-        "srisrisatyagnanateertha",
-        "teertha"
+        "srisatyagnanatertha",
+        "srisrisatyagnanatertha",
+        "tertha"
       ],
       "videos": [
         {
@@ -6764,7 +6763,7 @@
         "day3",
         "feb",
         "gopaladasara",
-        "jeevana",
+        "jevana",
         "kannada",
         "mangala",
         "sri"
@@ -6822,10 +6821,10 @@
         "day1",
         "day2",
         "day3",
-        "jayateertha",
+        "jayatertha",
         "july",
         "kannada",
-        "srijayateertha",
+        "srijayatertha",
         "stuti"
       ],
       "videos": [
@@ -6891,10 +6890,10 @@
         "sri",
         "sripadaraja",
         "sripadarajara",
-        "srisrisatyabhinvateertha",
-        "srisrisripadarajateertha",
-        "teertha",
-        "teerthara"
+        "srisrisatyabhinvatertha",
+        "srisrisripadarajatertha",
+        "tertha",
+        "terthara"
       ],
       "videos": [
         {
@@ -7137,8 +7136,8 @@
         "marathi",
         "rayaru",
         "sriraghavendra",
-        "swami",
-        "swamincha"
+        "svami",
+        "svamincha"
       ],
       "videos": [
         {
@@ -7181,10 +7180,10 @@
         "class",
         "feb",
         "marathi",
-        "sriraghoottama",
-        "srisriraghoottamateertha",
+        "sriraghottama",
+        "srisriraghottamatertha",
         "stotra",
-        "teertha"
+        "tertha"
       ],
       "videos": [
         {
@@ -7226,9 +7225,9 @@
         "kannada",
         "mahamangalarati",
         "mangalarati",
-        "satyatmatheertharu",
+        "satyatmathertharu",
         "srisatyatma",
-        "teertha"
+        "tertha"
       ],
       "videos": [
         {
@@ -7453,7 +7452,7 @@
       "assumed_count": 0,
       "notes": [],
       "search_words": [
-        "dwadashanama",
+        "dvadashanama",
         "ganesha",
         "marathi",
         "nkhk",
@@ -7747,7 +7746,7 @@
         "sri",
         "sripadaraja",
         "sripadarajara",
-        "teertha"
+        "tertha"
       ],
       "videos": [
         {

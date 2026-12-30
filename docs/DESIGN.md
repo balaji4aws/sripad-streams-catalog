@@ -63,6 +63,9 @@ limitations are in section 6.
   ("bhagwat saroddara" → Bhagavata Saroddhara).
 - Accent-folding: an academic transliteration ("rāghavendra", "Śrīpāda") folds to the plain-ASCII
   titles; Devanagari section names stay searchable in Devanagari.
+- Transliteration folding: w and v are interchangeable, and a doubled vowel is optional
+  ("sumadhvavijaya" finds "Sumadhwavijaya"), folded on both query and index. ASCII only; aspirate
+  folding (th/t, bh/b) is deliberately left out as too aggressive.
 - Curated aliases: nicknames the titles never use (e.g. "rayaru" → Raghavendra) are mapped in
   `data/aliases.json` and applied at build time.
 - Predictable edges: a bare number matches only a literal number; an empty query shows the prompt;
@@ -76,7 +79,9 @@ limitations are in section 6.
 - Per-video detail: date, length (minutes) and view count in every row.
 - "New" markers on videos found since the previous scan.
 - Honest notes under a series when a session was never posted or was uploaded more than once.
-- Multi-match ranking by total view count — most-watched first.
+- Multi-match ranking by match quality first — exact above substring above fuzzy — then by total
+  view count within a tier, so an exact match on a small series beats a loose fuzzy match on a
+  popular one.
 
 **Links and sharing**
 
@@ -94,6 +99,8 @@ limitations are in section 6.
 - Responsive: no horizontal overflow at phone width; topic buttons meet the 44px tap-target minimum.
 - Accessible: real `<button>` controls (keyboard-navigable) and text that meets WCAG-AA contrast.
 - Private: the page loads only its own data file — no analytics, no third-party requests.
+- Correctable: a "report a correction" link opens a prefilled GitHub issue, so a viewer can flag a
+  mis-filed or mis-dated video — the one input rule-based grouping can't produce on its own.
 - Reproducible: the published output is a pure function of the saved input (verified by
   `make verify-catalog`).
 
@@ -718,16 +725,11 @@ often as useful as fixing it:
   title for an existing series could theoretically still be missed or mis-matched. Adding a new
   series, or fixing a mismatch, means adding or adjusting one line in the rule list in
   `categorize.py`.
-- **Multi-sequence results are ranked by total view count, raw and unweighted by recency** (see
-  section 4.4). This is a deliberate choice, not an oversight: the maintainer was asked directly
-  whether to weight older, long-standing popularity against newer uploads and chose the plain
-  sum. A sequence that is genuinely about to become popular but hasn't accumulated views yet will
-  rank below an older, already-popular one until its own view count catches up — an accepted
-  tradeoff of "no decay formula, no upload-date term," not a bug.
-- **Result ranking has no relevance tier.** Matched sequences are ordered by views alone, so a
-  series that matched only through a loose fuzzy guess can rank above one that matched exactly, if
-  it has more views. Distinct from the recency point above: this is about match quality, not age.
-  A "rank exact > substring > fuzzy, then views within each tier" change would close it.
+- **Within a match tier, sequences are ranked by total view count, raw and unweighted by recency**
+  (see section 4.4). Results are tiered by match quality first — exact above substring above fuzzy
+  — and view count only orders sequences inside the same tier. The plain-sum, no-recency choice is
+  deliberate: a sequence about to become popular but still low on views ranks below an older,
+  already-popular one in the same tier until its count catches up — an accepted tradeoff, not a bug.
 - **Typo tolerance is tuned for precision, so it is not exhaustive.** It catches most realistic
   misspellings but deliberately misses some — a single dropped letter in "raghvendra" returns
   nothing — and it occasionally over-matches (searching "parayana" also pulls in unrelated

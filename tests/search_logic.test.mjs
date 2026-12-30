@@ -18,7 +18,7 @@ import test from 'node:test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const { tokenize, isNumeric, wordHit, searchGroups, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
+const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
   require(join(repoRoot, 'search.js'));
 
 /** A minimal sequence, so each test only states what it cares about. */
@@ -41,6 +41,32 @@ test('tokenize folds Latin diacritics but leaves Devanagari intact', () => {
   // Devanagari combining signs are U+0900+, outside the stripped range, so a
   // section name keeps its matras and stays one word.
   assert.deepEqual(tokenize('अध्यात्मप्रकरण'), ['अध्यात्मप्रकरण']);
+});
+
+test('tokenize folds Indic romanisation variants (w/v, doubled vowels)', () => {
+  // w and v are interchangeable in these transliterations.
+  assert.deepEqual(tokenize('Sumadhwavijaya'), tokenize('Sumadhvavijaya'));
+  // A doubled vowel marks a length written either way.
+  assert.deepEqual(tokenize('raama siita'), ['rama', 'sita']);
+  // A doubled CONSONANT is left alone, so "kannada" is not mangled.
+  assert.deepEqual(tokenize('kannada'), ['kannada']);
+});
+
+test('results rank exact matches above fuzzy matches, regardless of views', () => {
+  const groups = [
+    { label: 'Popular (fuzzy only)', category: 'a', count: 1, total_views: 100000, search_words: ['pranayama'] },
+    { label: 'Small (exact)', category: 'b', count: 1, total_views: 5, search_words: ['parayana'] },
+  ];
+  assert.deepEqual(searchGroups(groups, 'parayana').map((g) => g.label),
+    ['Small (exact)', 'Popular (fuzzy only)']);
+});
+
+test('within the same match tier, higher views rank first', () => {
+  const groups = [
+    { label: 'Low', category: 'a', count: 1, total_views: 10, search_words: ['sandhya'] },
+    { label: 'High', category: 'b', count: 1, total_views: 999, search_words: ['sandhya'] },
+  ];
+  assert.deepEqual(searchGroups(groups, 'sandhya').map((g) => g.label), ['High', 'Low']);
 });
 
 test('isNumeric accepts only digits', () => {
@@ -357,10 +383,16 @@ test('real searches over the committed catalog', { skip: !existsSync(sequencesPa
     // skipped.
     const results = searchGroups(groups, 'sandhya');
     assert.ok(results.length > 1, 'expected more than one matching sequence for "sandhya"');
-    const totalViews = results.map((g) => g.total_views || 0);
-    for (let i = 1; i < totalViews.length; i += 1) {
-      assert.ok(totalViews[i - 1] >= totalViews[i],
-        `results are not in non-increasing total_views order: ${JSON.stringify(totalViews)}`);
+    // Results are ranked by match tier first (exact > substring > fuzzy), then
+    // by views within a tier. Recompute each result's tier the same way
+    // searchGroups does (one query word here, so the tier is its match level)
+    // and assert the ordering is non-increasing by (tier, then views).
+    const keyed = results.map((g) => [wordMatchLevel('sandhya', g.search_words), g.total_views || 0]);
+    for (let i = 1; i < keyed.length; i += 1) {
+      const [tierPrev, viewsPrev] = keyed[i - 1];
+      const [tierCur, viewsCur] = keyed[i];
+      assert.ok(tierPrev > tierCur || (tierPrev === tierCur && viewsPrev >= viewsCur),
+        `not ranked by (tier, then views): ${JSON.stringify(keyed)}`);
     }
   });
 

@@ -54,12 +54,24 @@
    * left untouched. Must stay in step with normalize_words() in
    * src/build_sequences.py, which folds the index the same way.
    */
+  function canon(word) {
+    // Indic romanisation equivalences, folded on both the query and the index
+    // so variant spellings collide: w and v are interchangeable (Sumadhwa /
+    // Sumadhva), and a doubled vowel marks a length people write either way
+    // (raama / rama). ASCII words only — Devanagari is left untouched.
+    // Deliberately narrow: aspirate folding (th/t, bh/b, sh/s) would merge
+    // genuinely distinct names, so it is NOT done here. Must stay in step with
+    // normalize_words() in src/build_sequences.py.
+    if (/[^\u0000-\u007f]/.test(word)) return word;
+    return word.replace(/w/g, 'v').replace(/([aeiou])\1+/g, '$1');
+  }
+
   function tokenize(text) {
-    return String(text)
+    return (String(text)
       .toLowerCase()
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
-      .match(/[\p{L}\p{N}\p{M}]+/gu) || [];
+      .match(/[\p{L}\p{N}\p{M}]+/gu) || []).map(canon);
   }
 
   function isNumeric(text) {
@@ -147,9 +159,13 @@
    * longer word (e.g. "bhagwat" for "bhagavata") gets the tolerance that
    * longer word's real length earns.
    */
-  function wordHit(queryWord, sequenceWords) {
+  function wordMatchLevel(queryWord, sequenceWords) {
+    // How well a query word matches a sequence's words: 3 = exact token,
+    // 2 = substring, 1 = fuzzy, 0 = no match. searchGroups() uses the level
+    // to rank exact matches above fuzzy ones.
+    if (sequenceWords.indexOf(queryWord) !== -1) return 3;
     if (isNumeric(queryWord) || queryWord.length < MIN_SUBSTRING_LENGTH) {
-      return sequenceWords.indexOf(queryWord) !== -1;
+      return 0;  // numbers and short words only ever match exactly (handled above)
     }
     const substringHit = sequenceWords.some(function (word) {
       if (word.length < MIN_SUBSTRING_LENGTH) return false;
@@ -159,14 +175,19 @@
       }
       return false;
     });
-    if (substringHit) return true;
-    if (!isFuzzyEligible(queryWord)) return false;
-    if (fuzzyThreshold(queryWord.length) < 0) return false;
-    return sequenceWords.some(function (word) {
+    if (substringHit) return 2;
+    if (!isFuzzyEligible(queryWord)) return 0;
+    if (fuzzyThreshold(queryWord.length) < 0) return 0;
+    const fuzzyHit = sequenceWords.some(function (word) {
       if (!isFuzzyEligible(word)) return false;
       const threshold = fuzzyThreshold(Math.max(queryWord.length, word.length));
       return levenshtein(queryWord, word) <= threshold;
     });
+    return fuzzyHit ? 1 : 0;
+  }
+
+  function wordHit(queryWord, sequenceWords) {
+    return wordMatchLevel(queryWord, sequenceWords) > 0;
   }
 
   /**
@@ -180,24 +201,29 @@
   function searchGroups(groups, query) {
     const queryWords = tokenize(query);
     if (queryWords.length === 0) return [];
-    const matches = groups.filter(function (group) {
-      return queryWords.every(function (word) { return wordHit(word, group.search_words); });
+    const scored = [];
+    groups.forEach(function (group) {
+      // A group's tier is the WEAKEST match among the query words: with AND
+      // semantics every word must match, so the least-confident word decides
+      // how good the overall match is (3 exact, 2 substring, 1 fuzzy).
+      let tier = 3;
+      for (let i = 0; i < queryWords.length; i += 1) {
+        const level = wordMatchLevel(queryWords[i], group.search_words);
+        if (level === 0) { tier = 0; break; }
+        if (level < tier) tier = level;
+      }
+      if (tier > 0) scored.push({ group: group, tier: tier });
     });
-    // Raw total views, descending - see DESIGN.md section 4.3 for why this is
-    // a plain sum with no recency weighting, and why it runs as a second,
-    // separate step after filter() rather than inside it: sorting an
-    // already-decided match set can only ever reorder it, never change which
-    // sequences are in it, which is also why a single-match search is
-    // unaffected (sorting one element is a no-op). `|| 0` covers a group
-    // built before this field existed, or a hand-built test fixture that
-    // omits it. Ties are left to Array.prototype.sort's stability, which
-    // keeps groups.filter()'s own order - itself build_groups()'s
-    // largest-count-first, then alphabetical, order - so a tie in views
-    // falls back to a sensible, already-existing order rather than a new
-    // tiebreaker invented for this.
-    return matches.sort(function (a, b) {
-      return (b.total_views || 0) - (a.total_views || 0);
+    // Rank by match quality first, then raw total views within a tier, so an
+    // exact match on a small series beats a loose fuzzy match on a popular one
+    // (see DESIGN.md section 4.4 for why views, not recency, is the secondary
+    // key). Array.prototype.sort is stable, so groups tied on both fall back to
+    // build_groups()'s largest-first, alphabetical order rather than a new
+    // tiebreaker invented here. `|| 0` covers a fixture with no total_views.
+    scored.sort(function (a, b) {
+      return (b.tier - a.tier) || ((b.group.total_views || 0) - (a.group.total_views || 0));
     });
+    return scored.map(function (s) { return s.group; });
   }
 
   /**
@@ -230,6 +256,7 @@
     levenshtein: levenshtein,
     fuzzyThreshold: fuzzyThreshold,
     wordHit: wordHit,
+    wordMatchLevel: wordMatchLevel,
     searchGroups: searchGroups,
     topicTotals: topicTotals
   };

@@ -164,6 +164,26 @@ def _is_word_character(char: str) -> bool:
     return char.isalnum() or unicodedata.category(char) in _COMBINING_CATEGORIES
 
 
+def _canon(word: str) -> str:
+    """Fold Indic romanisation equivalences so variant spellings collide.
+
+    w and v are interchangeable (Sumadhwa / Sumadhva), and a doubled vowel marks
+    a length people write either way (raama / rama). ASCII words only, so
+    Devanagari is left untouched. Deliberately narrow: aspirate folding (th/t,
+    bh/b, sh/s) would merge distinct names and is not done. Must stay in step
+    with canon() in search.js.
+    """
+    if any(ord(c) > 127 for c in word):
+        return word
+    word = word.replace("w", "v")
+    out: list[str] = []
+    for ch in word:
+        if ch in "aeiou" and out and out[-1] == ch:
+            continue
+        out.append(ch)
+    return "".join(out)
+
+
 def normalize_words(text: str) -> list[str]:
     """Split text into lowercase words for the search index.
 
@@ -178,6 +198,9 @@ def normalize_words(text: str) -> list[str]:
     "raghavendra" and matches a plain-ASCII query. The strip is limited to that
     range on purpose: Devanagari combining signs are in U+0900+ and survive it,
     so the section names stay intact.
+
+    Latin diacritics (above) and Indic romanisation equivalences (w/v, doubled
+    vowels, via _canon) are both folded so the index matches the query side.
 
     Must stay in step with tokenize() in search.js, which folds the query side
     the same way before matching with \\p{L}, \\p{N} and \\p{M}.
@@ -194,7 +217,7 @@ def normalize_words(text: str) -> list[str]:
             current = []
     if current:
         words.append("".join(current))
-    return words
+    return [_canon(word) for word in words]
 
 
 def session_number(title: str) -> int | None:
