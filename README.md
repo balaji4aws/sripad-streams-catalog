@@ -79,7 +79,9 @@ not always consistent. The rule followed here is simple: **never guess.**
   comes from the session numbers, not the dates.
 - About a hundred videos don't say which language they are in, so they are labelled "Kannada,
   assumed" — an educated guess, clearly marked as one.
-- One video doesn't belong to any series and sits on its own.
+- Some recordings aren't part of any numbered series — one-off satsangas and
+  other talks — so they're gathered into "Other" lists instead of a
+  watch-in-order sequence.
 
 Why each of these choices was made — and the bugs that shaped them — is spelled out in full in
 [docs/DESIGN.md](docs/DESIGN.md).
