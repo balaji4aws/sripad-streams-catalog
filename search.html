@@ -649,6 +649,21 @@
          Views:" labels already delimit them, and a gap wraps cleanly with no
          dangling punctuation when the line breaks on a narrow phone. */
       td.date, td.dur { margin-right: 14px; }
+
+      /* Comfortable touch targets on phones. The row "Watched" checkbox grows
+         to an easy tap size, and the session deep-link button ("1/16") gets a
+         full 44x44px hit area while its text stays visually quiet. The desktop
+         pointer layout (above 480px) is left compact on purpose. */
+      .seen-box { width: 28px; height: 28px; }
+      .seq-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 10px;
+        margin-left: -10px; /* keep the enlarged target left-aligned with the row */
+      }
     }
 
     /* Dark mode is applied by a data-theme="dark" attribute on <html>, set
