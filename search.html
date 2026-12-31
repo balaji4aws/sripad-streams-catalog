@@ -186,6 +186,24 @@
       min-height: 1.2em;
     }
 
+    /* Pinned search area: search box, result count and the language/sort bar. */
+    .search-bar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #faf7f2;
+      margin: 0 -16px;
+      padding: 10px 16px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    [data-theme="dark"] .search-bar { background: #17130f; }
+    .search-bar .filter-bar { margin: 8px 0 6px; }
+    #filter-slot:empty { display: none; }
+    /* Short phones: a pinned search area would cover too much of the screen. */
+    @media (max-height: 740px) and (max-width: 899px) {
+      .search-bar { position: static; }
+    }
+
     /* Language + sort controls above the results. */
     .filter-bar {
       display: flex;
@@ -875,6 +893,9 @@
         <a href="output/CATALOG.md">output/CATALOG.md</a> instead.</p>
     </noscript>
 
+    <!-- The search box, result count and language/sort bar stay pinned to the
+         top while the results scroll, like the Daasoham catalogue. -->
+    <div class="search-bar">
     <label for="q">Search the catalog</label>
   <div id="q-combobox" class="combobox">
     <input id="q" type="search" placeholder="e.g. sandhyavandana kannada" autocomplete="off"
@@ -883,6 +904,8 @@
     <ul id="q-listbox" role="listbox" aria-label="Matching series" hidden></ul>
   </div>
   <div id="status" role="status" aria-live="polite">Loading the catalog…</div>
+  <div id="filter-slot"></div>
+    </div>
 
   <button id="copy-link" type="button" class="topic-box" hidden>Copy link to this search</button>
   <div id="copy-link-status" role="status" aria-live="polite" class="visually-hidden"></div>
@@ -924,6 +947,7 @@
 
       const resultsEl = document.getElementById('results');
       const statusEl = document.getElementById('status');
+      const filterSlotEl = document.getElementById('filter-slot');
       const qEl = document.getElementById('q');
       const topicsEl = document.getElementById('topics');
       const freshnessEl = document.getElementById('freshness');
@@ -1626,6 +1650,7 @@
       function render(query) {
         const matches = catalogSearch.searchGroups(groups, query);
         resultsEl.replaceChildren();
+        filterSlotEl.replaceChildren();
         continueEl.replaceChildren(); // rebuilt only on the empty-query home view
 
         // The topic buttons filter along with the search: with no query they
@@ -1694,7 +1719,7 @@
         // Language filter + sort controls, shown only when they would do
         // something (more than one match to sort, or more than one language).
         const filterBar = buildFilterBar(matches);
-        if (filterBar) resultsEl.appendChild(filterBar);
+        if (filterBar) filterSlotEl.appendChild(filterBar);
 
         // Set once this render if a ?session= deep link matches a section;
         // called after the loop so the target row exists in the DOM.

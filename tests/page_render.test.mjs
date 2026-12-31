@@ -181,7 +181,8 @@ function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow 
     'copy-link-status': new StubElement('div'),
     'q-listbox': new StubElement('ul'),
     continue: new StubElement('section'),
-    'theme-toggle': new StubElement('button')
+    'theme-toggle': new StubElement('button'),
+    'filter-slot': new StubElement('div')
   };
   elements.q.value = initialQuery;
   elements['copy-link'].hidden = true;
@@ -1079,7 +1080,8 @@ test('the session number copies a deep link back to that session', async () => {
 });
 
 const filterBar = (page) =>
-  page.elements.results.findAll('div').find((d) => d.className === 'filter-bar');
+  // The bar lives in the pinned search area (#filter-slot), not in #results.
+  page.elements['filter-slot'].findAll('div').find((d) => d.className === 'filter-bar');
 const headings = (page) =>
   page.elements.results.findAll('h2').map((h) => h.textContent);
 
