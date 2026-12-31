@@ -540,6 +540,25 @@ try {
     check(!layout.horizontalOverflow, `no horizontal overflow at ${width}px`,
       `scrollWidth=${layout.scrollWidth} viewport=${layout.innerWidth}`);
     check(layout.searchBoxVisible, `search box is usable at ${width}px`);
+
+    // The theme toggle is position:fixed in the top-right. On a full-width
+    // (mobile) screen the long <h1> used to run under it; measure the actual
+    // rendered title glyphs (a Range, not the full-width block box) and make
+    // sure none overlap the toggle.
+    const titleClear = await evaluate(`(() => {
+      const h1 = document.querySelector('h1');
+      const toggle = document.getElementById('theme-toggle');
+      if (!h1 || !toggle) return { ok: true };
+      const range = document.createRange();
+      range.selectNodeContents(h1);
+      const btn = toggle.getBoundingClientRect();
+      const rects = [...range.getClientRects()];
+      const overlap = rects.some((t) =>
+        !(t.right <= btn.left || t.left >= btn.right || t.bottom <= btn.top || t.top >= btn.bottom));
+      return { ok: !overlap, textRight: Math.round(Math.max(...rects.map((t) => t.right))), btnLeft: Math.round(btn.left) };
+    })()`);
+    check(titleClear.ok, `heading text does not run under the theme toggle at ${width}px`,
+      `text reaches ${titleClear.textRight}px, toggle starts at ${titleClear.btnLeft}px`);
   }
 
   // Mobile tap-target and topic-truncation checks, at the narrowest named

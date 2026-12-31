@@ -678,6 +678,13 @@
     }
     [data-theme="dark"] #theme-toggle { background: #262019; border-color: #5a5248; }
     #theme-toggle:hover { border-color: var(--link); color: var(--link); }
+    /* On a full-width (mobile) screen the long heading runs under the fixed
+       toggle; reserve a right gutter so the title wraps clear of it. On wider
+       screens the centred 900px column leaves the toggle in the margin, so no
+       gutter is needed. */
+    @media (max-width: 480px) {
+      h1 { padding-right: 108px; }
+    }
 
     /* Design pass: the per-series utility controls (Reset, catch-up, jump,
        hide, play-all, copy-all) had accreted into several heavy, equal-weight
