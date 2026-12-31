@@ -813,6 +813,9 @@
         padding: 10px 12px;
       }
     }
+    /* Own dropdown arrow, inset from the edge (the browser's sits tight in the corner); same on Daasoham, Sripad and Reels */
+    :root select.filter-select, :root select.catch-up-select { -webkit-appearance: none; appearance: none; padding-right: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b5b4e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 9px center; background-size: 10px 7px; }
+    :root[data-theme="dark"] select.filter-select, :root[data-theme="dark"] select.catch-up-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23cbb9a5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
   </style>
   <script>
     /* Set the theme BEFORE first paint so there is no light/dark flash.
