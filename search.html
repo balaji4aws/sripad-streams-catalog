@@ -898,6 +898,11 @@
     :root .topic-box:hover, :root #copy-link:hover { border-color: var(--link); }
     :root #copy-link.copied { border-color: #2e7d32; }
     :root[data-theme="dark"] #copy-link.copied { border-color: #6fbf73; }
+    /* Phones: content 14px from each edge, the same as the banner text (Daasoham and Reels match). */
+    @media (max-width: 480px) {
+      main.wrap { padding-left: 14px; padding-right: 14px; }
+      .search-bar { margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+    }
   </style>
   <script>
     /* Set the theme and text size BEFORE first paint so there is no

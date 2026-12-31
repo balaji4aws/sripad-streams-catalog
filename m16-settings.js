@@ -212,9 +212,10 @@
     el.tip = document.createElement("div"); el.tip.className = "m16-tip"; el.tip.setAttribute("role", "status"); el.tip.hidden = true;
     el.back = document.createElement("div"); el.back.className = "m16-back"; el.back.hidden = true;
     el.back.onclick = function () { toggle(false); };
-    wrap.appendChild(el.gear); wrap.appendChild(el.pop); wrap.appendChild(el.tip);
+    // The backdrop lives inside the same container as the panel, so it always sits under the panel
+    // whatever stacking context the page gives the gear's mount.
+    wrap.appendChild(el.back); wrap.appendChild(el.gear); wrap.appendChild(el.pop); wrap.appendChild(el.tip);
     (opts.mount || document.body).appendChild(wrap);
-    document.body.appendChild(el.back);
     el.gear.onclick = function () { toggle(); };
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (!el.pop.hidden) toggle(false); hideTip(true); } });
     document.addEventListener("click", function (e) {
