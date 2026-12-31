@@ -58,7 +58,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+      font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Kannada","Noto Sans Telugu","Noto Sans Tamil","Noto Sans Devanagari",Arial,sans-serif;
       margin: 0;
       padding: 0;
       color: var(--ink);
@@ -897,6 +897,16 @@
     /* Own dropdown arrow, inset from the edge (the browser's sits tight in the corner); same on Daasoham, Sripad and Reels */
     :root select.filter-select, :root select.catch-up-select { -webkit-appearance: none; appearance: none; padding-right: 28px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b5b4e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 9px center; background-size: 10px 7px; }
     :root[data-theme="dark"] select.filter-select, :root[data-theme="dark"] select.catch-up-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23cbb9a5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+    /* madhwa16 shared look - same on Daasoham, Sripad and Reels: one font stack, 40px controls with 8px corners, field borders at 3:1 contrast */
+    body { line-height: 1.5; }
+    :root #q, :root select.filter-select, :root select.catch-up-select { border-radius: 8px; border-color: #958473; }
+    :root .search-row #q { font-size: 0.9rem; }
+    :root[data-theme="dark"] #q, :root[data-theme="dark"] select.filter-select, :root[data-theme="dark"] select.catch-up-select { border-color: #75685b; background-color: #241d17; }
+    :root .topic-box, :root #copy-link, :root .copy-all-btn, :root a.play-all-btn, :root .series-jump, :root .series-hide, :root .watch-reset { border-radius: 8px; border-color: var(--line); }
+    :root[data-theme="dark"] .topic-box, :root[data-theme="dark"] .copy-all-btn, :root[data-theme="dark"] a.play-all-btn, :root[data-theme="dark"] .series-jump, :root[data-theme="dark"] .series-hide, :root[data-theme="dark"] .watch-reset { border-color: var(--line); background-color: #241d17; }
+    :root .topic-box:hover, :root #copy-link:hover { border-color: var(--link); }
+    :root #copy-link.copied { border-color: #2e7d32; }
+    :root[data-theme="dark"] #copy-link.copied { border-color: #6fbf73; }
   </style>
   <script>
     /* Set the theme BEFORE first paint so there is no light/dark flash.
