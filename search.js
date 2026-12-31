@@ -181,14 +181,88 @@
       return false;
     });
     if (substringHit) return 2;
-    if (!isFuzzyEligible(queryWord)) return 0;
-    if (fuzzyThreshold(queryWord.length) < 0) return 0;
+    if (!isFuzzyEligible(queryWord) || fuzzyThreshold(queryWord.length) < 0) {
+      return crossScriptHit(queryWord, sequenceWords) ? 1 : 0;
+    }
     const fuzzyHit = sequenceWords.some(function (word) {
       if (!isFuzzyEligible(word)) return false;
       const threshold = fuzzyThreshold(Math.max(queryWord.length, word.length));
       return levenshtein(queryWord, word) <= threshold;
     });
-    return fuzzyHit ? 1 : 0;
+    return (fuzzyHit || crossScriptHit(queryWord, sequenceWords)) ? 1 : 0;
+  }
+
+  // Cross-script search key: Kannada, Telugu, Tamil, Devanagari (and the other Indic blocks) and
+  // English all reduce to the same consonant skeleton, so "ಪುರಂದರ", "పురందర", "புரந்தர", "पुरंदर",
+  // "purandara" and "purandhara" all become "prtr". Indic blocks share one layout, so a letter is
+  // found by its offset in the block. Voicing and aspiration are merged (Tamil writes k/g, t/d with
+  // one letter), vowels are dropped, a nasal before a consonant is dropped, doubles collapse.
+  const SKEL=(function(){
+    const C="kkkknssssnttttnttttnnppppmyrrlllvsssh"; // offsets 0x15..0x39 (क..ह)
+    function indic(o){
+      if(o>=0x15&&o<=0x39) return C[o-0x15];
+      if(o===0x0B||o===0x43||o===0x44||o===0x60) return "r";   // vocalic r (ऋ, ृ)
+      if(o===0x0C||o===0x62) return "l";
+      if((o>=0x05&&o<=0x14)||(o>=0x3E&&o<=0x4C)||o===0x55||o===0x56||o===0x57) return "a"; // vowels and vowel signs
+      if(o===0x01||o===0x02) return "n";                       // candrabindu, anusvara
+      if(o>=0x58&&o<=0x5F) return "kkktttpy".charAt(o-0x58);   // Devanagari nukta letters
+      if(o>=0x66&&o<=0x6F) return String(o-0x66);
+      if(o>=0x7A&&o<=0x7F) return "nnrllk".charAt(o-0x7A);     // Malayalam chillu letters
+      return "";                                                // virama, visarga, nukta, marks
+    }
+    return function(s){
+      s=(s||"").normalize("NFD").toLowerCase();
+      let out="";
+      for(const ch of s){
+        const cp=ch.codePointAt(0);
+        if(cp>=0x0900&&cp<=0x0D7F){ const o=cp&0x7F;
+          if(o===0x4D){ if(out.endsWith("a")) out=out.slice(0,-1); continue; }   // virama: no inherent vowel
+          const v=indic(o); out+=v; if((o>=0x15&&o<=0x39)||(o>=0x58&&o<=0x5F)) out+="a"; }  // consonant + inherent a
+        else if(cp>=0x0300&&cp<=0x036F) continue;              // Latin diacritics (ā ṛ ś ṇ ...)
+        else if(cp===0x200C||cp===0x200D) continue;
+        else out+=ch;
+      }
+      out=out.replace(/chh|ch|sh|jh|zh/g,"s").replace(/kh|gh/g,"k").replace(/th|dh/g,"t").replace(/ph|bh/g,"p")
+        .replace(/[gqc]/g,"k").replace(/[jz]/g,"s").replace(/x/g,"ks").replace(/d/g,"t").replace(/[bf]/g,"p").replace(/w/g,"v")
+        .replace(/y(?![aeiou])/g,"")                              // English y used as a vowel ("murthy")
+        .replace(/[nm](?=[bcdfghjklmnpqrstvwxyz])/g,"")
+        .replace(/([a-z])\1+/g,"$1").replace(/[aeiou]/g,"").replace(/([a-z])\1+/g,"$1");
+      return out;
+    };
+  })();
+  
+  // Does query key qk (SKEL of one query word) hit any word key in ks? Short keys must start a
+  // word (so "rm" for "ರಾಮ" does not hit "dharma"); keys of 4+ letters may sit inside a word
+  // (compounds like "ಪುರಂದರದಾಸರು").
+  function skelHit(qk,ks){ if(!qk||qk.length<2) return false; return ks.some(k=>qk.length>=4?k.includes(qk):k.startsWith(qk)); }
+
+  /**
+   * Cross-script match: the query word and a sequence word are the same name in
+   * another script (Kannada, Telugu, Tamil, Devanagari or English), e.g.
+   * "ಸಂಧ್ಯಾವಂದನೆ" / "సంధ్యావందనె" / "சந்தியாவந்தனை" / "संध्यावंदने" / "sandhyavandane".
+   * At least one side must be in an Indic script: Latin-to-Latin matching stays
+   * exactly as tuned above (substring + edit distance). A Latin query word needs a
+   * key of 4+ letters. Word keys are computed once per sequence's word list.
+   */
+  const INDIC = /[\u0900-\u0D7F]/;
+  const skelCache = new WeakMap();
+  function crossScriptHit(queryWord, sequenceWords) {
+    const indicQuery = INDIC.test(queryWord);
+    const key = SKEL(queryWord);
+    if (!indicQuery && key.length < 4) return false;
+    let keys = skelCache.get(sequenceWords);
+    if (!keys) {
+      const all = new Set(), indic = new Set();
+      sequenceWords.forEach(function (w) {
+        const k = SKEL(w);
+        if (k.length < 2) return;
+        all.add(k);
+        if (INDIC.test(w)) indic.add(k);
+      });
+      keys = { all: Array.from(all), indic: Array.from(indic) };
+      skelCache.set(sequenceWords, keys);
+    }
+    return skelHit(key, indicQuery ? keys.all : keys.indic);
   }
 
   function wordHit(queryWord, sequenceWords) {
@@ -693,6 +767,8 @@
     fuzzyThreshold: fuzzyThreshold,
     wordHit: wordHit,
     wordMatchLevel: wordMatchLevel,
+    SKEL: SKEL,
+    crossScriptHit: crossScriptHit,
     searchGroups: searchGroups,
     PLAY_ALL_CAP: PLAY_ALL_CAP,
     availableLanguages: availableLanguages,

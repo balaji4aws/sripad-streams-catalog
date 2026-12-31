@@ -18,7 +18,7 @@ import test from 'node:test';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const { tokenize, isNumeric, wordHit, wordMatchLevel, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, highlightSegments, watchProgress, nextTheme, effectiveTheme, sessionQueryString, seriesTime, formatMinutes, continueWatching, availableLanguages, applyFilterSort, playAllUrl, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
+const { tokenize, isNumeric, wordHit, wordMatchLevel, SKEL, crossScriptHit, searchGroups, suggestGroups, fuzzySubstringDistance, seriesLinksText, suggestCompletions, highlightSegments, watchProgress, nextTheme, effectiveTheme, sessionQueryString, seriesTime, formatMinutes, continueWatching, availableLanguages, applyFilterSort, playAllUrl, topicTotals, levenshtein, isFuzzyEligible, fuzzyThreshold } =
   require(join(repoRoot, 'search.js'));
 
 /** Collapse highlightSegments output to a readable "[matched] plain" string. */
@@ -217,13 +217,43 @@ test('wordHit fuzzy fallback does not turn unrelated short words into matches', 
   assert.equal(wordHit('naham', ['sayam']), false);
 });
 
-test('wordHit fuzzy fallback is scoped to Latin script', () => {
+test('a word matches the same word written in another script', () => {
   const devanagariSandhya = '\u0938\u0902\u0927\u094d\u092f\u093e';
-  // A Devanagari word must not be fuzzy-compared against a Latin word, or
-  // against another Devanagari word - the fallback is Latin-only on both
-  // sides, so this always falls through to "no match" here.
+  // Edit distance stays Latin-only; across scripts the phonetic key decides.
+  assert.equal(wordHit(devanagariSandhya, ['sandhya']), true);
+  assert.equal(wordMatchLevel(devanagariSandhya, ['sandhya']), 1);  // ranked like a fuzzy hit
+  assert.equal(wordHit('sandhyavandana', ['संध्यावंदन']), true);
+  // A Latin word needs a 4+ letter key to reach an Indic word ("sandhya" is "sty").
   assert.equal(wordHit('sandhya', [devanagariSandhya]), false);
-  assert.equal(wordHit(devanagariSandhya, ['sandhya']), false);
+});
+
+test('Kannada, Telugu, Tamil, Hindi and English spellings of a name share one key', () => {
+  const groups = [
+    ['sandhyavandane', 'ಸಂಧ್ಯಾವಂದನೆ', 'సంధ్యావందనె', 'சந்தியாவந்தனை', 'संध्यावंदने'],
+    ['raghavendra', 'ರಾಘವೇಂದ್ರ', 'రాఘవేంద్ర', 'ராகவேந்திர', 'राघवेंद्र'],
+    ['krishna', 'ಕೃಷ್ಣ', 'కృష్ణ', 'கிருஷ்ண', 'कृष्ण'],
+    ['madhwa', 'ಮಧ್ವ', 'మధ్వ', 'மத்வ', 'मध्व'],
+    ['srinivasa', 'ಶ್ರೀನಿವಾಸ', 'శ్రీనివాస', 'ஸ்ரீநிவாஸ', 'श्रीनिवास'],
+  ];
+  for (const g of groups) {
+    for (const w of g) assert.equal(SKEL(w), SKEL(g[0]), w + ' vs ' + g[0]);
+  }
+});
+
+test('an Indic query finds an English-titled series, and short keys must start a word', () => {
+  const groups = [
+    sequence('Sandhyavandana (Kannada)', 'Sandhyavandana', ['sandhyavandana', 'kannada']),
+    sequence('Dharma (Kannada)', 'Dharma', ['dharma', 'kannada'])
+  ];
+  for (const q of ['ಸಂಧ್ಯಾವಂದನ', 'సంధ్యావందన', 'சந்தியாவந்தன', 'संध्यावंदन']) {
+    assert.deepEqual(searchGroups(groups, q).map((g) => g.category), ['Sandhyavandana'], q);
+  }
+  assert.deepEqual(searchGroups(groups, 'ರಾಮ').map((g) => g.category), []);   // "rm" must not hit "dharma"
+});
+
+test('English-to-English matching is unchanged by the cross-script key', () => {
+  assert.equal(crossScriptHit('panchanga', ['bhagavata', 'saroddhara']), false);
+  assert.equal(crossScriptHit('xyzzy', ['kasi']), false);
 });
 
 test('wordHit still prefers an exact substring hit over the fuzzy fallback', () => {
