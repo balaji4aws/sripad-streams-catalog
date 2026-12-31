@@ -56,10 +56,17 @@ test('dark mode is declared, defined, and user-toggleable', () => {
   assert.match(html, /:root\[data-theme="dark"\]\s*\{/);
   // A head script sets the theme before first paint (reads the saved choice,
   // falls back to the OS) so there is no flash.
-  assert.match(head, /localStorage\.getItem\('sripad-theme'\)/);
+  // 'm16_theme' (the shared gear) first, then the older 'sripad-theme'.
+  assert.match(head, /localStorage\.getItem\('m16_theme'\) \|\| localStorage\.getItem\('sripad-theme'\)/);
+  // Text size is applied before paint too, so there is no size jump.
+  assert.match(head, /parseFloat\(localStorage\.getItem\('m16_text'\)\)/);
+  assert.match(head, /documentElement\.style\.zoom = z/);
   assert.match(head, /setAttribute\('data-theme'/);
-  // A visible toggle button exists.
-  assert.match(html, /id="theme-toggle"/);
+  // The shared settings gear replaces the old toggle: it mounts in the banner
+  // and its script loads before the page's own script.
+  assert.match(html, /id="m16-mount"/);
+  assert.doesNotMatch(html, /id="theme-toggle"/);
+  assert.ok(html.indexOf('<script src="m16-settings.js"></script>') > html.indexOf('<script src="search.js"></script>'));
 });
 
 test('a plain-text description is set for search engines and shares', () => {

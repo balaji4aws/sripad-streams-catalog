@@ -9,13 +9,14 @@
  * cached version never pins you to an old build — the cache is purely an
  * offline safety net. Cross-origin requests (YouTube, etc.) are left alone.
  */
-const CACHE = 'sripad-streams-v1';
+const CACHE = 'sripad-streams-v2';
 
 // Precached so the very first offline visit works even for assets not yet
 // fetched. Paths are relative to the service worker's scope.
 const SHELL = [
   'search.html',
   'search.js',
+  'm16-settings.js',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',

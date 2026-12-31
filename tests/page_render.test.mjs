@@ -163,7 +163,7 @@ function makeStorage(seedWatched) {
   };
 }
 
-function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow = false, seedWatched = null, storage = makeStorage(seedWatched) } = {}) {
+function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow = false, seedWatched = null, storage = makeStorage(seedWatched), m16 = null } = {}) {
   const html = readFileSync(join(repoRoot, 'search.html'), 'utf8');
   // The page's own (last) inline <script> is the app code. There is now also a
   // tiny theme-init <script> in the head; take the LAST bare <script> block so
@@ -181,7 +181,7 @@ function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow 
     'copy-link-status': new StubElement('div'),
     'q-listbox': new StubElement('ul'),
     continue: new StubElement('section'),
-    'theme-toggle': new StubElement('button'),
+    'm16-mount': new StubElement('div'),
     'filter-slot': new StubElement('div')
   };
   elements.q.value = initialQuery;
@@ -218,6 +218,7 @@ function loadPage({ fetchResult, initialQuery = '', locationSearch = '', narrow 
     localStorage: storage,
     scrollTo: () => {}
   };
+  if (m16) window.M16Settings = m16;
 
   // `navigator` is never passed into the inline script as a parameter (only
   // document/window/fetch are), so the copy-link handler's
@@ -995,43 +996,93 @@ test('once every video is watched, jump disappears but Show-watched remains', as
   assert.match(hideBtn(section).textContent, /Hide 12 watched/);
 });
 
-// --- theme toggle -----------------------------------------------------------
+// --- settings gear and interface language -----------------------------------
 
-test('the theme toggle starts on Auto and follows the OS preference', async () => {
-  // OS reports light (narrow:false path also drives matchMedia().matches=false).
+/** A stand-in for m16-settings.js: remembers init() options, holds the language. */
+function fakeGear(lang = 'en') {
+  const gear = {
+    code: lang,
+    opts: null,
+    init(opts) { gear.opts = opts; },
+    lang() { return gear.code; },
+    choose(code) { gear.code = code; gear.opts.onLang(code); }
+  };
+  return gear;
+}
+
+function loadStrings() {
+  const html = readFileSync(join(repoRoot, 'search.html'), 'utf8');
+  const block = html.split('/* STR-BEGIN */')[1].split('/* STR-END */')[0];
+  return new Function(block + '; return STR;')();
+}
+
+test('without the settings script the page works in English and mounts nothing', async () => {
   const page = loadPage({ fetchResult: { body: catalog } });
   await page.settle();
-  assert.match(page.elements['theme-toggle'].textContent, /Auto/);
-  assert.equal(page.documentElement.getAttribute('data-theme'), 'light', 'auto + OS light -> light');
+  assert.match(page.elements.status.textContent, /Loaded 3 sequences/);
+  assert.equal(page.documentElement.getAttribute('lang'), 'en');
 });
 
-test('clicking the theme toggle cycles Auto -> Light -> Dark and persists', async () => {
-  const page = loadPage({ fetchResult: { body: catalog } });
+test('the gear is mounted in the banner and keeps the old theme choice as legacy', async () => {
+  const gear = fakeGear();
+  const page = loadPage({ fetchResult: { body: catalog }, m16: gear });
   await page.settle();
-  const btn = page.elements['theme-toggle'];
-
-  btn.dispatch('click'); // Auto -> Light
-  assert.match(btn.textContent, /Light/);
-  assert.equal(page.documentElement.getAttribute('data-theme'), 'light');
-  assert.equal(page.storage.getItem('sripad-theme'), 'light', 'choice persisted');
-
-  btn.dispatch('click'); // Light -> Dark
-  assert.match(btn.textContent, /Dark/);
-  assert.equal(page.documentElement.getAttribute('data-theme'), 'dark');
-  assert.equal(page.storage.getItem('sripad-theme'), 'dark');
-
-  btn.dispatch('click'); // Dark -> Auto
-  assert.match(btn.textContent, /Auto/);
-  assert.equal(page.storage.getItem('sripad-theme'), 'auto');
+  assert.equal(gear.opts.mount, page.elements['m16-mount']);
+  assert.equal(gear.opts.legacy.theme, 'sripad-theme');
+  assert.equal(gear.opts.note.en, 'Video titles stay as they appear on YouTube.');
+  for (const code of ['kn', 'te', 'ta', 'hi']) assert.ok(gear.opts.note[code], 'note in ' + code);
 });
 
-test('a returning reader with a saved dark choice loads dark', async () => {
-  const storage = makeStorage();
-  storage.setItem('sripad-theme', 'dark');
-  const page = loadPage({ fetchResult: { body: catalog }, storage });
+test('a saved Kannada language shows the status and results chrome in Kannada', async () => {
+  const STR = loadStrings();
+  const gear = fakeGear('kn');
+  const page = loadPage({ fetchResult: { body: catalog }, m16: gear, initialQuery: 'manimanjari' });
   await page.settle();
-  assert.match(page.elements['theme-toggle'].textContent, /Dark/);
-  assert.equal(page.documentElement.getAttribute('data-theme'), 'dark');
+  assert.equal(page.elements.status.textContent, STR.kn.st_found.replace('{n}', '1').replace('{m}', '3'));
+  const section = page.elements.results.children[0];
+  assert.ok(section.findAll('th').some((th) => th.textContent === STR.kn.th_title));
+  assert.equal(page.documentElement.getAttribute('lang'), 'kn');
+});
+
+test('changing language redraws the strings and keeps the query and results', async () => {
+  const STR = loadStrings();
+  const gear = fakeGear('en');
+  const page = loadPage({ fetchResult: { body: catalog }, m16: gear });
+  await page.settle();
+  page.elements.q.value = 'manimanjari';
+  page.elements.q.dispatch('input');
+  assert.match(page.elements.status.textContent, /1 sequence\(s\) found, 3 video\(s\) total/);
+  for (const code of ['hi', 'ta', 'te', 'kn', 'en']) {
+    gear.choose(code);
+    assert.equal(page.elements.q.value, 'manimanjari', 'query kept in ' + code);
+    assert.equal(page.elements.results.children.length, 1, 'results kept in ' + code);
+    assert.equal(page.elements.status.textContent, STR[code].st_found.replace('{n}', '1').replace('{m}', '3'));
+  }
+  // Back on an empty query the home message follows the language too.
+  page.elements.q.value = '';
+  gear.choose('hi');
+  assert.equal(page.elements.status.textContent, STR.hi.st_home);
+});
+
+test('every language has every key, with the same {placeholders} as English', () => {
+  const STR = loadStrings();
+  const holders = (text) => (text.match(/\{\w+\}/g) || []).sort().join(',');
+  assert.deepEqual(Object.keys(STR), ['en', 'kn', 'te', 'ta', 'hi']);
+  for (const code of ['kn', 'te', 'ta', 'hi']) {
+    assert.deepEqual(Object.keys(STR[code]), Object.keys(STR.en), code + ' keys');
+    for (const key of Object.keys(STR.en)) {
+      assert.ok(STR[code][key].trim().length > 0, `${code}.${key} is empty`);
+      assert.equal(holders(STR[code][key]), holders(STR.en[key]), `${code}.${key} placeholders`);
+    }
+  }
+});
+
+test('every data-i18n attribute in the page names a real key', () => {
+  const STR = loadStrings();
+  const html = readFileSync(join(repoRoot, 'search.html'), 'utf8');
+  const keys = [...html.matchAll(/data-i18n(?:-ph|-aria)?="(\w+)"/g)].map((m) => m[1]);
+  assert.ok(keys.length >= 15);
+  for (const key of keys) assert.ok(key in STR.en, 'unknown key ' + key);
 });
 
 // --- session deep link ------------------------------------------------------

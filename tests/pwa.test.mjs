@@ -45,7 +45,7 @@ test('search.html links the manifest and sets a theme colour', () => {
 test('the service worker precaches the shell and is network-first', () => {
   const sw = read('sw.js');
   // Precaches the core assets so the first offline visit works.
-  ['search.html', 'search.js', 'output/sequences.json', 'manifest.webmanifest'].forEach((asset) => {
+  ['search.html', 'search.js', 'm16-settings.js', 'output/sequences.json', 'manifest.webmanifest'].forEach((asset) => {
     assert.ok(sw.includes(asset), 'service worker should precache ' + asset);
   });
   // Network-first: it tries fetch() before falling back to caches.match.

@@ -541,13 +541,13 @@ try {
       `scrollWidth=${layout.scrollWidth} viewport=${layout.innerWidth}`);
     check(layout.searchBoxVisible, `search box is usable at ${width}px`);
 
-    // The theme toggle is position:fixed in the top-right. On a full-width
+    // The settings gear sits in the banner's top-right. On a full-width
     // (mobile) screen the long <h1> used to run under it; measure the actual
     // rendered title glyphs (a Range, not the full-width block box) and make
     // sure none overlap the toggle.
     const titleClear = await evaluate(`(() => {
       const h1 = document.querySelector('h1');
-      const toggle = document.getElementById('theme-toggle');
+      const toggle = document.querySelector('.m16-gear');
       if (!h1 || !toggle) return { ok: true };
       const range = document.createRange();
       range.selectNodeContents(h1);
@@ -557,7 +557,7 @@ try {
         !(t.right <= btn.left || t.left >= btn.right || t.bottom <= btn.top || t.top >= btn.bottom));
       return { ok: !overlap, textRight: Math.round(Math.max(...rects.map((t) => t.right))), btnLeft: Math.round(btn.left) };
     })()`);
-    check(titleClear.ok, `heading text does not run under the theme toggle at ${width}px`,
+    check(titleClear.ok, `heading text does not run under the settings gear at ${width}px`,
       `text reaches ${titleClear.textRight}px, toggle starts at ${titleClear.btnLeft}px`);
   }
 

@@ -74,7 +74,7 @@
     }
 
     /* Header banner: the maroon -> brick gradient Daasoham uses, white title,
-       warm-cream subtitle and stats, and the theme toggle pinned top-right.
+       warm-cream subtitle and stats, and the settings gear pinned top-right.
        A solid background-color (the darker gradient end) is set too so the
        banner text has a real colour to sit on. */
     header {
@@ -93,7 +93,7 @@
       font-size: 24px;
       line-height: 1.25;
       letter-spacing: 0.2px;
-      padding-right: 5rem;
+      padding-right: 9.5rem;
     }
     header p.subtitle {
       margin: 6px 0 0;
@@ -639,7 +639,7 @@
       #copy-link.copied .ico { display: none; }
       #copy-link.copied::before { content: "\2713"; font-size: 20px; font-weight: 700; }
       .search-bar .filter-field { order: 2; flex: 1 1 40%; min-width: 0; }
-      .search-bar .filter-select { width: 100%; min-width: 0; }
+      .search-bar .filter-select { width: 100%; min-width: 0; text-overflow: ellipsis; font-size: 13px; }
       .search-row #q { height: 44px; }
       .search-bar .filter-select, #copy-link { height: 44px; min-height: 44px; }
     }
@@ -675,7 +675,8 @@
     /* The play-all link wears the button styling; as an <a> it must drop the
        default underline and link colour. */
     a.play-all-btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       text-decoration: none;
       color: var(--ink);
     }
@@ -836,33 +837,23 @@
     [data-theme="dark"] .note { background: #241f16; }
     [data-theme="dark"] .progress-bar > span { background: #5bbf61; }
 
-    /* The theme toggle sits in the banner, top-right, Daasoham-style: a
-       translucent white pill on the gradient (same in light and dark, since
-       the banner itself is always the gradient). The h1's padding-right keeps
-       the title clear of it. */
-    #theme-toggle {
-      position: absolute;
-      top: 0;
-      right: 0;
-      font: inherit;
-      font-size: 13px;
-      padding: 6px 10px;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      border-radius: 8px;
-      /* A dark glass pill rather than Daasoham's translucent-white one: white
-         label on light-glass measures ~4.2:1 on the gradient (under AA), so a
-         darkened glass keeps the same look and clears the contrast bar. */
-      background: rgba(0, 0, 0, 0.25);
-      color: #fff;
-      cursor: pointer;
+    /* The settings gear (m16-settings.js: language, text size, theme) sits in
+       the banner, top-right. The h1's padding-right keeps the title clear of
+       it: wide enough for the "Settings" label on desktop, icon-only (40px)
+       on a phone. */
+    .m16-mount { position: absolute; top: 0; right: 0; z-index: 1000; }
+    header h1 { min-height: 34px; }
+    @media (max-width: 600px) {
+      header h1 { padding-right: 4.6rem; min-height: 44px; }
     }
-    #theme-toggle:hover { background: rgba(0, 0, 0, 0.36); }
     @media (max-width: 480px) {
       header { padding: 16px 14px 14px; }
       header h1 { font-size: 20px; padding-right: 4.6rem; }
       header p.subtitle { font-size: 14px; }
-      #theme-toggle { padding: 10px 13px; }
     }
+    /* Shown only outside English: the page text was machine-translated. */
+    .mt-note { margin: 12px 0 0; font-size: 12px; color: var(--ink-muted); }
+    .mt-note[hidden] { display: none; }
 
     /* Design pass: the per-series utility controls (Reset, catch-up, jump,
        hide, play-all, copy-all) had accreted into several heavy, equal-weight
@@ -909,17 +900,20 @@
     :root[data-theme="dark"] #copy-link.copied { border-color: #6fbf73; }
   </style>
   <script>
-    /* Set the theme BEFORE first paint so there is no light/dark flash.
-       'sripad-theme' in localStorage holds the reader's choice; absent or
-       'auto' follows the OS. The toggle button (wired in the main script) is
-       what changes it. Kept tiny and standalone on purpose. */
+    /* Set the theme and text size BEFORE first paint so there is no
+       light/dark flash or size jump. 'm16_theme' (the madhwa16 settings gear)
+       holds the reader's choice; then the older 'sripad-theme'; absent or
+       'auto' follows the OS. The gear (m16-settings.js) is what changes them.
+       Kept tiny and standalone on purpose. */
     (function () {
       try {
-        var pref = localStorage.getItem('sripad-theme') || 'auto';
+        var pref = localStorage.getItem('m16_theme') || localStorage.getItem('sripad-theme') || 'auto';
         var osDark = window.matchMedia &&
           window.matchMedia('(prefers-color-scheme: dark)').matches;
         var dark = pref === 'dark' || (pref !== 'light' && osDark);
         document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var z = parseFloat(localStorage.getItem('m16_text'));
+        if (z > 0 && z !== 1) document.documentElement.style.zoom = z;
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
@@ -931,11 +925,11 @@
 
   <header>
     <div class="wrap">
-      <!-- Light/dark toggle. Starts on "Auto" (follows the OS); clicking
-           cycles Auto -> Light -> Dark and remembers the choice. -->
-      <button id="theme-toggle" type="button" aria-label="Theme: follow system"></button>
-      <h1>Sripad K — Sequenced Video Search</h1>
-      <p class="subtitle">Every recording on the <a href="https://www.youtube.com/@sripadk8492" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Sripad K YouTube channel</a>, grouped into watch-in-order sequences — oldest first, not a flat pile of results.</p>
+      <!-- The settings gear (language, text size, theme) is mounted here by
+           m16-settings.js. -->
+      <div id="m16-mount" class="m16-mount"></div>
+      <h1 data-i18n="h1">Sripad K — Sequenced Video Search</h1>
+      <p class="subtitle"><span data-i18n="sub1">Every recording on the </span><a href="https://www.youtube.com/@sripadk8492" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Sripad K YouTube channel</a><span data-i18n="sub2">, grouped into watch-in-order sequences — oldest first, not a flat pile of results.</span></p>
       <div id="freshness" class="counts"></div>
     </div>
   </header>
@@ -951,18 +945,18 @@
     <!-- The search box, result count and language/sort bar stay pinned to the
          top while the results scroll, like the Daasoham catalogue. -->
     <div class="search-bar">
-    <label for="q" class="visually-hidden">Search the catalog</label>
+    <label for="q" class="visually-hidden" data-i18n="qlabel">Search the catalog</label>
     <div class="search-row">
   <div id="q-combobox" class="combobox">
-    <input id="q" type="search" placeholder="Search a series, topic or session…" autocomplete="off"
+    <input id="q" type="search" placeholder="Search a series, topic or session…" data-i18n-ph="qph" autocomplete="off"
       aria-describedby="status" autofocus
       role="combobox" aria-expanded="false" aria-controls="q-listbox" aria-autocomplete="list" />
-    <ul id="q-listbox" role="listbox" aria-label="Matching series" hidden></ul>
+    <ul id="q-listbox" role="listbox" aria-label="Matching series" data-i18n-aria="listbox" hidden></ul>
   </div>
   <div id="filter-slot"></div>
-  <button id="copy-link" type="button" class="topic-box" hidden aria-label="Copy a link to this search"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="lbl">Copy link</span></button>
+  <button id="copy-link" type="button" class="topic-box" hidden aria-label="Copy a link to this search" data-i18n-aria="copylink_aria"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="lbl" data-i18n="copy_link">Copy link</span></button>
     </div>
-  <div id="status" role="status" aria-live="polite">Loading the catalog…</div>
+  <div id="status" role="status" aria-live="polite" data-i18n="st_loading">Loading the catalog…</div>
     </div>
 
   <div id="copy-link-status" role="status" aria-live="polite" class="visually-hidden"></div>
@@ -972,26 +966,26 @@
   <section id="continue"></section>
 
   <fieldset id="topics-group">
-    <legend id="topics-label">Browse by topic (choose one to load it into the search box, then edit as needed):</legend>
+    <legend id="topics-label" data-i18n="topics_legend">Browse by topic (choose one to load it into the search box, then edit as needed):</legend>
     <div id="topics"></div>
   </fieldset>
 
   <div id="results"></div>
 
   <footer id="site-footer">
-    Unofficial catalog of publicly available information from the
-    <a href="https://www.youtube.com/@sripadk8492" target="_blank" rel="noopener">Sripad K YouTube channel</a>
-    (title, upload date, length and view count).<br>
-    Videos are grouped into series and numbered sessions from their titles. Nothing here is transcribed.<br>
-    Data files: <a href="output/sequences.json">sequences.json</a> (the series, used by this page) and
-    <a href="output/CATALOG.md">CATALOG.md</a> (the full catalogue as text).<br><br>
-    Something look wrong — a video in the wrong series, or a date that's off?
-    <a href="https://github.com/balaji4aws/sripad-streams-catalog/issues/new?title=Catalogue+correction&amp;body=Which+video+or+series+looks+wrong%2C+and+what+should+it+be%3F+A+link+to+the+video+helps.">Report a correction</a>.
+    <span data-i18n="f1a">Unofficial catalog of publicly available information from the </span><a href="https://www.youtube.com/@sripadk8492" target="_blank" rel="noopener">Sripad K YouTube channel</a><span data-i18n="f1b"> (title, upload date, length and view count).</span><br>
+    <span data-i18n="f2">Videos are grouped into series and numbered sessions from their titles. Nothing here is transcribed.</span><br>
+    <span data-i18n="f3a">Data files: </span><a href="output/sequences.json">sequences.json</a><span data-i18n="f3b"> (the series, used by this page) and </span>
+    <a href="output/CATALOG.md">CATALOG.md</a><span data-i18n="f3c"> (the full catalogue as text).</span><br><br>
+    <span data-i18n="f4a">Something look wrong — a video in the wrong series, or a date that's off? </span>
+    <a href="https://github.com/balaji4aws/sripad-streams-catalog/issues/new?title=Catalogue+correction&amp;body=Which+video+or+series+looks+wrong%2C+and+what+should+it+be%3F+A+link+to+the+video+helps." data-i18n="f4link">Report a correction</a><span data-i18n="f4c">.</span>
+    <p class="mt-note" data-i18n-mt data-i18n="mt" hidden>The text of this page in this language was machine-translated and may contain mistakes. Please tell us what to correct.</p>
   </footer>
 
   </main>
 
   <script src="search.js"></script>
+  <script src="m16-settings.js"></script>
   <script>
     (function () {
       'use strict';
@@ -1012,44 +1006,544 @@
       const copyLinkStatusEl = document.getElementById('copy-link-status');
       const listboxEl = document.getElementById('q-listbox');
       const continueEl = document.getElementById('continue');
-      const themeToggleEl = document.getElementById('theme-toggle');
 
-      // Light/dark toggle. The head script already set the initial theme (no
-      // flash); this wires the button to cycle Auto -> Light -> Dark, persist
-      // the choice, and — while on Auto — keep following the OS if it changes.
-      (function () {
-        const KEY = 'sripad-theme';
-        const LABELS = { auto: '\u25d0 Auto', light: '\u2600 Light', dark: '\u263e Dark' };
-        const osDark = function () {
-          return !!(window.matchMedia &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches);
-        };
-        let pref;
-        try { pref = window.localStorage.getItem(KEY) || 'auto'; } catch (e) { pref = 'auto'; }
-        if (catalogSearch.THEME_ORDER.indexOf(pref) === -1) pref = 'auto';
-
-        function apply() {
-          document.documentElement.setAttribute('data-theme',
-            catalogSearch.effectiveTheme(pref, osDark()));
-          themeToggleEl.textContent = LABELS[pref];
-          themeToggleEl.setAttribute('aria-label',
-            'Theme: ' + pref + '. Click to change (Auto, Light, Dark).');
+      // --- Interface text (English / Kannada / Telugu / Tamil / Hindi) -------
+      // Every word the page itself shows lives here; video titles, series
+      // names, "Sripad K" and "YouTube" are data and are never translated.
+      // t(key, vars) falls back to English, and to English for everything
+      // when the shared settings gear (m16-settings.js) is not loaded.
+      // Placeholders look like {n}. Non-English text is machine-translated.
+      /* STR-BEGIN */
+      const STR = {
+        en: {
+          h1: 'Sripad K — Sequenced Video Search',
+          sub1: 'Every recording on the ',
+          sub2: ', grouped into watch-in-order sequences — oldest first, not a flat pile of results.',
+          qlabel: 'Search the catalog',
+          qph: 'Search a series, topic or session…',
+          listbox: 'Matching series',
+          copylink_aria: 'Copy a link to this search',
+          copy_link: 'Copy link',
+          link_copied: '\u2713 Link copied',
+          copy_failed: 'Copy failed',
+          link_status: 'Link copied: {url}',
+          copy_manual: 'Could not copy automatically. The link is: {url}',
+          topics_legend: 'Browse by topic (choose one to load it into the search box, then edit as needed):',
+          f1a: 'Unofficial catalog of publicly available information from the ',
+          f1b: ' (title, upload date, length and view count).',
+          f2: 'Videos are grouped into series and numbered sessions from their titles. Nothing here is transcribed.',
+          f3a: 'Data files: ',
+          f3b: ' (the series, used by this page) and ',
+          f3c: ' (the full catalogue as text).',
+          f4a: 'Something look wrong — a video in the wrong series, or a date that\'s off? ',
+          f4link: 'Report a correction',
+          f4c: '.',
+          mt: 'The text of this page in this language was machine-translated and may contain mistakes. Please tell us what to correct.',
+          st_loading: 'Loading the catalog…',
+          st_home: 'Type a search term above, or choose a topic below.',
+          st_none: 'No matching sequences found for "{q}".',
+          st_found: '{n} sequence(s) found, {m} video(s) total.',
+          st_loaded: 'Loaded {n} sequences. Type a search term above, or choose a topic below.',
+          st_empty: '{url} loaded but contains no sequences. Re-run src/build_sequences.py.',
+          st_error: 'Could not load {url} ({msg}). Serve this folder over HTTP - for example "python3 -m http.server 8000" - then open http://localhost:8000/search.html',
+          dym_pre: 'Did you mean ',
+          dym_or: ' or ',
+          dym_post: '?',
+          fresh_rec: '{n} recordings',
+          fresh_scanned: 'channel last scanned {d}',
+          fresh_over: 'next scan was due {d} — anything newer than the scan date is missing',
+          fresh_due: 'next scan due {d}',
+          lbl_lang: 'Language',
+          lbl_sort: 'Sort by',
+          all_langs: 'All languages',
+          s_rel: 'Relevance',
+          s_views: 'Most watched',
+          s_dur: 'Longest',
+          s_az: 'A\u2013Z',
+          l_kannada: 'Kannada',
+          l_marathi: 'Marathi',
+          l_english: 'English',
+          cont: 'Continue watching',
+          cont_open: 'Open {l}, {w} of {n} watched',
+          v1: '{n} video',
+          vN: '{n} videos',
+          series_count: '({v}, watch in order below)',
+          topic_aria: 'Search for {c}, {n} videos',
+          topics_all: 'Show all {n} topics',
+          prog_aria: 'Watched progress for {l}',
+          reset: 'Reset',
+          reset_aria: 'Clear watched progress for {l}',
+          prog_done: 'All {n} watched \u2713 — nothing left in this series.',
+          prog_part: '{w} of {n} watched · Next up: ',
+          time_left: '~{r} left of ~{t}',
+          time_total: '~{t} total',
+          catch: 'Catching up? Mark watched through ',
+          catch_ph: 'a session…',
+          caption: '{l}, in watch order',
+          th_seen: 'Seen',
+          th_title: 'Title',
+          th_date: 'Date',
+          th_len: 'Length',
+          th_views: 'Views',
+          dl_watched: 'Watched',
+          mark_aria: 'Mark "{t}" watched',
+          seq_title: 'Copy a link that opens this series at session {s}',
+          seq_aria: 'Copy a link to session {s} of {l}',
+          seq_copied: 'Link to session {s} copied: {link}',
+          badge_new: 'New',
+          badge_aria: 'New since the last refresh',
+          jump: 'Jump to next unwatched \u2193',
+          hide_n: 'Hide {n} watched',
+          show_n: 'Show {n} watched',
+          copyall: 'Copy all {n} links',
+          copyall_aria: '{label} for {l}, in watch order',
+          copyall_ok: 'Copied {n} links — paste them into a browser or a text file.',
+          copyall_fail: 'Could not copy automatically. Select the titles above and copy them yourself.',
+          copyall_done: 'Copied \u2713',
+          play_all: '\u25b6 Play all {n} in order',
+          play_first: '\u25b6 Play first {n} in order',
+          play_all_title: 'Opens these videos as a temporary YouTube playlist, in order.',
+          play_first_title: 'Opens a temporary YouTube playlist. YouTube caps this at {n} videos, so it plays the first {n}; use "Copy all links" for the rest.',
+          dur_min: '{n} min',
+          dur_hm: '{h}h {m}m',
+          dur_h: '{h}h',
+          fm_min: '{n} min',
+          fm_h: '{n} h'
+        },
+        kn: {
+          h1: 'Sripad K — ಕ್ರಮಬದ್ಧ ವೀಡಿಯೊ ಹುಡುಕಾಟ',
+          sub1: 'ಚಾನೆಲ್: ',
+          sub2: ' — ಎಲ್ಲಾ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ನೋಡಬೇಕಾದ ಕ್ರಮದಲ್ಲಿ ಸರಣಿಗಳಾಗಿ ಜೋಡಿಸಲ್ಪಟ್ಟಿವೆ, ಹಳೆಯದು ಮೊದಲು.',
+          qlabel: 'ಪಟ್ಟಿಯಲ್ಲಿ ಹುಡುಕಿ',
+          qph: 'ಸರಣಿ, ವಿಷಯ ಅಥವಾ ಭಾಗವನ್ನು ಹುಡುಕಿ…',
+          listbox: 'ಹೊಂದುವ ಸರಣಿಗಳು',
+          copylink_aria: 'ಈ ಹುಡುಕಾಟದ ಲಿಂಕ್ ನಕಲಿಸಿ',
+          copy_link: 'ಲಿಂಕ್ ನಕಲಿಸಿ',
+          link_copied: '\u2713 ಲಿಂಕ್ ನಕಲಾಯಿತು',
+          copy_failed: 'ನಕಲಾಗಲಿಲ್ಲ',
+          link_status: 'ಲಿಂಕ್ ನಕಲಾಯಿತು: {url}',
+          copy_manual: 'ತಾನಾಗಿ ನಕಲಿಸಲು ಆಗಲಿಲ್ಲ. ಲಿಂಕ್ ಇದು: {url}',
+          topics_legend: 'ವಿಷಯದ ಪ್ರಕಾರ ನೋಡಿ (ಒಂದನ್ನು ಆರಿಸಿದರೆ ಅದು ಹುಡುಕಾಟ ಪೆಟ್ಟಿಗೆಗೆ ಬರುತ್ತದೆ, ಬೇಕಾದರೆ ಬದಲಿಸಿ):',
+          f1a: 'ಸಾರ್ವಜನಿಕವಾಗಿ ಲಭ್ಯವಿರುವ ಮಾಹಿತಿಯ ಅನಧಿಕೃತ ಪಟ್ಟಿ — ಮೂಲ: ',
+          f1b: ' (ಶೀರ್ಷಿಕೆ, ಅಪ್‌ಲೋಡ್ ದಿನಾಂಕ, ಅವಧಿ ಮತ್ತು ವೀಕ್ಷಣೆಗಳ ಸಂಖ್ಯೆ).',
+          f2: 'ವೀಡಿಯೊಗಳನ್ನು ಅವುಗಳ ಶೀರ್ಷಿಕೆಯಿಂದ ಸರಣಿ ಮತ್ತು ಸಂಖ್ಯೆಯ ಭಾಗಗಳಾಗಿ ಜೋಡಿಸಲಾಗಿದೆ. ಇಲ್ಲಿ ಯಾವುದನ್ನೂ ಲಿಪ್ಯಂತರ ಮಾಡಿಲ್ಲ.',
+          f3a: 'ಡೇಟಾ ಫೈಲ್‌ಗಳು: ',
+          f3b: ' (ಸರಣಿಗಳು, ಈ ಪುಟ ಬಳಸುತ್ತದೆ) ಮತ್ತು ',
+          f3c: ' (ಪೂರ್ಣ ಪಟ್ಟಿ, ಪಠ್ಯರೂಪದಲ್ಲಿ).',
+          f4a: 'ಏನಾದರೂ ತಪ್ಪಿದೆಯೇ — ಬೇರೆ ಸರಣಿಯಲ್ಲಿರುವ ವೀಡಿಯೊ, ಅಥವಾ ತಪ್ಪು ದಿನಾಂಕ? ',
+          f4link: 'ತಿದ್ದುಪಡಿ ತಿಳಿಸಿ',
+          f4c: '.',
+          mt: 'ಈ ಭಾಷೆಯಲ್ಲಿರುವ ಪುಟದ ಪಠ್ಯವನ್ನು ಯಂತ್ರದಿಂದ ಅನುವಾದಿಸಲಾಗಿದೆ; ತಪ್ಪುಗಳಿರಬಹುದು. ತಿದ್ದಬೇಕಾದದ್ದನ್ನು ನಮಗೆ ತಿಳಿಸಿ.',
+          st_loading: 'ಪಟ್ಟಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ…',
+          st_home: 'ಮೇಲೆ ಹುಡುಕುವ ಪದ ಬರೆಯಿರಿ, ಅಥವಾ ಕೆಳಗಿನ ವಿಷಯವೊಂದನ್ನು ಆರಿಸಿ.',
+          st_none: '"{q}" ಗೆ ಹೊಂದುವ ಸರಣಿ ಸಿಗಲಿಲ್ಲ.',
+          st_found: '{n} ಸರಣಿ ಸಿಕ್ಕಿದೆ, ಒಟ್ಟು {m} ವೀಡಿಯೊ.',
+          st_loaded: '{n} ಸರಣಿಗಳು ಲೋಡ್ ಆದವು. ಮೇಲೆ ಹುಡುಕುವ ಪದ ಬರೆಯಿರಿ, ಅಥವಾ ಕೆಳಗಿನ ವಿಷಯವೊಂದನ್ನು ಆರಿಸಿ.',
+          st_empty: '{url} ಲೋಡ್ ಆಯಿತು, ಆದರೆ ಅದರಲ್ಲಿ ಯಾವ ಸರಣಿಯೂ ಇಲ್ಲ. src/build_sequences.py ಅನ್ನು ಮತ್ತೆ ಚಲಾಯಿಸಿ.',
+          st_error: '{url} ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ ({msg}). ಈ ಫೋಲ್ಡರ್ ಅನ್ನು HTTP ಮೂಲಕ ನೀಡಿ - ಉದಾಹರಣೆಗೆ "python3 -m http.server 8000" - ನಂತರ http://localhost:8000/search.html ತೆರೆಯಿರಿ',
+          dym_pre: 'ನೀವು ಹೇಳಿದ್ದು: ',
+          dym_or: ' ಅಥವಾ ',
+          dym_post: '?',
+          fresh_rec: '{n} ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು',
+          fresh_scanned: 'ಚಾನೆಲ್ ಕೊನೆಯ ಬಾರಿ ಪರಿಶೀಲಿಸಿದ್ದು {d}',
+          fresh_over: 'ಮುಂದಿನ ಪರಿಶೀಲನೆ {d} ರಂದು ಆಗಬೇಕಿತ್ತು — ಆ ದಿನಾಂಕದ ನಂತರದ ವೀಡಿಯೊಗಳು ಇಲ್ಲಿ ಇಲ್ಲದಿರಬಹುದು',
+          fresh_due: 'ಮುಂದಿನ ಪರಿಶೀಲನೆ {d}',
+          lbl_lang: 'ಭಾಷೆ',
+          lbl_sort: 'ಕ್ರಮ',
+          all_langs: 'ಎಲ್ಲಾ ಭಾಷೆಗಳು',
+          s_rel: 'ಹೆಚ್ಚು ಹೊಂದುವುದು',
+          s_views: 'ಹೆಚ್ಚು ನೋಡಿದ್ದು',
+          s_dur: 'ಅತಿ ಉದ್ದ',
+          s_az: 'A\u2013Z',
+          l_kannada: 'ಕನ್ನಡ',
+          l_marathi: 'ಮರಾಠಿ',
+          l_english: 'ಇಂಗ್ಲಿಷ್',
+          cont: 'ನೋಡುವುದನ್ನು ಮುಂದುವರಿಸಿ',
+          cont_open: '{l} ತೆರೆಯಿರಿ, {n} ರಲ್ಲಿ {w} ನೋಡಿದ್ದೀರಿ',
+          v1: '{n} ವೀಡಿಯೊ',
+          vN: '{n} ವೀಡಿಯೊಗಳು',
+          series_count: '({v}, ಕೆಳಗೆ ಕ್ರಮವಾಗಿ ನೋಡಿ)',
+          topic_aria: '{c} ಹುಡುಕಿ, {n} ವೀಡಿಯೊಗಳು',
+          topics_all: 'ಎಲ್ಲಾ {n} ವಿಷಯಗಳನ್ನು ತೋರಿಸಿ',
+          prog_aria: '{l} ನೋಡಿದ ಪ್ರಗತಿ',
+          reset: 'ಮರುಹೊಂದಿಸಿ',
+          reset_aria: '{l} ನೋಡಿದ ಪ್ರಗತಿಯನ್ನು ಅಳಿಸಿ',
+          prog_done: 'ಎಲ್ಲಾ {n} ನೋಡಿದ್ದೀರಿ \u2713 — ಈ ಸರಣಿಯಲ್ಲಿ ಇನ್ನೇನೂ ಉಳಿದಿಲ್ಲ.',
+          prog_part: '{n} ರಲ್ಲಿ {w} ನೋಡಿದ್ದೀರಿ · ಮುಂದೆ: ',
+          time_left: '{t} ರಲ್ಲಿ ~{r} ಉಳಿದಿದೆ',
+          time_total: 'ಒಟ್ಟು ~{t}',
+          catch: 'ಹಿಂದೆ ನೋಡಿದ್ದೀರಾ? ಇಲ್ಲಿಯವರೆಗೆ ನೋಡಿದೆ ಎಂದು ಗುರುತಿಸಿ: ',
+          catch_ph: 'ಒಂದು ಭಾಗ…',
+          caption: '{l}, ನೋಡುವ ಕ್ರಮದಲ್ಲಿ',
+          th_seen: 'ನೋಡಿದ್ದು',
+          th_title: 'ಶೀರ್ಷಿಕೆ',
+          th_date: 'ದಿನಾಂಕ',
+          th_len: 'ಅವಧಿ',
+          th_views: 'ವೀಕ್ಷಣೆ',
+          dl_watched: 'ನೋಡಿದ್ದು',
+          mark_aria: '"{t}" ನೋಡಿದ್ದೇನೆ ಎಂದು ಗುರುತಿಸಿ',
+          seq_title: 'ಈ ಸರಣಿಯನ್ನು {s}ನೇ ಭಾಗದಲ್ಲಿ ತೆರೆಯುವ ಲಿಂಕ್ ನಕಲಿಸಿ',
+          seq_aria: '{l} ಸರಣಿಯ {s}ನೇ ಭಾಗದ ಲಿಂಕ್ ನಕಲಿಸಿ',
+          seq_copied: '{s}ನೇ ಭಾಗದ ಲಿಂಕ್ ನಕಲಾಯಿತು: {link}',
+          badge_new: 'ಹೊಸದು',
+          badge_aria: 'ಕೊನೆಯ ಅಪ್‌ಡೇಟ್‌ನಿಂದ ಹೊಸದು',
+          jump: 'ನೋಡದ ಮುಂದಿನದಕ್ಕೆ ಹೋಗಿ \u2193',
+          hide_n: 'ನೋಡಿದ {n} ಮರೆಮಾಡಿ',
+          show_n: 'ನೋಡಿದ {n} ತೋರಿಸಿ',
+          copyall: 'ಎಲ್ಲಾ {n} ಲಿಂಕ್‌ಗಳನ್ನು ನಕಲಿಸಿ',
+          copyall_aria: '{l} ಸರಣಿಯ {label}, ನೋಡುವ ಕ್ರಮದಲ್ಲಿ',
+          copyall_ok: '{n} ಲಿಂಕ್‌ಗಳು ನಕಲಾದವು — ಅವನ್ನು ಬ್ರೌಸರ್ ಅಥವಾ ಪಠ್ಯ ಫೈಲ್‌ನಲ್ಲಿ ಅಂಟಿಸಿ.',
+          copyall_fail: 'ತಾನಾಗಿ ನಕಲಿಸಲು ಆಗಲಿಲ್ಲ. ಮೇಲಿನ ಶೀರ್ಷಿಕೆಗಳನ್ನು ಆರಿಸಿ ನೀವೇ ನಕಲಿಸಿ.',
+          copyall_done: 'ನಕಲಾಯಿತು \u2713',
+          play_all: '\u25b6 ಎಲ್ಲಾ {n} ಅನ್ನು ಕ್ರಮವಾಗಿ ಪ್ಲೇ ಮಾಡಿ',
+          play_first: '\u25b6 ಮೊದಲ {n} ಅನ್ನು ಕ್ರಮವಾಗಿ ಪ್ಲೇ ಮಾಡಿ',
+          play_all_title: 'ಈ ವೀಡಿಯೊಗಳನ್ನು ಕ್ರಮವಾಗಿ ತಾತ್ಕಾಲಿಕ YouTube ಪ್ಲೇಲಿಸ್ಟ್ ಆಗಿ ತೆರೆಯುತ್ತದೆ.',
+          play_first_title: 'ತಾತ್ಕಾಲಿಕ YouTube ಪ್ಲೇಲಿಸ್ಟ್ ತೆರೆಯುತ್ತದೆ. YouTube ಇದನ್ನು {n} ವೀಡಿಯೊಗಳಿಗೆ ಮಿತಿಗೊಳಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಮೊದಲ {n} ಮಾತ್ರ ಪ್ಲೇ ಆಗುತ್ತವೆ; ಉಳಿದವಕ್ಕೆ "ಎಲ್ಲಾ ಲಿಂಕ್‌ಗಳನ್ನು ನಕಲಿಸಿ" ಬಳಸಿ.',
+          dur_min: '{n} ನಿಮಿಷ',
+          dur_hm: '{h} ಗಂ {m} ನಿ',
+          dur_h: '{h} ಗಂ',
+          fm_min: '{n} ನಿಮಿಷ',
+          fm_h: '{n} ಗಂಟೆ'
+        },
+        te: {
+          h1: 'Sripad K — క్రమబద్ధ వీడియో శోధన',
+          sub1: 'ఛానల్: ',
+          sub2: ' — అన్ని రికార్డింగ్‌లు చూడవలసిన క్రమంలో సిరీస్‌లుగా అమర్చబడ్డాయి, పాతవి మొదట.',
+          qlabel: 'జాబితాలో వెతకండి',
+          qph: 'సిరీస్, అంశం లేదా భాగాన్ని వెతకండి…',
+          listbox: 'సరిపోయే సిరీస్‌లు',
+          copylink_aria: 'ఈ శోధన లింక్‌ను కాపీ చేయండి',
+          copy_link: 'లింక్ కాపీ',
+          link_copied: '\u2713 లింక్ కాపీ అయింది',
+          copy_failed: 'కాపీ కాలేదు',
+          link_status: 'లింక్ కాపీ అయింది: {url}',
+          copy_manual: 'ఆటోమేటిక్‌గా కాపీ కాలేదు. లింక్ ఇది: {url}',
+          topics_legend: 'అంశం ప్రకారం చూడండి (ఒకటి ఎంచుకుంటే అది శోధన పెట్టెలోకి వస్తుంది, కావాలంటే మార్చండి):',
+          f1a: 'బహిరంగంగా అందుబాటులో ఉన్న సమాచారంతో అనధికారిక జాబితా — మూలం: ',
+          f1b: ' (శీర్షిక, అప్‌లోడ్ తేదీ, నిడివి, వీక్షణల సంఖ్య).',
+          f2: 'వీడియోలను వాటి శీర్షికల నుండి సిరీస్‌లుగా, సంఖ్యల భాగాలుగా అమర్చాము. ఇక్కడ ఏదీ లిప్యంతరీకరణ చేయలేదు.',
+          f3a: 'డేటా ఫైళ్లు: ',
+          f3b: ' (సిరీస్‌లు, ఈ పేజీ వాడేది) మరియు ',
+          f3c: ' (పూర్తి జాబితా, టెక్స్ట్ రూపంలో).',
+          f4a: 'ఏదైనా తప్పుగా ఉందా — వేరే సిరీస్‌లో ఉన్న వీడియో, లేదా తప్పు తేదీ? ',
+          f4link: 'సవరణ తెలియజేయండి',
+          f4c: '.',
+          mt: 'ఈ భాషలో పేజీ వచనం యంత్రంతో అనువదించబడింది; తప్పులు ఉండవచ్చు. సరిచేయాల్సినది మాకు తెలియజేయండి.',
+          st_loading: 'జాబితా లోడ్ అవుతోంది…',
+          st_home: 'పైన వెతికే పదం టైప్ చేయండి, లేదా కింద ఒక అంశాన్ని ఎంచుకోండి.',
+          st_none: '"{q}" కు సరిపోయే సిరీస్ దొరకలేదు.',
+          st_found: '{n} సిరీస్ దొరికింది, మొత్తం {m} వీడియోలు.',
+          st_loaded: '{n} సిరీస్‌లు లోడ్ అయ్యాయి. పైన వెతికే పదం టైప్ చేయండి, లేదా కింద ఒక అంశాన్ని ఎంచుకోండి.',
+          st_empty: '{url} లోడ్ అయింది, కానీ అందులో సిరీస్‌లు ఏవీ లేవు. src/build_sequences.py ను మళ్లీ నడపండి.',
+          st_error: '{url} లోడ్ కాలేదు ({msg}). ఈ ఫోల్డర్‌ను HTTP ద్వారా అందించండి - ఉదాహరణకు "python3 -m http.server 8000" - తర్వాత http://localhost:8000/search.html తెరవండి',
+          dym_pre: 'మీరు అనుకున్నది: ',
+          dym_or: ' లేదా ',
+          dym_post: '?',
+          fresh_rec: '{n} రికార్డింగ్‌లు',
+          fresh_scanned: 'ఛానల్ చివరిగా తనిఖీ చేసింది {d}',
+          fresh_over: 'తదుపరి తనిఖీ {d} నాటికి జరగాలి — ఆ తేదీ తర్వాతి వీడియోలు ఇక్కడ లేకపోవచ్చు',
+          fresh_due: 'తదుపరి తనిఖీ {d}',
+          lbl_lang: 'భాష',
+          lbl_sort: 'క్రమం',
+          all_langs: 'అన్ని భాషలు',
+          s_rel: 'ఎక్కువ సరిపోయేవి',
+          s_views: 'ఎక్కువ చూసినవి',
+          s_dur: 'అతి పొడవైనవి',
+          s_az: 'A\u2013Z',
+          l_kannada: 'కన్నడ',
+          l_marathi: 'మరాఠీ',
+          l_english: 'ఇంగ్లీష్',
+          cont: 'చూడటం కొనసాగించండి',
+          cont_open: '{l} తెరవండి, {n} లో {w} చూశారు',
+          v1: '{n} వీడియో',
+          vN: '{n} వీడియోలు',
+          series_count: '({v}, కింద క్రమంలో చూడండి)',
+          topic_aria: '{c} వెతకండి, {n} వీడియోలు',
+          topics_all: 'మొత్తం {n} అంశాలను చూపండి',
+          prog_aria: '{l} చూసిన పురోగతి',
+          reset: 'రీసెట్',
+          reset_aria: '{l} చూసిన పురోగతిని తొలగించండి',
+          prog_done: 'మొత్తం {n} చూశారు \u2713 — ఈ సిరీస్‌లో ఇంకేమీ మిగల్లేదు.',
+          prog_part: '{n} లో {w} చూశారు · తర్వాతిది: ',
+          time_left: '{t} లో ~{r} మిగిలింది',
+          time_total: 'మొత్తం ~{t}',
+          catch: 'ముందే చూశారా? ఇప్పటివరకు చూసినట్లు గుర్తించండి: ',
+          catch_ph: 'ఒక భాగం…',
+          caption: '{l}, చూడవలసిన క్రమంలో',
+          th_seen: 'చూశారా',
+          th_title: 'శీర్షిక',
+          th_date: 'తేదీ',
+          th_len: 'నిడివి',
+          th_views: 'వీక్షణలు',
+          dl_watched: 'చూశారా',
+          mark_aria: '"{t}" చూసినట్లు గుర్తించండి',
+          seq_title: 'ఈ సిరీస్‌ను {s}వ భాగం వద్ద తెరిచే లింక్‌ను కాపీ చేయండి',
+          seq_aria: '{l} సిరీస్‌లోని {s}వ భాగం లింక్‌ను కాపీ చేయండి',
+          seq_copied: '{s}వ భాగం లింక్ కాపీ అయింది: {link}',
+          badge_new: 'కొత్త',
+          badge_aria: 'చివరి అప్‌డేట్ తర్వాత కొత్తది',
+          jump: 'చూడని తర్వాతిదానికి వెళ్లండి \u2193',
+          hide_n: 'చూసిన {n} దాచండి',
+          show_n: 'చూసిన {n} చూపండి',
+          copyall: 'మొత్తం {n} లింక్‌లను కాపీ చేయండి',
+          copyall_aria: '{l} సిరీస్ {label}, చూడవలసిన క్రమంలో',
+          copyall_ok: '{n} లింక్‌లు కాపీ అయ్యాయి — వాటిని బ్రౌజర్‌లో లేదా టెక్స్ట్ ఫైల్‌లో పేస్ట్ చేయండి.',
+          copyall_fail: 'ఆటోమేటిక్‌గా కాపీ కాలేదు. పైన ఉన్న శీర్షికలను ఎంచుకుని మీరే కాపీ చేయండి.',
+          copyall_done: 'కాపీ అయింది \u2713',
+          play_all: '\u25b6 మొత్తం {n} క్రమంలో ప్లే చేయండి',
+          play_first: '\u25b6 మొదటి {n} క్రమంలో ప్లే చేయండి',
+          play_all_title: 'ఈ వీడియోలను క్రమంలో తాత్కాలిక YouTube ప్లేలిస్ట్‌గా తెరుస్తుంది.',
+          play_first_title: 'తాత్కాలిక YouTube ప్లేలిస్ట్ తెరుస్తుంది. YouTube దీన్ని {n} వీడియోలకు పరిమితం చేస్తుంది, కాబట్టి మొదటి {n} మాత్రమే ప్లే అవుతాయి; మిగతావాటికి "అన్ని లింక్‌లను కాపీ చేయండి" వాడండి.',
+          dur_min: '{n} నిమిషాలు',
+          dur_hm: '{h} గం {m} ని',
+          dur_h: '{h} గం',
+          fm_min: '{n} నిమిషాలు',
+          fm_h: '{n} గంటలు'
+        },
+        ta: {
+          h1: 'Sripad K — வரிசைப்படுத்திய வீடியோ தேடல்',
+          sub1: 'சேனல்: ',
+          sub2: ' — அனைத்துப் பதிவுகளும் பார்க்க வேண்டிய வரிசையில் தொடர்களாகத் தொகுக்கப்பட்டுள்ளன, பழையவை முதலில்.',
+          qlabel: 'பட்டியலில் தேடுங்கள்',
+          qph: 'தொடர், தலைப்பு அல்லது பகுதியைத் தேடுங்கள்…',
+          listbox: 'பொருந்தும் தொடர்கள்',
+          copylink_aria: 'இந்தத் தேடலின் இணைப்பை நகலெடுக்கவும்',
+          copy_link: 'இணைப்பை நகலெடு',
+          link_copied: '\u2713 இணைப்பு நகலானது',
+          copy_failed: 'நகலெடுக்க முடியவில்லை',
+          link_status: 'இணைப்பு நகலானது: {url}',
+          copy_manual: 'தானாக நகலெடுக்க முடியவில்லை. இணைப்பு இது: {url}',
+          topics_legend: 'தலைப்பு வாரியாகப் பாருங்கள் (ஒன்றைத் தேர்ந்தால் அது தேடல் பெட்டியில் வரும், தேவையென்றால் மாற்றுங்கள்):',
+          f1a: 'பொதுவில் கிடைக்கும் தகவலைக் கொண்ட அதிகாரப்பூர்வமற்ற பட்டியல் — மூலம்: ',
+          f1b: ' (தலைப்பு, பதிவேற்றிய தேதி, நீளம், பார்வைகள்).',
+          f2: 'வீடியோக்கள் அவற்றின் தலைப்புகளிலிருந்து தொடர்களாகவும் எண்ணிடப்பட்ட பகுதிகளாகவும் தொகுக்கப்பட்டுள்ளன. இங்கே எதுவும் எழுத்தாக்கம் செய்யப்படவில்லை.',
+          f3a: 'தரவுக் கோப்புகள்: ',
+          f3b: ' (தொடர்கள், இந்தப் பக்கம் பயன்படுத்துவது) மற்றும் ',
+          f3c: ' (முழுப் பட்டியல், உரை வடிவில்).',
+          f4a: 'ஏதாவது தவறாகத் தெரிகிறதா — வேறு தொடரில் உள்ள வீடியோ, அல்லது தவறான தேதி? ',
+          f4link: 'திருத்தத்தைத் தெரிவியுங்கள்',
+          f4c: '.',
+          mt: 'இந்த மொழியில் உள்ள பக்க உரை இயந்திரம் மூலம் மொழிபெயர்க்கப்பட்டது; பிழைகள் இருக்கலாம். திருத்த வேண்டியதை எங்களுக்குத் தெரிவியுங்கள்.',
+          st_loading: 'பட்டியல் ஏற்றப்படுகிறது…',
+          st_home: 'மேலே தேடும் சொல்லை எழுதுங்கள், அல்லது கீழே ஒரு தலைப்பைத் தேர்ந்தெடுங்கள்.',
+          st_none: '"{q}" க்குப் பொருந்தும் தொடர் இல்லை.',
+          st_found: '{n} தொடர் கிடைத்தது, மொத்தம் {m} வீடியோக்கள்.',
+          st_loaded: '{n} தொடர்கள் ஏற்றப்பட்டன. மேலே தேடும் சொல்லை எழுதுங்கள், அல்லது கீழே ஒரு தலைப்பைத் தேர்ந்தெடுங்கள்.',
+          st_empty: '{url} ஏற்றப்பட்டது, ஆனால் அதில் தொடர்கள் எதுவும் இல்லை. src/build_sequences.py ஐ மீண்டும் இயக்குங்கள்.',
+          st_error: '{url} ஐ ஏற்ற முடியவில்லை ({msg}). இந்தக் கோப்புறையை HTTP மூலம் வழங்குங்கள் - எடுத்துக்காட்டாக "python3 -m http.server 8000" - பிறகு http://localhost:8000/search.html ஐத் திறக்கவும்',
+          dym_pre: 'நீங்கள் கேட்டது: ',
+          dym_or: ' அல்லது ',
+          dym_post: '?',
+          fresh_rec: '{n} பதிவுகள்',
+          fresh_scanned: 'சேனல் கடைசியாகச் சரிபார்த்தது {d}',
+          fresh_over: 'அடுத்த சரிபார்ப்பு {d} அன்று நடந்திருக்க வேண்டும் — அதற்குப் பிந்தைய வீடியோக்கள் இங்கு இல்லாமல் இருக்கலாம்',
+          fresh_due: 'அடுத்த சரிபார்ப்பு {d}',
+          lbl_lang: 'மொழி',
+          lbl_sort: 'வரிசை',
+          all_langs: 'எல்லா மொழிகளும்',
+          s_rel: 'அதிகம் பொருந்துவது',
+          s_views: 'அதிகம் பார்த்தது',
+          s_dur: 'நீளமானது',
+          s_az: 'A\u2013Z',
+          l_kannada: 'கன்னடம்',
+          l_marathi: 'மராத்தி',
+          l_english: 'ஆங்கிலம்',
+          cont: 'தொடர்ந்து பாருங்கள்',
+          cont_open: '{l} ஐத் திறக்கவும், {n} இல் {w} பார்த்தீர்கள்',
+          v1: '{n} வீடியோ',
+          vN: '{n} வீடியோக்கள்',
+          series_count: '({v}, கீழே வரிசையாகப் பாருங்கள்)',
+          topic_aria: '{c} ஐத் தேடுங்கள், {n} வீடியோக்கள்',
+          topics_all: 'மொத்தம் {n} தலைப்புகளையும் காட்டு',
+          prog_aria: '{l} பார்த்த முன்னேற்றம்',
+          reset: 'மீட்டமை',
+          reset_aria: '{l} பார்த்த முன்னேற்றத்தை அழிக்கவும்',
+          prog_done: 'மொத்தம் {n} பார்த்துவிட்டீர்கள் \u2713 — இந்தத் தொடரில் மீதம் இல்லை.',
+          prog_part: '{n} இல் {w} பார்த்தீர்கள் · அடுத்தது: ',
+          time_left: '{t} இல் ~{r} மீதம்',
+          time_total: 'மொத்தம் ~{t}',
+          catch: 'ஏற்கனவே பார்த்தீர்களா? இது வரை பார்த்ததாகக் குறியுங்கள்: ',
+          catch_ph: 'ஒரு பகுதி…',
+          caption: '{l}, பார்க்க வேண்டிய வரிசையில்',
+          th_seen: 'பார்த்தது',
+          th_title: 'தலைப்பு',
+          th_date: 'தேதி',
+          th_len: 'நீளம்',
+          th_views: 'பார்வைகள்',
+          dl_watched: 'பார்த்தது',
+          mark_aria: '"{t}" பார்த்ததாகக் குறியுங்கள்',
+          seq_title: 'இந்தத் தொடரை {s} ஆம் பகுதியில் திறக்கும் இணைப்பை நகலெடுக்கவும்',
+          seq_aria: '{l} தொடரின் {s} ஆம் பகுதிக்கான இணைப்பை நகலெடுக்கவும்',
+          seq_copied: '{s} ஆம் பகுதி இணைப்பு நகலானது: {link}',
+          badge_new: 'புதியது',
+          badge_aria: 'கடைசிப் புதுப்பிப்புக்குப் பின் புதியது',
+          jump: 'பார்க்காத அடுத்ததுக்குச் செல்லுங்கள் \u2193',
+          hide_n: 'பார்த்த {n} ஐ மறை',
+          show_n: 'பார்த்த {n} ஐக் காட்டு',
+          copyall: 'மொத்தம் {n} இணைப்புகளையும் நகலெடு',
+          copyall_aria: '{l} தொடர் {label}, பார்க்க வேண்டிய வரிசையில்',
+          copyall_ok: '{n} இணைப்புகள் நகலாயின — அவற்றை உலாவியில் அல்லது உரைக் கோப்பில் ஒட்டுங்கள்.',
+          copyall_fail: 'தானாக நகலெடுக்க முடியவில்லை. மேலே உள்ள தலைப்புகளைத் தேர்ந்து நீங்களே நகலெடுங்கள்.',
+          copyall_done: 'நகலானது \u2713',
+          play_all: '\u25b6 மொத்தம் {n} ஐயும் வரிசையாக இயக்கு',
+          play_first: '\u25b6 முதல் {n} ஐ வரிசையாக இயக்கு',
+          play_all_title: 'இந்த வீடியோக்களை வரிசையாக ஒரு தற்காலிக YouTube பிளேலிஸ்ட்டாகத் திறக்கும்.',
+          play_first_title: 'தற்காலிக YouTube பிளேலிஸ்ட்டைத் திறக்கும். YouTube இதை {n} வீடியோக்களுக்கு வரம்பிடுகிறது, அதனால் முதல் {n} மட்டுமே இயங்கும்; மற்றவற்றுக்கு "அனைத்து இணைப்புகளையும் நகலெடு" பயன்படுத்துங்கள்.',
+          dur_min: '{n} நிமிடம்',
+          dur_hm: '{h} மணி {m} நி',
+          dur_h: '{h} மணி',
+          fm_min: '{n} நிமிடம்',
+          fm_h: '{n} மணி'
+        },
+        hi: {
+          h1: 'Sripad K — क्रमबद्ध वीडियो खोज',
+          sub1: 'चैनल: ',
+          sub2: ' — सभी रिकॉर्डिंग देखने के क्रम में सीरीज़ में रखी गई हैं, सबसे पुरानी पहले।',
+          qlabel: 'सूची में खोजें',
+          qph: 'कोई सीरीज़, विषय या भाग खोजें…',
+          listbox: 'मिलती-जुलती सीरीज़',
+          copylink_aria: 'इस खोज का लिंक कॉपी करें',
+          copy_link: 'लिंक कॉपी करें',
+          link_copied: '\u2713 लिंक कॉपी हुआ',
+          copy_failed: 'कॉपी नहीं हुआ',
+          link_status: 'लिंक कॉपी हुआ: {url}',
+          copy_manual: 'अपने-आप कॉपी नहीं हो सका। लिंक यह है: {url}',
+          topics_legend: 'विषय के अनुसार देखें (एक चुनें तो वह खोज के डिब्बे में आ जाएगा, चाहें तो बदलें):',
+          f1a: 'सार्वजनिक रूप से उपलब्ध जानकारी की अनौपचारिक सूची — स्रोत: ',
+          f1b: ' (शीर्षक, अपलोड की तारीख, लंबाई और व्यू की संख्या)।',
+          f2: 'वीडियो को उनके शीर्षक से सीरीज़ और क्रमांक वाले भागों में रखा गया है। यहाँ कुछ भी लिखित रूप में नहीं उतारा गया है।',
+          f3a: 'डेटा फ़ाइलें: ',
+          f3b: ' (सीरीज़, इसी पेज के लिए) और ',
+          f3c: ' (पूरी सूची, टेक्स्ट में)।',
+          f4a: 'कुछ गलत दिख रहा है — किसी दूसरी सीरीज़ में रखा वीडियो, या गलत तारीख? ',
+          f4link: 'सुधार बताएँ',
+          f4c: '।',
+          mt: 'इस भाषा में पेज का पाठ मशीन से अनुवादित है; इसमें गलतियाँ हो सकती हैं। जो सुधारना हो, हमें बताइए।',
+          st_loading: 'सूची लोड हो रही है…',
+          st_home: 'ऊपर खोज का शब्द लिखें, या नीचे कोई विषय चुनें।',
+          st_none: '"{q}" से मिलती कोई सीरीज़ नहीं मिली।',
+          st_found: '{n} सीरीज़ मिली, कुल {m} वीडियो।',
+          st_loaded: '{n} सीरीज़ लोड हुईं। ऊपर खोज का शब्द लिखें, या नीचे कोई विषय चुनें।',
+          st_empty: '{url} लोड हुआ, पर उसमें कोई सीरीज़ नहीं है। src/build_sequences.py को फिर से चलाएँ।',
+          st_error: '{url} लोड नहीं हो सका ({msg})। इस फ़ोल्डर को HTTP से चलाएँ - जैसे "python3 -m http.server 8000" - फिर http://localhost:8000/search.html खोलें',
+          dym_pre: 'क्या आप यह खोज रहे थे: ',
+          dym_or: ' या ',
+          dym_post: '?',
+          fresh_rec: '{n} रिकॉर्डिंग',
+          fresh_scanned: 'चैनल आखिरी बार जाँचा गया {d}',
+          fresh_over: 'अगली जाँच {d} को होनी थी — उसके बाद के वीडियो यहाँ नहीं होंगे',
+          fresh_due: 'अगली जाँच {d}',
+          lbl_lang: 'भाषा',
+          lbl_sort: 'क्रम',
+          all_langs: 'सभी भाषाएँ',
+          s_rel: 'सबसे मिलता-जुलता',
+          s_views: 'सबसे ज़्यादा देखा गया',
+          s_dur: 'सबसे लंबा',
+          s_az: 'A\u2013Z',
+          l_kannada: 'कन्नड़',
+          l_marathi: 'मराठी',
+          l_english: 'अंग्रेज़ी',
+          cont: 'देखना जारी रखें',
+          cont_open: '{l} खोलें, {n} में से {w} देखे',
+          v1: '{n} वीडियो',
+          vN: '{n} वीडियो',
+          series_count: '({v}, नीचे क्रम से देखें)',
+          topic_aria: '{c} खोजें, {n} वीडियो',
+          topics_all: 'सभी {n} विषय दिखाएँ',
+          prog_aria: '{l} में देखने की प्रगति',
+          reset: 'रीसेट',
+          reset_aria: '{l} में देखने की प्रगति मिटाएँ',
+          prog_done: 'सभी {n} देख लिए \u2713 — इस सीरीज़ में कुछ बाकी नहीं।',
+          prog_part: '{n} में से {w} देखे · अगला: ',
+          time_left: '{t} में से ~{r} बाकी',
+          time_total: 'कुल ~{t}',
+          catch: 'पहले देख चुके हैं? यहाँ तक देखा हुआ चिह्नित करें: ',
+          catch_ph: 'कोई भाग…',
+          caption: '{l}, देखने के क्रम में',
+          th_seen: 'देखा',
+          th_title: 'शीर्षक',
+          th_date: 'तारीख',
+          th_len: 'लंबाई',
+          th_views: 'व्यू',
+          dl_watched: 'देखा',
+          mark_aria: '"{t}" को देखा हुआ चिह्नित करें',
+          seq_title: 'इस सीरीज़ को भाग {s} पर खोलने वाला लिंक कॉपी करें',
+          seq_aria: '{l} के भाग {s} का लिंक कॉपी करें',
+          seq_copied: 'भाग {s} का लिंक कॉपी हुआ: {link}',
+          badge_new: 'नया',
+          badge_aria: 'पिछले अपडेट के बाद नया',
+          jump: 'अगले बिना देखे पर जाएँ \u2193',
+          hide_n: 'देखे हुए {n} छिपाएँ',
+          show_n: 'देखे हुए {n} दिखाएँ',
+          copyall: 'सभी {n} लिंक कॉपी करें',
+          copyall_aria: '{l} के {label}, देखने के क्रम में',
+          copyall_ok: '{n} लिंक कॉपी हुए — उन्हें ब्राउज़र या टेक्स्ट फ़ाइल में चिपकाएँ।',
+          copyall_fail: 'अपने-आप कॉपी नहीं हो सका। ऊपर के शीर्षक चुनकर खुद कॉपी करें।',
+          copyall_done: 'कॉपी हुआ \u2713',
+          play_all: '\u25b6 सभी {n} क्रम से चलाएँ',
+          play_first: '\u25b6 पहले {n} क्रम से चलाएँ',
+          play_all_title: 'इन वीडियो को क्रम से एक अस्थायी YouTube प्लेलिस्ट में खोलता है।',
+          play_first_title: 'एक अस्थायी YouTube प्लेलिस्ट खोलता है। YouTube इसे {n} वीडियो तक सीमित रखता है, इसलिए पहले {n} ही चलेंगे; बाकी के लिए "सभी लिंक कॉपी करें" इस्तेमाल करें।',
+          dur_min: '{n} मिनट',
+          dur_hm: '{h} घं {m} मि',
+          dur_h: '{h} घं',
+          fm_min: '{n} मिनट',
+          fm_h: '{n} घंटे'
         }
-        apply();
+      };
+      /* STR-END */
 
-        themeToggleEl.addEventListener('click', function () {
-          pref = catalogSearch.nextTheme(pref);
-          try { window.localStorage.setItem(KEY, pref); } catch (e) { /* ignore */ }
-          apply();
-        });
+      // The reader's language: from the shared settings gear when it loaded,
+      // else English (tests, or a failed load of m16-settings.js).
+      function currentLang() {
+        const code = (window.M16Settings && window.M16Settings.lang && window.M16Settings.lang()) || 'en';
+        return STR[code] ? code : 'en';
+      }
 
-        if (window.matchMedia) {
-          const mq = window.matchMedia('(prefers-color-scheme: dark)');
-          const onOsChange = function () { if (pref === 'auto') apply(); };
-          if (mq.addEventListener) mq.addEventListener('change', onOsChange);
-          else if (mq.addListener) mq.addListener(onOsChange);
+      function t(key, vars) {
+        const lang = currentLang();
+        let text = STR[lang][key];
+        if (text === undefined) text = STR.en[key];
+        if (text === undefined) return key;
+        if (vars) {
+          text = text.replace(/\{(\w+)\}/g, function (whole, name) {
+            return vars[name] === undefined ? whole : String(vars[name]);
+          });
         }
-      })();
+        return text;
+      }
+
+      // Fill the static HTML: data-i18n = text, data-i18n-ph = placeholder,
+      // data-i18n-aria = aria-label. Also sets <html lang> for screen readers
+      // and shows the machine-translation note outside English.
+      function applyStrings() {
+        const lang = currentLang();
+        document.documentElement.setAttribute('lang', lang);
+        if (document.querySelectorAll) {
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            el.textContent = t(el.getAttribute('data-i18n'));
+          });
+          document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+            el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
+          });
+          document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+            el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+          });
+          document.querySelectorAll('[data-i18n-mt]').forEach(function (el) {
+            el.hidden = lang === 'en';
+          });
+        }
+      }
+
+      const DATE_LOCALES = { en: 'en-GB', kn: 'kn-IN-u-nu-latn', te: 'te-IN-u-nu-latn', ta: 'ta-IN-u-nu-latn', hi: 'hi-IN-u-nu-latn' };
+
+      // Status line: remember how to (re)build it so a language change can
+      // redraw it in the new language.
+      let statusFn = function () { return t('st_loading'); };
+      function setStatus(fn) {
+        statusFn = fn;
+        statusEl.textContent = fn();
+      }
 
       // A shareable link: search.html?q=<term> pre-fills the search box with
       // that term, so opening a shared link shows the same results
@@ -1139,7 +1633,7 @@
         const parsed = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
         if (!parsed) return iso || '';
         const date = new Date(Date.UTC(+parsed[1], +parsed[2] - 1, +parsed[3]));
-        return date.toLocaleDateString('en-GB', {
+        return date.toLocaleDateString(DATE_LOCALES[currentLang()], {
           day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
         });
       }
@@ -1152,27 +1646,38 @@
         const n = Number(value);
         if (!isFinite(n) || n <= 0) return value == null ? '' : String(value);
         const mins = Math.round(n);
-        if (mins < 60) return mins + ' min';
+        if (mins < 60) return t('dur_min', { n: mins });
         const hours = Math.floor(mins / 60);
         const rest = mins % 60;
-        return rest ? hours + 'h ' + rest + 'm' : hours + 'h';
+        return rest ? t('dur_hm', { h: hours, m: rest }) : t('dur_h', { h: hours });
+      }
+
+      // search.js formats running time as "45 min" / "1.5 h"; show the units
+      // in the reader's language.
+      function fmtMinutes(minutes) {
+        const text = catalogSearch.formatMinutes(minutes);
+        const m = /^([\d.]+) (min|h)$/.exec(text);
+        if (!m) return text;
+        return t(m[2] === 'min' ? 'fm_min' : 'fm_h', { n: m[1] });
       }
 
       // How current the catalog is. The channel keeps streaming, so a reader
       // needs to know the date this snapshot was taken - and whether a refresh
       // is already overdue - to judge whether anything is missing from it.
+      let catalogMeta = null;
       function renderFreshness(meta) {
+        catalogMeta = meta;
         if (!meta || !meta.scanned_on) {
           freshnessEl.textContent = '';
           return;
         }
-        const parts = [`${meta.video_count} recordings`,
-          `channel last scanned ${formatDate(meta.scanned_on)}`];
+        const parts = [t('fresh_rec', { n: meta.video_count }),
+          t('fresh_scanned', { d: formatDate(meta.scanned_on) })];
         if (meta.next_scan_due) {
           const today = new Date().toISOString().slice(0, 10);
           parts.push(today > meta.next_scan_due
-            ? `next scan was due ${formatDate(meta.next_scan_due)} — anything newer than the scan date is missing`
-            : `next scan due ${formatDate(meta.next_scan_due)}`);
+            ? t('fresh_over', { d: formatDate(meta.next_scan_due) })
+            : t('fresh_due', { d: formatDate(meta.next_scan_due) }));
         }
         freshnessEl.textContent = parts.join(' · ');
       }
@@ -1189,10 +1694,10 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'copy-all-btn';
-        const label = 'Copy all ' + group.count + ' links';
+        const label = t('copyall', { n: group.count });
         button.textContent = label;
         button.setAttribute('aria-label',
-          label + ' for ' + group.label + ', in watch order');
+          t('copyall_aria', { label: label, l: group.label }));
 
         const status = document.createElement('span');
         status.className = 'copy-all-status';
@@ -1205,9 +1710,9 @@
           const count = text ? text.split('\n').length : 0;
           const done = function (ok) {
             status.textContent = ok
-              ? 'Copied ' + count + ' links — paste them into a browser or a text file.'
-              : 'Could not copy automatically. Select the titles above and copy them yourself.';
-            button.textContent = ok ? 'Copied ✓' : label;
+              ? t('copyall_ok', { n: count })
+              : t('copyall_fail');
+            button.textContent = ok ? t('copyall_done') : label;
             if (resetTimer) clearTimeout(resetTimer);
             resetTimer = setTimeout(function () { button.textContent = label; }, 2500);
           };
@@ -1233,12 +1738,11 @@
           playLink.target = '_blank';
           playLink.rel = 'noopener noreferrer';
           playLink.textContent = play.truncated
-            ? '▶ Play first ' + play.count + ' in order'
-            : '▶ Play all ' + play.count + ' in order';
+            ? t('play_first', { n: play.count })
+            : t('play_all', { n: play.count });
           playLink.title = play.truncated
-            ? 'Opens a temporary YouTube playlist. YouTube caps this at ' + play.count +
-              ' videos, so it plays the first ' + play.count + '; use "Copy all links" for the rest.'
-            : 'Opens these videos as a temporary YouTube playlist, in order.';
+            ? t('play_first_title', { n: play.count })
+            : t('play_all_title');
           wrap.appendChild(playLink);
         }
 
@@ -1276,7 +1780,7 @@
         const bar = document.createElement('div');
         bar.className = 'progress-bar';
         bar.setAttribute('role', 'progressbar');
-        bar.setAttribute('aria-label', 'Watched progress for ' + group.label);
+        bar.setAttribute('aria-label', t('prog_aria', { l: group.label }));
         bar.setAttribute('aria-valuemin', '0');
         bar.setAttribute('aria-valuemax', String(group.videos.length));
         const fill = document.createElement('span');
@@ -1291,8 +1795,8 @@
         const reset = document.createElement('button');
         reset.type = 'button';
         reset.className = 'watch-reset';
-        reset.textContent = 'Reset';
-        reset.setAttribute('aria-label', 'Clear watched progress for ' + group.label);
+        reset.textContent = t('reset');
+        reset.setAttribute('aria-label', t('reset_aria', { l: group.label }));
 
         function refresh() {
           const progress = catalogSearch.watchProgress(group.videos, watched);
@@ -1303,10 +1807,10 @@
           text.replaceChildren();
           if (progress.complete) {
             text.appendChild(document.createTextNode(
-              'All ' + progress.total + ' watched \u2713 — nothing left in this series.'));
+              t('prog_done', { n: progress.total })));
           } else {
             text.appendChild(document.createTextNode(
-              progress.watched + ' of ' + progress.total + ' watched · Next up: '));
+              t('prog_part', { w: progress.watched, n: progress.total })));
             const link = document.createElement('a');
             link.className = 'watch';
             link.href = progress.nextUp.url;
@@ -1321,11 +1825,11 @@
           // the per-video durations already in the data. When nothing is
           // watched (or all is), "left of" would be redundant, so just state
           // the total.
-          const t = catalogSearch.seriesTime(group.videos, watched);
-          const totalStr = catalogSearch.formatMinutes(t.totalMin);
+          const span = catalogSearch.seriesTime(group.videos, watched);
+          const totalStr = fmtMinutes(span.totalMin);
           time.textContent = (progress.watched > 0 && !progress.complete)
-            ? '~' + catalogSearch.formatMinutes(t.remainingMin) + ' left of ~' + totalStr
-            : '~' + totalStr + ' total';
+            ? t('time_left', { r: fmtMinutes(span.remainingMin), t: totalStr })
+            : t('time_total', { t: totalStr });
         }
 
         reset.addEventListener('click', function () {
@@ -1342,12 +1846,12 @@
         // keyboard- and touch-friendly.
         const catchUp = document.createElement('label');
         catchUp.className = 'catch-up';
-        catchUp.appendChild(document.createTextNode('Catching up? Mark watched through '));
+        catchUp.appendChild(document.createTextNode(t('catch')));
         const picker = document.createElement('select');
         picker.className = 'catch-up-select';
         const placeholder = document.createElement('option');
         placeholder.value = '-1';
-        placeholder.textContent = 'a session…';
+        placeholder.textContent = t('catch_ph');
         picker.appendChild(placeholder);
         group.videos.forEach(function (video, index) {
           const option = document.createElement('option');
@@ -1392,7 +1896,7 @@
 
         const heading = document.createElement('h2');
         heading.className = 'continue-heading';
-        heading.textContent = 'Continue watching';
+        heading.textContent = t('cont');
         continueEl.appendChild(heading);
 
         items.forEach(function (item) {
@@ -1403,8 +1907,8 @@
           title.type = 'button';
           title.className = 'cw-title';
           title.textContent = item.group.label;
-          title.setAttribute('aria-label', 'Open ' + item.group.label + ', ' +
-            item.watched + ' of ' + item.total + ' watched');
+          title.setAttribute('aria-label', t('cont_open',
+            { l: item.group.label, w: item.watched, n: item.total }));
           title.addEventListener('click', function () {
             qEl.value = item.group.label;
             render(qEl.value);
@@ -1415,7 +1919,7 @@
           const bar = document.createElement('div');
           bar.className = 'progress-bar';
           bar.setAttribute('role', 'progressbar');
-          bar.setAttribute('aria-label', 'Watched progress for ' + item.group.label);
+          bar.setAttribute('aria-label', t('prog_aria', { l: item.group.label }));
           bar.setAttribute('aria-valuemin', '0');
           bar.setAttribute('aria-valuemax', String(item.total));
           bar.setAttribute('aria-valuenow', String(item.watched));
@@ -1427,7 +1931,7 @@
           const meta = document.createElement('span');
           meta.className = 'cw-meta';
           meta.appendChild(document.createTextNode(
-            item.watched + ' of ' + item.total + ' watched · Next up: '));
+            t('prog_part', { w: item.watched, n: item.total })));
           const resume = document.createElement('a');
           resume.className = 'watch';
           resume.href = item.nextUp.url;
@@ -1446,18 +1950,18 @@
 
         const caption = document.createElement('caption');
         caption.className = 'visually-hidden';
-        caption.textContent = group.label + ', in watch order';
+        caption.textContent = t('caption', { l: group.label });
         table.appendChild(caption);
 
         const thead = document.createElement('thead');
         const headRow = document.createElement('tr');
         [
-          { text: 'Seen', className: 'seen' },
+          { text: t('th_seen'), className: 'seen' },
           { text: '#', className: 'seq' },
-          { text: 'Title', className: '' },
-          { text: 'Date', className: 'date' },
-          { text: 'Length', className: 'dur' },
-          { text: 'Views', className: 'views' }
+          { text: t('th_title'), className: '' },
+          { text: t('th_date'), className: 'date' },
+          { text: t('th_len'), className: 'dur' },
+          { text: t('th_views'), className: 'views' }
         ].forEach(function (column) {
           const th = document.createElement('th');
           th.scope = 'col';
@@ -1480,12 +1984,12 @@
           // onToggle - no full re-render, so scroll position and focus stay put.
           const seenCell = document.createElement('td');
           seenCell.className = 'seen';
-          seenCell.setAttribute('data-label', 'Watched');
+          seenCell.setAttribute('data-label', t('dl_watched'));
           const checkbox = document.createElement('input');
           checkbox.type = 'checkbox';
           checkbox.className = 'seen-box';
           checkbox.checked = watched.has(video.video_id);
-          checkbox.setAttribute('aria-label', 'Mark "' + video.title + '" watched');
+          checkbox.setAttribute('aria-label', t('mark_aria', { t: video.title }));
           checkbox.addEventListener('change', function () {
             if (checkbox.checked) {
               watched.add(video.video_id);
@@ -1511,9 +2015,9 @@
           seqButton.type = 'button';
           seqButton.className = 'seq-link';
           seqButton.textContent = seqLabel;
-          seqButton.title = 'Copy a link that opens this series at session ' + video.seq;
+          seqButton.title = t('seq_title', { s: video.seq });
           seqButton.setAttribute('aria-label',
-            'Copy a link to session ' + video.seq + ' of ' + group.label);
+            t('seq_aria', { s: video.seq, l: group.label }));
           seqButton.addEventListener('click', function () {
             const url = new URL(window.location.href);
             url.search = '?' + catalogSearch.sessionQueryString(group.label, video.seq);
@@ -1521,8 +2025,8 @@
             const link = url.toString();
             const announce = function (ok) {
               copyLinkStatusEl.textContent = ok
-                ? 'Link to session ' + video.seq + ' copied: ' + link
-                : 'Could not copy automatically. The link is: ' + link;
+                ? t('seq_copied', { s: video.seq, link: link })
+                : t('copy_manual', { url: link });
               seqButton.textContent = ok ? '\u2713' : seqLabel;
               setTimeout(function () { seqButton.textContent = seqLabel; }, 1200);
             };
@@ -1547,8 +2051,8 @@
           if (video.is_new) {
             const badge = document.createElement('span');
             badge.className = 'new-badge';
-            badge.textContent = 'New';
-            badge.setAttribute('aria-label', 'New since the last refresh');
+            badge.textContent = t('badge_new');
+            badge.setAttribute('aria-label', t('badge_aria'));
             titleCell.appendChild(document.createTextNode(' '));
             titleCell.appendChild(badge);
           }
@@ -1556,19 +2060,19 @@
 
           const dateCell = document.createElement('td');
           dateCell.className = 'date';
-          dateCell.setAttribute('data-label', 'Date');
+          dateCell.setAttribute('data-label', t('th_date'));
           dateCell.textContent = video.date;
           row.appendChild(dateCell);
 
           const durationCell = document.createElement('td');
           durationCell.className = 'dur';
-          durationCell.setAttribute('data-label', 'Length');
+          durationCell.setAttribute('data-label', t('th_len'));
           durationCell.textContent = formatDuration(video.duration_min);
           row.appendChild(durationCell);
 
           const viewsCell = document.createElement('td');
           viewsCell.className = 'views';
-          viewsCell.setAttribute('data-label', 'Views');
+          viewsCell.setAttribute('data-label', t('th_views'));
           viewsCell.textContent = (video.view_count || 0).toLocaleString('en-US');
           row.appendChild(viewsCell);
 
@@ -1616,7 +2120,7 @@
         const jump = document.createElement('button');
         jump.type = 'button';
         jump.className = 'series-jump';
-        jump.textContent = 'Jump to next unwatched ↓';
+        jump.textContent = t('jump');
         jump.addEventListener('click', scrollToNextUnwatched);
 
         const hide = document.createElement('button');
@@ -1636,7 +2140,7 @@
           jump.hidden = !(prog.watched > 0 && !prog.complete);
           // Nothing to hide until something is watched.
           hide.hidden = prog.watched === 0;
-          hide.textContent = (hidden ? 'Show ' : 'Hide ') + prog.watched + ' watched';
+          hide.textContent = t(hidden ? 'show_n' : 'hide_n', { n: prog.watched });
           wrap.hidden = jump.hidden && hide.hidden;
         }
 
@@ -1683,21 +2187,23 @@
         }
 
         if (showLang) {
-          const langOptions = [['all', 'All languages']].concat(languages.map(function (lang) {
-            return [lang, lang.charAt(0).toUpperCase() + lang.slice(1)];
+          const langOptions = [['all', t('all_langs')]].concat(languages.map(function (lang) {
+            const name = lang.charAt(0).toUpperCase() + lang.slice(1);
+            const key = 'l_' + lang;
+            return [lang, (STR[currentLang()][key] || STR.en[key]) ? t(key) : name];
           }));
-          addSelect('Language', 'filter-language', langOptions, langFilter, function (value) {
+          addSelect(t('lbl_lang'), 'filter-language', langOptions, langFilter, function (value) {
             langFilter = value;
             render(qEl.value);
           });
         }
 
         if (showSort) {
-          addSelect('Sort by', 'filter-sort', [
-            ['relevance', 'Relevance'],
-            ['views', 'Most watched'],
-            ['duration', 'Longest'],
-            ['az', 'A–Z']
+          addSelect(t('lbl_sort'), 'filter-sort', [
+            ['relevance', t('s_rel')],
+            ['views', t('s_views')],
+            ['duration', t('s_dur')],
+            ['az', t('s_az')]
           ], sortBy, function (value) {
             sortBy = value;
             render(qEl.value);
@@ -1735,12 +2241,12 @@
         copyLinkEl.hidden = !hasQuery || display.length === 0;
 
         if (!hasQuery) {
-          statusEl.textContent = 'Type a search term above, or choose a topic below.';
+          setStatus(function () { return t('st_home'); });
           renderContinueWatching();
           return;
         }
         if (matches.length === 0) {
-          statusEl.textContent = 'No matching sequences found for "' + query + '".';
+          setStatus(function () { return t('st_none', { q: query }); });
           // Nothing matched, so offer the closest series as a "did you mean?"
           // hint. suggestGroups() returns an empty list for genuine nonsense,
           // in which case nothing is shown and the plain message stands.
@@ -1748,11 +2254,11 @@
           if (suggestions.length > 0) {
             const prompt = document.createElement('p');
             prompt.className = 'suggest';
-            prompt.appendChild(document.createTextNode('Did you mean '));
+            prompt.appendChild(document.createTextNode(t('dym_pre')));
             suggestions.forEach(function (group, index) {
               if (index > 0) {
                 prompt.appendChild(document.createTextNode(
-                  index === suggestions.length - 1 ? ' or ' : ', '));
+                  index === suggestions.length - 1 ? t('dym_or') : ', '));
               }
               // A real <button> so the hint is keyboard-operable and announced
               // as a control, same as the topic boxes.
@@ -1767,14 +2273,14 @@
               });
               prompt.appendChild(button);
             });
-            prompt.appendChild(document.createTextNode('?'));
+            prompt.appendChild(document.createTextNode(t('dym_post')));
             resultsEl.appendChild(prompt);
           }
           return;
         }
 
         const totalVideos = display.reduce(function (sum, group) { return sum + group.count; }, 0);
-        statusEl.textContent = display.length + ' sequence(s) found, ' + totalVideos + ' video(s) total.';
+        setStatus(function () { return t('st_found', { n: display.length, m: totalVideos }); });
 
         // Language filter + sort controls, shown only when they would do
         // something (more than one match to sort, or more than one language).
@@ -1794,8 +2300,8 @@
           heading.appendChild(document.createTextNode(' '));
           const count = document.createElement('span');
           count.className = 'count';
-          count.textContent = '(' + group.count + (group.count === 1 ? ' video' : ' videos') +
-            ', watch in order below)';
+          count.textContent = t('series_count',
+            { v: t(group.count === 1 ? 'v1' : 'vN', { n: group.count }) });
           heading.appendChild(count);
           section.appendChild(heading);
 
@@ -1904,7 +2410,7 @@
           button.appendChild(count);
 
           button.setAttribute('aria-label',
-            'Search for ' + topic.category + ', ' + topic.count + ' videos');
+            t('topic_aria', { c: topic.category, n: topic.count }));
 
           // Loads the category name into the search box and searches straight
           // away, so it can then be narrowed further (by adding "kannada",
@@ -1922,7 +2428,7 @@
           const toggle = document.createElement('button');
           toggle.type = 'button';
           toggle.className = 'topic-box';
-          toggle.textContent = 'Show all ' + totals.length + ' topics';
+          toggle.textContent = t('topics_all', { n: totals.length });
           toggle.addEventListener('click', function () {
             topicsExpanded = true;
             renderTopics(sourceGroups);
@@ -1952,16 +2458,16 @@
           copyLinkEl.classList.toggle('copied', ok);
           clearTimeout(copyLinkEl._t);
           copyLinkEl._t = setTimeout(function () {
-            label.textContent = 'Copy link';
+            label.textContent = t('copy_link');
             copyLinkEl.classList.remove('copied');
           }, 2500);
         }
         navigator.clipboard.writeText(url).then(function () {
-          copyLinkStatusEl.textContent = 'Link copied: ' + url;
-          flash('\u2713 Link copied', true);
+          copyLinkStatusEl.textContent = t('link_status', { url: url });
+          flash(t('link_copied'), true);
         }, function () {
-          copyLinkStatusEl.textContent = 'Could not copy automatically. The link is: ' + url;
-          flash('Copy failed', false);
+          copyLinkStatusEl.textContent = t('copy_manual', { url: url });
+          flash(t('copy_failed'), false);
         });
       });
 
@@ -2027,7 +2533,7 @@
 
           const count = document.createElement('span');
           count.className = 'n';
-          count.textContent = item.count + (item.count === 1 ? ' video' : ' videos');
+          count.textContent = t(item.count === 1 ? 'v1' : 'vN', { n: item.count });
           option.appendChild(count);
 
           // mousedown, not click: it fires before the input's blur, so the
@@ -2075,6 +2581,39 @@
         setTimeout(closeListbox, 150);
       });
 
+      // The shared settings gear (language, text size, theme). Guarded so the
+      // page still works, in English, if m16-settings.js did not load. A
+      // language change redraws every string and keeps the query, the
+      // filters and the scroll position.
+      applyStrings();
+      if (window.M16Settings && window.M16Settings.init) {
+        window.M16Settings.init({
+          mount: document.getElementById('m16-mount'),
+          legacy: { theme: 'sripad-theme' },
+          note: {
+            en: 'Video titles stay as they appear on YouTube.',
+            kn: 'ವೀಡಿಯೊ ಶೀರ್ಷಿಕೆಗಳು YouTube ನಲ್ಲಿ ಇರುವಂತೆಯೇ ಇರುತ್ತವೆ.',
+            te: 'వీడియో శీర్షికలు YouTube లో ఉన్నట్లే ఉంటాయి.',
+            ta: 'வீடியோ தலைப்புகள் YouTube இல் உள்ளபடியே இருக்கும்.',
+            hi: 'वीडियो के शीर्षक वैसे ही रहते हैं जैसे YouTube पर हैं।'
+          },
+          onLang: function () {
+            const y = window.scrollY || 0;
+            applyStrings();
+            renderFreshness(catalogMeta);
+            if (groups.length > 0) {
+              render(qEl.value);
+              closeListbox();
+            } else {
+              statusEl.textContent = statusFn();
+            }
+            window.scrollTo(0, y);
+          }
+        });
+        // init() may already have picked a saved language.
+        applyStrings();
+      }
+
       fetch(SEQUENCES_URL)
         .then(function (response) {
           if (!response.ok) {
@@ -2086,22 +2625,20 @@
           groups = (data && data.groups) || [];
           renderFreshness(data && data.meta);
           if (groups.length === 0) {
-            statusEl.textContent = SEQUENCES_URL + ' loaded but contains no sequences. ' +
-              'Re-run src/build_sequences.py.';
+            setStatus(function () { return t('st_empty', { url: SEQUENCES_URL }); });
             return;
           }
           // Render whatever is already in the box, in case something was
           // typed while the catalog was still loading.
           render(qEl.value);
           if (qEl.value.trim() === '') {
-            statusEl.textContent = 'Loaded ' + groups.length +
-              ' sequences. Type a search term above, or choose a topic below.';
+            setStatus(function () { return t('st_loaded', { n: groups.length }); });
           }
         })
         .catch(function (error) {
-          statusEl.textContent = 'Could not load ' + SEQUENCES_URL + ' (' + error.message +
-            '). Serve this folder over HTTP - for example "python3 -m http.server 8000" - ' +
-            'then open http://localhost:8000/search.html';
+          setStatus(function () {
+            return t('st_error', { url: SEQUENCES_URL, msg: error.message });
+          });
         });
 
       // Register the service worker so the page is installable and works
