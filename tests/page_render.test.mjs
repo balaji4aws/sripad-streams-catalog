@@ -367,7 +367,7 @@ test('each result table is described and its headers are marked as headers', asy
   assert.equal(caption.className, 'visually-hidden', 'the caption is for screen readers only');
 
   const headers = section.findAll('th');
-  assert.deepEqual(headers.map((th) => th.textContent), ['Seen', '#', 'Title', 'Date', 'Min', 'Views']);
+  assert.deepEqual(headers.map((th) => th.textContent), ['Seen', '#', 'Title', 'Date', 'Length', 'Views']);
   assert.ok(headers.every((th) => th.scope === 'col'));
 });
 
@@ -708,8 +708,28 @@ test('date and duration cells carry a data-label for the narrow stacked-table CS
   const durCell = section.findAll('td').find((td) => td.className === 'dur');
   const viewsCell = section.findAll('td').find((td) => td.className === 'views');
   assert.equal(dateCell.getAttribute('data-label'), 'Date');
-  assert.equal(durCell.getAttribute('data-label'), 'Min');
+  assert.equal(durCell.getAttribute('data-label'), 'Length');
   assert.equal(viewsCell.getAttribute('data-label'), 'Views');
+});
+
+test('duration cells show rounded, human lengths, not raw decimal minutes', async () => {
+  const page = loadPage({ fetchResult: { body: catalog } });
+  await page.settle();
+  page.elements.q.value = 'satyatma';
+  page.elements.q.dispatch('input');
+
+  const durations = [];
+  for (const section of page.elements.results.children) {
+    if (typeof section.findAll !== 'function') continue;
+    for (const td of section.findAll('td')) {
+      if (td.className === 'dur') durations.push(td.textContent);
+    }
+  }
+  // a1 = 61.5 min -> "1h 2m" (rounds to 62); a2 = 45 min -> "45 min". The raw
+  // "61.5" must never reach the page.
+  assert.ok(durations.includes('1h 2m'), `expected "1h 2m" in ${JSON.stringify(durations)}`);
+  assert.ok(durations.includes('45 min'), `expected "45 min" in ${JSON.stringify(durations)}`);
+  assert.ok(durations.every((d) => !/\d\.\d/.test(d)), `no decimal minutes shown: ${JSON.stringify(durations)}`);
 });
 
 // --- watch-progress tracking ------------------------------------------------

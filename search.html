@@ -619,6 +619,20 @@
         content: attr(data-label) ': ';
         color: var(--ink-subtle);
       }
+
+      /* Keep the three metadata cells (date, length, views) on ONE line
+         instead of three stacked ones, so a long series scrolls far less.
+         A middot separates them; the last one has no trailing separator. */
+      td.date, td.dur, td.views {
+        display: inline-block;
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+      td.date::after, td.dur::after {
+        content: '·';
+        color: var(--ink-subtle);
+        padding: 0 6px;
+      }
     }
 
     /* Dark mode is applied by a data-theme="dark" attribute on <html>, set
@@ -934,6 +948,20 @@
         });
       }
 
+      // A video's length comes in as decimal minutes (e.g. 60.3). Round to
+      // whole minutes and show it in human form: "45 min" under an hour,
+      // "1h 49m" (or "2h") at or above one. Non-numeric or missing values
+      // fall back to whatever was there.
+      function formatDuration(value) {
+        const n = Number(value);
+        if (!isFinite(n) || n <= 0) return value == null ? '' : String(value);
+        const mins = Math.round(n);
+        if (mins < 60) return mins + ' min';
+        const hours = Math.floor(mins / 60);
+        const rest = mins % 60;
+        return rest ? hours + 'h ' + rest + 'm' : hours + 'h';
+      }
+
       // How current the catalog is. The channel keeps streaming, so a reader
       // needs to know the date this snapshot was taken - and whether a refresh
       // is already overdue - to judge whether anything is missing from it.
@@ -1232,7 +1260,7 @@
           { text: '#', className: 'seq' },
           { text: 'Title', className: '' },
           { text: 'Date', className: 'date' },
-          { text: 'Min', className: 'dur' },
+          { text: 'Length', className: 'dur' },
           { text: 'Views', className: 'views' }
         ].forEach(function (column) {
           const th = document.createElement('th');
@@ -1338,8 +1366,8 @@
 
           const durationCell = document.createElement('td');
           durationCell.className = 'dur';
-          durationCell.setAttribute('data-label', 'Min');
-          durationCell.textContent = video.duration_min;
+          durationCell.setAttribute('data-label', 'Length');
+          durationCell.textContent = formatDuration(video.duration_min);
           row.appendChild(durationCell);
 
           const viewsCell = document.createElement('td');
