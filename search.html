@@ -300,9 +300,13 @@
       border-color: var(--link);
     }
 
-    .topic-box:focus-visible,
-    #q:focus-visible {
+    .topic-box:focus-visible {
       outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    /* The search box gets the same orange ring as Daasoham's whenever it has focus. */
+    #q:focus, #q:focus-visible {
+      outline: 2px solid var(--focus);
       outline-offset: 2px;
     }
 
@@ -928,9 +932,6 @@
 
   <main class="wrap">
 
-    <p class="hint">
-      Try e.g. <code>sandhyavandana kannada</code>, <code>sandhyavandana english</code>, <code>manimanjari</code>.
-    </p>
 
     <noscript>
       <p><strong>This page needs JavaScript.</strong> Without it, browse
@@ -943,7 +944,7 @@
     <label for="q" class="visually-hidden">Search the catalog</label>
     <div class="search-row">
   <div id="q-combobox" class="combobox">
-    <input id="q" type="search" placeholder="e.g. sandhyavandana kannada" autocomplete="off"
+    <input id="q" type="search" placeholder="Search a series, topic or session…" autocomplete="off"
       aria-describedby="status" autofocus
       role="combobox" aria-expanded="false" aria-controls="q-listbox" aria-autocomplete="list" />
     <ul id="q-listbox" role="listbox" aria-label="Matching series" hidden></ul>
