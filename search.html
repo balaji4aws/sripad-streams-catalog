@@ -392,6 +392,7 @@
        block. */
     .catch-up {
       flex: 1 1 100%;
+      min-width: 0; /* allow this flex item to shrink below the select's width */
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -402,7 +403,13 @@
     .catch-up-select {
       font: inherit;
       font-size: 13px;
+      /* Fill the available row width but never exceed 340px. A long option
+         label (a full session title) would otherwise stretch the select to
+         its 340px cap and push the results past a 320-360px phone's width,
+         forcing horizontal scroll. box-sizing keeps the border inside. */
+      width: 100%;
       max-width: 340px;
+      box-sizing: border-box;
       padding: 3px 6px;
       border: 1px solid var(--line);
       border-radius: 6px;
@@ -622,17 +629,21 @@
 
       /* Keep the three metadata cells (date, length, views) on ONE line
          instead of three stacked ones, so a long series scrolls far less.
-         A middot separates them; the last one has no trailing separator. */
+         A middot separates them; the last one has no trailing separator.
+         Reset the fixed desktop column widths and right-align to AUTO so each
+         cell sizes to its "label: value" content and the line WRAPS to a
+         second row on very narrow phones instead of overflowing/colliding. */
       td.date, td.dur, td.views {
         display: inline-block;
+        width: auto;
+        text-align: left;
         padding-top: 0;
         padding-bottom: 0;
       }
-      td.date::after, td.dur::after {
-        content: '·';
-        color: var(--ink-subtle);
-        padding: 0 6px;
-      }
+      /* Separate the fields with a gap, not a middot: the "Date:/Length:/
+         Views:" labels already delimit them, and a gap wraps cleanly with no
+         dangling punctuation when the line breaks on a narrow phone. */
+      td.date, td.dur { margin-right: 14px; }
     }
 
     /* Dark mode is applied by a data-theme="dark" attribute on <html>, set
