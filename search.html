@@ -698,15 +698,30 @@
          to an easy tap size, and the session deep-link button ("1/16") gets a
          full 44x44px hit area while its text stays visually quiet. The desktop
          pointer layout (above 480px) is left compact on purpose. */
-      .seen-box { width: 28px; height: 28px; }
+      .seen-box { width: 24px; height: 24px; margin: 0; accent-color: var(--link); }
+
+      /* Each video is two lines, not four: the checkbox sits in a 44px column on
+         the left (its own tap target, no "Watched:" text - the box's aria-label
+         names it), "1/13" and the title share the first line, and date, length
+         and views the second. */
+      tbody tr { position: relative; padding-left: 48px; min-height: 44px; }
+      td.seen {
+        position: absolute; left: 0; top: 6px;
+        width: 44px; height: 44px; padding: 0;
+        display: flex; align-items: center; justify-content: center;
+      }
+      td.seen::before { content: none; }
+      td.seq { display: inline-block; padding: 0; vertical-align: middle; }
+      td.seq + td { display: inline; padding: 0; }
+      td.seq + td::after { content: ""; display: block; }
       .seq-link {
         display: inline-flex;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
         min-width: 44px;
         min-height: 44px;
-        padding: 0 10px;
-        margin-left: -10px; /* keep the enlarged target left-aligned with the row */
+        padding: 0 4px;
+        margin-left: -4px; /* keep the enlarged target aligned with the text column */
       }
     }
 
