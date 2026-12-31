@@ -254,7 +254,7 @@ try {
       scriptLoaded: typeof window.CatalogSearch
     };
   })()`);
-  check(/Loaded \d+ sequences/.test(loadState.status),
+  check(/Loaded \d+ sequences/.test(loadState.status),  // still in the (screen-reader-only) status line
     'status reports the loaded catalog', loadState.status);
   check(loadState.scriptLoaded === 'object', 'search.js loaded into the page',
     `typeof window.CatalogSearch = ${loadState.scriptLoaded}`);

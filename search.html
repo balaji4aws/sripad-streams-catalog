@@ -903,6 +903,9 @@
       main.wrap { padding-left: 14px; padding-right: 14px; }
       .search-bar { margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
     }
+    /* Idle status ("Loaded 56 sequences ...") is read to screen readers only; the search box says it. */
+    #status.sr-idle { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+    #topics-group { margin-top: 14px; }
   </style>
   <script>
     /* Set the theme and text size BEFORE first paint so there is no
@@ -971,7 +974,7 @@
   <section id="continue"></section>
 
   <fieldset id="topics-group">
-    <legend id="topics-label" data-i18n="topics_legend">Browse by topic (choose one to load it into the search box, then edit as needed):</legend>
+    <legend id="topics-label" class="visually-hidden" data-i18n="topics_legend">Browse by topic (choose one to load it into the search box, then edit as needed):</legend>
     <div id="topics"></div>
   </fieldset>
 
@@ -1026,6 +1029,7 @@
           sub2: ', grouped into watch-in-order sequences — oldest first, not a flat pile of results.',
           qlabel: 'Search the catalog',
           qph: 'Search a series, topic or session…',
+          qph_n: 'Search {n} series, or pick a topic below…',
           listbox: 'Matching series',
           copylink_aria: 'Copy a link to this search',
           copy_link: 'Copy link',
@@ -1121,6 +1125,7 @@
           sub2: ' — ಎಲ್ಲಾ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ನೋಡಬೇಕಾದ ಕ್ರಮದಲ್ಲಿ ಸರಣಿಗಳಾಗಿ ಜೋಡಿಸಲ್ಪಟ್ಟಿವೆ, ಹಳೆಯದು ಮೊದಲು.',
           qlabel: 'ಪಟ್ಟಿಯಲ್ಲಿ ಹುಡುಕಿ',
           qph: 'ಸರಣಿ, ವಿಷಯ ಅಥವಾ ಭಾಗವನ್ನು ಹುಡುಕಿ…',
+          qph_n: '{n} ಸರಣಿಗಳಲ್ಲಿ ಹುಡುಕಿ, ಅಥವಾ ಕೆಳಗೆ ವಿಷಯ ಆರಿಸಿ…',
           listbox: 'ಹೊಂದುವ ಸರಣಿಗಳು',
           copylink_aria: 'ಈ ಹುಡುಕಾಟದ ಲಿಂಕ್ ನಕಲಿಸಿ',
           copy_link: 'ಲಿಂಕ್ ನಕಲಿಸಿ',
@@ -1216,6 +1221,7 @@
           sub2: ' — అన్ని రికార్డింగ్‌లు చూడవలసిన క్రమంలో సిరీస్‌లుగా అమర్చబడ్డాయి, పాతవి మొదట.',
           qlabel: 'జాబితాలో వెతకండి',
           qph: 'సిరీస్, అంశం లేదా భాగాన్ని వెతకండి…',
+          qph_n: '{n} సిరీస్‌లలో వెతకండి, లేదా కింద అంశం ఎంచుకోండి…',
           listbox: 'సరిపోయే సిరీస్‌లు',
           copylink_aria: 'ఈ శోధన లింక్‌ను కాపీ చేయండి',
           copy_link: 'లింక్ కాపీ',
@@ -1311,6 +1317,7 @@
           sub2: ' — அனைத்துப் பதிவுகளும் பார்க்க வேண்டிய வரிசையில் தொடர்களாகத் தொகுக்கப்பட்டுள்ளன, பழையவை முதலில்.',
           qlabel: 'பட்டியலில் தேடுங்கள்',
           qph: 'தொடர், தலைப்பு அல்லது பகுதியைத் தேடுங்கள்…',
+          qph_n: '{n} தொடர்களில் தேடுங்கள், அல்லது கீழே தலைப்பைத் தேர்ந்தெடுங்கள்…',
           listbox: 'பொருந்தும் தொடர்கள்',
           copylink_aria: 'இந்தத் தேடலின் இணைப்பை நகலெடுக்கவும்',
           copy_link: 'இணைப்பை நகலெடு',
@@ -1406,6 +1413,7 @@
           sub2: ' — सभी रिकॉर्डिंग देखने के क्रम में सीरीज़ में रखी गई हैं, सबसे पुरानी पहले।',
           qlabel: 'सूची में खोजें',
           qph: 'कोई सीरीज़, विषय या भाग खोजें…',
+          qph_n: '{n} सीरीज़ में खोजें, या नीचे विषय चुनें…',
           listbox: 'मिलती-जुलती सीरीज़',
           copylink_aria: 'इस खोज का लिंक कॉपी करें',
           copy_link: 'लिंक कॉपी करें',
@@ -1531,6 +1539,7 @@
           document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
             el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
           });
+          if (typeof groups !== 'undefined' && groups.length) qEl.setAttribute('placeholder', t('qph_n', { n: groups.length }));
           document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
             el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
           });
@@ -1545,9 +1554,10 @@
       // Status line: remember how to (re)build it so a language change can
       // redraw it in the new language.
       let statusFn = function () { return t('st_loading'); };
-      function setStatus(fn) {
+      function setStatus(fn, idle) {
         statusFn = fn;
         statusEl.textContent = fn();
+        statusEl.classList.toggle('sr-idle', !!idle);
       }
 
       // A shareable link: search.html?q=<term> pre-fills the search box with
@@ -2246,7 +2256,7 @@
         copyLinkEl.hidden = !hasQuery || display.length === 0;
 
         if (!hasQuery) {
-          setStatus(function () { return t('st_home'); });
+          setStatus(function () { return t('st_home'); }, true);
           renderContinueWatching();
           return;
         }
@@ -2636,8 +2646,9 @@
           // Render whatever is already in the box, in case something was
           // typed while the catalog was still loading.
           render(qEl.value);
+          qEl.setAttribute('placeholder', t('qph_n', { n: groups.length }));
           if (qEl.value.trim() === '') {
-            setStatus(function () { return t('st_loaded', { n: groups.length }); });
+            setStatus(function () { return t('st_loaded', { n: groups.length }); }, true);
           }
         })
         .catch(function (error) {
