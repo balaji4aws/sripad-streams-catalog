@@ -937,7 +937,7 @@
            m16-settings.js. -->
       <div id="m16-mount" class="m16-mount"></div>
       <h1 data-i18n="h1">Sripad K — Sequenced Video Search</h1>
-      <p class="subtitle"><span data-i18n="sub1">Every recording on the </span><a href="https://www.youtube.com/@sripadk8492" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Sripad K YouTube channel</a><span data-i18n="sub2">, grouped into watch-in-order sequences — oldest first, not a flat pile of results.</span></p>
+      <p class="subtitle"><span data-i18n="sub1">Every recording on the </span><a href="https://www.youtube.com/@sripadk8492" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px" data-i18n="chan">Sripad K YouTube channel</a><span data-i18n="sub2">, grouped into watch-in-order sequences — oldest first, not a flat pile of results.</span></p>
       <div id="freshness" class="counts"></div>
     </div>
   </header>
@@ -981,7 +981,7 @@
   <div id="results"></div>
 
   <footer id="site-footer">
-    <span data-i18n="f1a">Unofficial catalog of publicly available information from the </span><a href="https://www.youtube.com/@sripadk8492" target="_blank" rel="noopener">Sripad K YouTube channel</a><span data-i18n="f1b"> (title, upload date, length and view count).</span><br>
+    <span data-i18n="f1a">Unofficial catalog of publicly available information from the </span><a href="https://www.youtube.com/@sripadk8492" target="_blank" rel="noopener" data-i18n="chan">Sripad K YouTube channel</a><span data-i18n="f1b"> (title, upload date, length and view count).</span><br>
     <span data-i18n="f2">Videos are grouped into series and numbered sessions from their titles. Nothing here is transcribed.</span><br>
     <span data-i18n="f3a">Data files: </span><a href="output/sequences.json">sequences.json</a><span data-i18n="f3b"> (the series, used by this page) and </span>
     <a href="output/CATALOG.md">CATALOG.md</a><span data-i18n="f3c"> (the full catalogue as text).</span><br><br>
@@ -1029,6 +1029,13 @@
           sub2: ', grouped into watch-in-order sequences — oldest first, not a flat pile of results.',
           qlabel: 'Search the catalog',
           qph: 'Search a series, topic or session…',
+          chan: 'Sripad K YouTube channel',
+          assumed: 'assumed',
+          nA: '{a} of these {b} videos do not name a language; {l} is assumed for them.',
+          nB: 'Session {s} appears {n} times as different recordings ({d}). Both are kept here; one of them may be numbered wrongly.',
+          nC: 'Session {s} appears {n} times because the same recording was uploaded more than once. Either copy will do.',
+          nD: 'Session {s} was uploaded in {n} parts, listed here in order.',
+          nE: 'Session {s} is not on the channel, so the numbering skips it.',
           qph_n: 'Search {n} series, or pick a topic below…',
           listbox: 'Matching series',
           copylink_aria: 'Copy a link to this search',
@@ -1125,6 +1132,13 @@
           sub2: ' — ಎಲ್ಲಾ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ನೋಡಬೇಕಾದ ಕ್ರಮದಲ್ಲಿ ಸರಣಿಗಳಾಗಿ ಜೋಡಿಸಲ್ಪಟ್ಟಿವೆ, ಹಳೆಯದು ಮೊದಲು.',
           qlabel: 'ಪಟ್ಟಿಯಲ್ಲಿ ಹುಡುಕಿ',
           qph: 'ಸರಣಿ, ವಿಷಯ ಅಥವಾ ಭಾಗವನ್ನು ಹುಡುಕಿ…',
+          chan: 'Sripad K YouTube ಚಾನೆಲ್',
+          assumed: 'ಅಂದಾಜು',
+          nA: 'ಈ {b} ವಿಡಿಯೋಗಳಲ್ಲಿ {a} ಭಾಷೆಯನ್ನು ಹೇಳುವುದಿಲ್ಲ; ಅವುಗಳಿಗೆ {l} ಎಂದು ಭಾವಿಸಲಾಗಿದೆ.',
+          nB: 'ಭಾಗ {s} ಬೇರೆ ಬೇರೆ ಧ್ವನಿಮುದ್ರಣಗಳಾಗಿ {n} ಬಾರಿ ಇದೆ ({d}). ಎರಡನ್ನೂ ಇಲ್ಲಿ ಇಡಲಾಗಿದೆ; ಅವುಗಳಲ್ಲಿ ಒಂದರ ಸಂಖ್ಯೆ ತಪ್ಪಿರಬಹುದು.',
+          nC: 'ಅದೇ ಧ್ವನಿಮುದ್ರಣವನ್ನು ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ಬಾರಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿರುವುದರಿಂದ ಭಾಗ {s} {n} ಬಾರಿ ಇದೆ. ಯಾವುದನ್ನಾದರೂ ನೋಡಬಹುದು.',
+          nD: 'ಭಾಗ {s} ಅನ್ನು {n} ತುಣುಕುಗಳಾಗಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗಿದೆ; ಇಲ್ಲಿ ಕ್ರಮವಾಗಿ ಕೊಡಲಾಗಿದೆ.',
+          nE: 'ಭಾಗ {s} ಚಾನೆಲ್‌ನಲ್ಲಿ ಇಲ್ಲ, ಹಾಗಾಗಿ ಸಂಖ್ಯೆ ಅದನ್ನು ಬಿಟ್ಟು ಮುಂದುವರಿಯುತ್ತದೆ.',
           qph_n: '{n} ಸರಣಿಗಳಲ್ಲಿ ಹುಡುಕಿ, ಅಥವಾ ಕೆಳಗೆ ವಿಷಯ ಆರಿಸಿ…',
           listbox: 'ಹೊಂದುವ ಸರಣಿಗಳು',
           copylink_aria: 'ಈ ಹುಡುಕಾಟದ ಲಿಂಕ್ ನಕಲಿಸಿ',
@@ -1221,6 +1235,13 @@
           sub2: ' — అన్ని రికార్డింగ్‌లు చూడవలసిన క్రమంలో సిరీస్‌లుగా అమర్చబడ్డాయి, పాతవి మొదట.',
           qlabel: 'జాబితాలో వెతకండి',
           qph: 'సిరీస్, అంశం లేదా భాగాన్ని వెతకండి…',
+          chan: 'Sripad K YouTube ఛానెల్',
+          assumed: 'అంచనా',
+          nA: 'ఈ {b} వీడియోలలో {a} భాషను పేర్కొనవు; వాటికి {l} అని భావించాము.',
+          nB: 'భాగం {s} వేర్వేరు రికార్డింగ్‌లుగా {n} సార్లు ఉంది ({d}). రెండూ ఇక్కడ ఉంచాము; వాటిలో ఒకదాని సంఖ్య తప్పు కావచ్చు.',
+          nC: 'అదే రికార్డింగ్ ఒకటి కంటే ఎక్కువ సార్లు అప్‌లోడ్ అయినందున భాగం {s} {n} సార్లు ఉంది. ఏదైనా ఒకటి చూడవచ్చు.',
+          nD: 'భాగం {s} {n} ముక్కలుగా అప్‌లోడ్ అయింది; ఇక్కడ వరుసగా ఉన్నాయి.',
+          nE: 'భాగం {s} ఛానెల్‌లో లేదు, అందుకే సంఖ్య దాన్ని దాటి వెళ్తుంది.',
           qph_n: '{n} సిరీస్‌లలో వెతకండి, లేదా కింద అంశం ఎంచుకోండి…',
           listbox: 'సరిపోయే సిరీస్‌లు',
           copylink_aria: 'ఈ శోధన లింక్‌ను కాపీ చేయండి',
@@ -1317,6 +1338,13 @@
           sub2: ' — அனைத்துப் பதிவுகளும் பார்க்க வேண்டிய வரிசையில் தொடர்களாகத் தொகுக்கப்பட்டுள்ளன, பழையவை முதலில்.',
           qlabel: 'பட்டியலில் தேடுங்கள்',
           qph: 'தொடர், தலைப்பு அல்லது பகுதியைத் தேடுங்கள்…',
+          chan: 'Sripad K YouTube சேனல்',
+          assumed: 'ஊகம்',
+          nA: 'இந்த {b} வீடியோக்களில் {a} மொழியைக் குறிப்பிடவில்லை; அவற்றுக்கு {l} என்று கொள்ளப்பட்டுள்ளது.',
+          nB: 'பகுதி {s} வெவ்வேறு பதிவுகளாக {n} முறை உள்ளது ({d}). இரண்டும் இங்கே வைக்கப்பட்டுள்ளன; அவற்றில் ஒன்றின் எண் தவறாக இருக்கலாம்.',
+          nC: 'அதே பதிவு ஒன்றுக்கு மேற்பட்ட முறை பதிவேற்றப்பட்டதால் பகுதி {s} {n} முறை உள்ளது. எதையும் பார்க்கலாம்.',
+          nD: 'பகுதி {s} {n} துண்டுகளாகப் பதிவேற்றப்பட்டது; இங்கே வரிசைப்படி உள்ளன.',
+          nE: 'பகுதி {s} சேனலில் இல்லை, அதனால் எண்ணிக்கை அதைத் தவிர்க்கிறது.',
           qph_n: '{n} தொடர்களில் தேடுங்கள், அல்லது கீழே தலைப்பைத் தேர்ந்தெடுங்கள்…',
           listbox: 'பொருந்தும் தொடர்கள்',
           copylink_aria: 'இந்தத் தேடலின் இணைப்பை நகலெடுக்கவும்',
@@ -1413,6 +1441,13 @@
           sub2: ' — सभी रिकॉर्डिंग देखने के क्रम में सीरीज़ में रखी गई हैं, सबसे पुरानी पहले।',
           qlabel: 'सूची में खोजें',
           qph: 'कोई सीरीज़, विषय या भाग खोजें…',
+          chan: 'Sripad K YouTube चैनल',
+          assumed: 'अनुमानित',
+          nA: 'इन {b} वीडियो में से {a} में भाषा नहीं बताई गई है; उनके लिए {l} मानी गई है।',
+          nB: 'भाग {s} अलग-अलग रिकॉर्डिंग के रूप में {n} बार है ({d})। दोनों यहाँ रखे गए हैं; इनमें से एक का क्रमांक गलत हो सकता है।',
+          nC: 'वही रिकॉर्डिंग एक से ज़्यादा बार अपलोड हुई है, इसलिए भाग {s} {n} बार है। कोई भी देख सकते हैं।',
+          nD: 'भाग {s} {n} हिस्सों में अपलोड हुआ है; यहाँ क्रम से दिए गए हैं।',
+          nE: 'भाग {s} चैनल पर नहीं है, इसलिए क्रमांक उसे छोड़ देता है।',
           qph_n: '{n} सीरीज़ में खोजें, या नीचे विषय चुनें…',
           listbox: 'मिलती-जुलती सीरीज़',
           copylink_aria: 'इस खोज का लिंक कॉपी करें',
@@ -1511,6 +1546,30 @@
       function currentLang() {
         const code = (window.M16Settings && window.M16Settings.lang && window.M16Settings.lang()) || 'en';
         return STR[code] ? code : 'en';
+      }
+
+      // Full translation of catalogue text that the build writes in English: the "(Kannada, assumed)" part of
+      // a series label and the standard notes. The data (and search) keep the English; only the display changes.
+      function dispLabel(label) {
+        if (currentLang() === 'en') return label;
+        return String(label).replace(/\((Kannada|Marathi|English)(, assumed)?\)$/, function (m, l, a) {
+          return '(' + t('l_' + l.toLowerCase()) + (a ? ', ' + t('assumed') : '') + ')';
+        });
+      }
+      function dispNote(note) {
+        if (currentLang() === 'en') return note;
+        let m;
+        if ((m = /^(\d+) of these (\d+) videos? (?:do|does) not name a language; (\w+) is assumed for (?:them|it)\.$/.exec(note)))
+          return t('nA', { a: m[1], b: m[2], l: t('l_' + m[3].toLowerCase()) });
+        if ((m = /^Session (\d+) appears (\d+) times as different recordings \(([^)]*)\)\. Both are kept here; one of them may be numbered wrongly\.$/.exec(note)))
+          return t('nB', { s: m[1], n: m[2], d: m[3] });
+        if ((m = /^Session (\d+) appears (\d+) times because the same recording was uploaded more than once\. Either copy will do\.$/.exec(note)))
+          return t('nC', { s: m[1], n: m[2] });
+        if ((m = /^Session (\d+) was uploaded in (\d+) parts, listed here in order\.$/.exec(note)))
+          return t('nD', { s: m[1], n: m[2] });
+        if ((m = /^Session (\d+) is not on the channel, so the numbering skips it\.$/.exec(note)))
+          return t('nE', { s: m[1] });
+        return note;
       }
 
       function t(key, vars) {
@@ -1921,7 +1980,7 @@
           const title = document.createElement('button');
           title.type = 'button';
           title.className = 'cw-title';
-          title.textContent = item.group.label;
+          title.textContent = dispLabel(item.group.label);
           title.setAttribute('aria-label', t('cont_open',
             { l: item.group.label, w: item.watched, n: item.total }));
           title.addEventListener('click', function () {
@@ -1965,7 +2024,7 @@
 
         const caption = document.createElement('caption');
         caption.className = 'visually-hidden';
-        caption.textContent = t('caption', { l: group.label });
+        caption.textContent = t('caption', { l: dispLabel(group.label) });
         table.appendChild(caption);
 
         const thead = document.createElement('thead');
@@ -2311,7 +2370,7 @@
           section.className = 'group';
 
           const heading = document.createElement('h2');
-          appendHighlighted(heading, group.label, query);
+          appendHighlighted(heading, dispLabel(group.label), query);
           heading.appendChild(document.createTextNode(' '));
           const count = document.createElement('span');
           count.className = 'count';
@@ -2378,7 +2437,7 @@
           (group.notes || []).forEach(function (note) {
             const paragraph = document.createElement('p');
             paragraph.className = 'note';
-            paragraph.textContent = note;
+            paragraph.textContent = dispNote(note);
             section.appendChild(paragraph);
           });
 
