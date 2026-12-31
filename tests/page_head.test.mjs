@@ -38,8 +38,9 @@ test('the share image exists and is non-empty', () => {
   assert.ok(statSync(p).size > 10000, 'og-image.png looks too small');
 });
 
-test('a real SVG favicon replaces the empty placeholder', () => {
-  assert.match(head, /rel="icon"\s+href="data:image\/svg\+xml,/);
+test('a real PNG favicon replaces the empty placeholder', () => {
+  // Favicon matches the madhwa16.com/reels icon (self-hosted PNG, not hot-linked).
+  assert.match(head, /rel="icon"\s+type="image\/png"\s+href="icons\/madhwa16-icon-192\.png"/);
   assert.doesNotMatch(head, /rel="icon"\s+href="data:,"/);
 });
 
