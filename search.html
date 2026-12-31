@@ -197,7 +197,6 @@
       border-bottom: 1px solid var(--line);
     }
     [data-theme="dark"] .search-bar { background: #17130f; }
-    .search-bar .filter-bar { margin: 8px 0 6px; }
     #filter-slot:empty { display: none; }
     /* Short phones: a pinned search area would cover too much of the screen. */
     @media (max-height: 740px) and (max-width: 899px) {
@@ -592,8 +591,53 @@
       border: 0;
     }
 
+    /* One row: search box, then the language/sort filters and Copy link on
+       its right. On phones it wraps: search box first, the rest below. */
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+    }
+    .search-row .combobox { flex: 1 1 280px; min-width: 0; }
+    .search-row #q { height: 40px; padding: 8px 12px; font-size: 15px; }
+    #filter-slot { display: contents; }
+    .search-bar .filter-bar { display: contents; }
+    .search-bar .filter-field { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .search-bar .filter-select { height: 40px; font-size: 14px; padding-left: 10px; }
     #copy-link {
-      margin: 10px 0;
+      margin: 0;
+      height: 40px;
+      min-height: 40px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      font-size: 14px;
+      min-width: 136px;          /* room for "✓ Link copied", so the row does not shift */
+      justify-content: center;
+    }
+    #copy-link .ico { flex: none; }
+    /* Brief confirmation after a copy: the button itself says it worked. */
+    #copy-link.copied { border-color: #2e7d32; color: #2e7d32; }
+    [data-theme="dark"] #copy-link.copied { border-color: #6fbf73; color: #8fd493; }
+    #status { margin-top: 6px; }
+    @media (max-width: 600px) {
+      /* Under the search box: the two dropdowns. The
+         "Language"/"Sort by" words are hidden (the options name themselves);
+         screen readers still hear them through the label. */
+      .search-bar .filter-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      /* Row 1: search box + an icon-only Copy link; row 2: the two dropdowns. */
+      .search-row .combobox { flex: 1 1 calc(100% - 56px); order: 0; }
+      #copy-link { order: 1; min-width: 44px; width: 44px; padding: 0; flex: 0 0 44px; }
+      #copy-link .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      #copy-link.copied .ico { display: none; }
+      #copy-link.copied::before { content: "\2713"; font-size: 20px; font-weight: 700; }
+      .search-bar .filter-field { order: 2; flex: 1 1 40%; min-width: 0; }
+      .search-bar .filter-select { width: 100%; min-width: 0; }
+      .search-row #q { height: 44px; }
+      .search-bar .filter-select, #copy-link { height: 44px; min-height: 44px; }
     }
 
     #copy-link[hidden] {
@@ -896,18 +940,20 @@
     <!-- The search box, result count and language/sort bar stay pinned to the
          top while the results scroll, like the Daasoham catalogue. -->
     <div class="search-bar">
-    <label for="q">Search the catalog</label>
+    <label for="q" class="visually-hidden">Search the catalog</label>
+    <div class="search-row">
   <div id="q-combobox" class="combobox">
     <input id="q" type="search" placeholder="e.g. sandhyavandana kannada" autocomplete="off"
       aria-describedby="status" autofocus
       role="combobox" aria-expanded="false" aria-controls="q-listbox" aria-autocomplete="list" />
     <ul id="q-listbox" role="listbox" aria-label="Matching series" hidden></ul>
   </div>
-  <div id="status" role="status" aria-live="polite">Loading the catalog…</div>
   <div id="filter-slot"></div>
+  <button id="copy-link" type="button" class="topic-box" hidden aria-label="Copy a link to this search"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="lbl">Copy link</span></button>
+    </div>
+  <div id="status" role="status" aria-live="polite">Loading the catalog…</div>
     </div>
 
-  <button id="copy-link" type="button" class="topic-box" hidden>Copy link to this search</button>
   <div id="copy-link-status" role="status" aria-live="polite" class="visually-hidden"></div>
 
   <!-- "Continue watching" - populated on the empty-query home view with the
@@ -1606,7 +1652,10 @@
           const label = document.createElement('label');
           label.className = 'filter-field';
           label.setAttribute('for', id);
-          label.appendChild(document.createTextNode(labelText + ' '));
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'filter-label';
+          labelSpan.textContent = labelText + ' ';
+          label.appendChild(labelSpan);
           const select = document.createElement('select');
           select.id = id;
           select.className = 'filter-select';
@@ -1885,10 +1934,23 @@
 
       copyLinkEl.addEventListener('click', function () {
         const url = shareableUrl(qEl.value);
+        const label = copyLinkEl.querySelector ? copyLinkEl.querySelector('.lbl') : null;
+        function flash(text, ok) {
+          if (!label) return;
+          label.textContent = text;
+          copyLinkEl.classList.toggle('copied', ok);
+          clearTimeout(copyLinkEl._t);
+          copyLinkEl._t = setTimeout(function () {
+            label.textContent = 'Copy link';
+            copyLinkEl.classList.remove('copied');
+          }, 2500);
+        }
         navigator.clipboard.writeText(url).then(function () {
           copyLinkStatusEl.textContent = 'Link copied: ' + url;
+          flash('\u2713 Link copied', true);
         }, function () {
           copyLinkStatusEl.textContent = 'Could not copy automatically. The link is: ' + url;
+          flash('Copy failed', false);
         });
       });
 
