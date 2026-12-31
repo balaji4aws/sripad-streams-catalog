@@ -39,15 +39,16 @@ test('the share image exists and is non-empty', () => {
 });
 
 test('a real PNG favicon replaces the empty placeholder', () => {
-  // Favicon matches the madhwa16.com/reels icon (self-hosted PNG, not hot-linked).
-  assert.match(head, /rel="icon"\s+type="image\/png"\s+href="icons\/madhwa16-icon-192\.png"/);
+  // Favicon matches the madhwa16.com icon (self-hosted PNG, not hot-linked),
+  // and shares the single canonical icon file with apple-touch + PWA.
+  assert.match(head, /rel="icon"\s+type="image\/png"\s+href="icons\/icon-192\.png"/);
   assert.doesNotMatch(head, /rel="icon"\s+href="data:,"/);
 });
 
 test('dark mode is declared, defined, and user-toggleable', () => {
   assert.match(head, /name="color-scheme"\s+content="light dark"/);
-  assert.match(head, /name="theme-color"[^>]*media="\(prefers-color-scheme: light\)"/);
-  assert.match(head, /name="theme-color"[^>]*media="\(prefers-color-scheme: dark\)"/);
+  // Single theme-color matching madhwa16.com's app identity (#0e1319).
+  assert.match(head, /name="theme-color"\s+content="#0e1319"/);
   // Dark mode is a data-theme attribute (toggleable), not an OS-only media query.
   assert.match(html, /\[data-theme="dark"\]\s*body\s*\{\s*background:/);
   assert.match(html, /:root\[data-theme="dark"\]\s*\{/);
