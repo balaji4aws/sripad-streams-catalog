@@ -700,6 +700,10 @@
     [data-theme="dark"] .combobox-option.active { background: #2b384a; }
     [data-theme="dark"] mark.match,
     [data-theme="dark"] tbody tr.flash { background: #5e4a16; }
+    /* Force the highlighted text to the bright foreground so a match INSIDE a
+       link (which would otherwise stay link-blue) still clears WCAG AA on the
+       amber highlight: #e9e4dc on #5e4a16 is 6.73:1 (blue was 3.79:1). */
+    [data-theme="dark"] mark.match { color: #e9e4dc; }
     [data-theme="dark"] tbody tr.watched { background: #1b241b; }
     [data-theme="dark"] tbody tr.watched a.watch { color: #9cbf9c; }
     [data-theme="dark"] .suggest-link:hover { color: var(--link); }
