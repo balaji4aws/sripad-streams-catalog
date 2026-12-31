@@ -47,8 +47,10 @@ test('a real PNG favicon replaces the empty placeholder', () => {
 
 test('dark mode is declared, defined, and user-toggleable', () => {
   assert.match(head, /name="color-scheme"\s+content="light dark"/);
-  // Single theme-color matching madhwa16.com's app identity (#0e1319).
-  assert.match(head, /name="theme-color"\s+content="#0e1319"/);
+  // theme-color matches the Daasoham catalogue (one family under madhwa16.com):
+  // brick accent in light, warm-dark surface in dark.
+  assert.match(head, /name="theme-color"[^>]*content="#b8541f"[^>]*media="\(prefers-color-scheme: light\)"/);
+  assert.match(head, /name="theme-color"[^>]*content="#17130f"[^>]*media="\(prefers-color-scheme: dark\)"/);
   // Dark mode is a data-theme attribute (toggleable), not an OS-only media query.
   assert.match(html, /\[data-theme="dark"\]\s*body\s*\{\s*background:/);
   assert.match(html, /:root\[data-theme="dark"\]\s*\{/);

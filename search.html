@@ -18,7 +18,8 @@
        catalogue, search and watch-progress work with no network. -->
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
-  <meta name="theme-color" content="#0e1319" />
+  <meta name="theme-color" content="#b8541f" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)" />
 
   <!-- Canonical URL for search engines: the production home at madhwa16.com.
        GitHub Pages (balaji4aws.github.io/sripad-streams-catalog) serves as the
@@ -42,35 +43,77 @@
   <meta name="twitter:image" content="https://madhwa16.com/sripad/og-image.png" />
   <style>
     :root {
-      /* Greys chosen to keep small text at or above the WCAG AA 4.5:1
-         contrast ratio against a white background. */
-      --ink: #222;
-      --ink-muted: #595959;
-      --ink-subtle: #6a6a6a;
-      --line: #ccc;
-      --line-soft: #e6e6e6;
-      --link: #14539a;
-      --focus: #14539a;
+      /* Warm palette shared with the Daasoham catalogue, so both sites under
+         madhwa16.com read as one family: a brick-orange accent on warm
+         off-white, tuned to keep small text at or above WCAG AA 4.5:1. */
+      --ink: #2b2420;
+      --ink-muted: #5a4d43;
+      --ink-subtle: #6b5d52;
+      --line: #e7ddd0;
+      --line-soft: #efe7db;
+      --surface: #f1e7d8;
+      --surface-hover: #eaddc8;
+      --link: #b8541f;
+      --focus: #b8541f;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      max-width: 900px;
-      margin: 20px auto;
-      padding: 0 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
       color: var(--ink);
-      background: #fff;
+      background: #faf7f2;
     }
 
-    h1 {
-      font-size: 20px;
-      margin-bottom: 4px;
+    /* The content column; the header banner spans full width and centres its
+       own .wrap to the same max-width. */
+    main.wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header banner: the maroon -> brick gradient Daasoham uses, white title,
+       warm-cream subtitle and stats, and the theme toggle pinned top-right.
+       A solid background-color (the darker gradient end) is set too so the
+       banner text has a real colour to sit on. */
+    header {
+      background: #7a1f1f linear-gradient(135deg, #7a1f1f, #b8541f);
+      color: #fff;
+      padding: 22px 16px 18px;
+    }
+    header .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.2px;
+      padding-right: 5rem;
+    }
+    header p.subtitle {
+      margin: 6px 0 0;
+      color: #ffe9d6;
+      font-size: 15px;
+    }
+    .counts {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #ffd9bf;
+      min-height: 1.2em;
+    }
+    .counts code {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 3px;
+      padding: 0 3px;
     }
 
     .hint {
       color: var(--ink-muted);
       font-size: 13px;
-      margin-bottom: 16px;
+      margin: 0 0 16px;
     }
 
     label[for="q"] {
@@ -127,7 +170,7 @@
        selection look the same. */
     .combobox-option:hover,
     .combobox-option.active {
-      background: #eaf1fb;
+      background: var(--surface-hover);
     }
     .combobox-option .n {
       color: var(--ink-subtle);
@@ -180,7 +223,7 @@
       cursor: pointer;
       text-decoration: underline;
     }
-    .suggest-link:hover { color: #14539a; }
+    .suggest-link:hover { color: var(--link); }
 
     /* The fieldset groups the topic buttons for assistive technology; its
        default chrome is removed so the layout is unchanged. */
@@ -214,7 +257,7 @@
       padding: 6px 12px;
       display: inline-flex;
       align-items: center;
-      background: #f7f7f7;
+      background: var(--surface);
       cursor: pointer;
       color: var(--ink);
       text-align: left;
@@ -234,7 +277,7 @@
     }
 
     .topic-box:hover {
-      background: #eaf1fb;
+      background: var(--surface-hover);
       border-color: var(--link);
     }
 
@@ -313,8 +356,8 @@
       display: inline-block;
       font-size: 11px;
       font-weight: 600;
-      color: #14539a;
-      border: 1px solid #14539a;
+      color: var(--link);
+      border: 1px solid var(--link);
       border-radius: 3px;
       padding: 1px 5px;
       margin-left: 4px;
@@ -331,13 +374,12 @@
       text-decoration: underline;
     }
 
-    /* The matched part of a title or series name. A light highlight plus bold
-       so it stands out on a normal title AND on the already-bold series
-       heading; colour is inherited so a matched run inside a blue link stays
-       blue. */
+    /* The matched part of a title or series name - a warm highlight (shared
+       with Daasoham's mark.hl) plus bold. The text colour is forced dark so a
+       match inside a brick-orange link still reads clearly on the yellow. */
     mark.match {
-      background: #fff0b3;
-      color: inherit;
+      background: #ffe08a;
+      color: #2b2420;
       font-weight: 700;
       border-radius: 2px;
       padding: 0 1px;
@@ -386,7 +428,7 @@
       border: 1px solid var(--line);
       border-radius: 6px;
       padding: 2px 8px;
-      background: #f7f7f7;
+      background: var(--surface);
       color: var(--ink-muted);
       cursor: pointer;
     }
@@ -454,7 +496,7 @@
       border: 1px solid var(--line);
       border-radius: 6px;
       padding: 4px 10px;
-      background: #f7f7f7;
+      background: var(--surface);
       color: var(--ink);
       cursor: pointer;
     }
@@ -466,7 +508,7 @@
        landed on. */
     .hide-watched tbody tr.watched { display: none; }
     tbody tr { transition: background 0.3s ease; }
-    tbody tr.flash { background: #fff0b3; }
+    tbody tr.flash { background: #ffe08a; }
     @media (prefers-reduced-motion: reduce) {
       tbody tr { transition: none; }
     }
@@ -554,12 +596,12 @@
       border: 1px solid #767676;
       border-radius: 6px;
       padding: 6px 12px;
-      background: #f7f7f7;
+      background: var(--surface);
       color: var(--ink);
       cursor: pointer;
     }
     .copy-all-btn:hover {
-      background: #eaf1fb;
+      background: var(--surface-hover);
       border-color: var(--link);
     }
     /* The play-all link wears the button styling; as an <a> it must drop the
@@ -674,13 +716,15 @@
        surfaces are overridden by selector. Greys keep small text readable. */
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --ink: #e9e4dc;
-      --ink-muted: #b6afa4;
-      --ink-subtle: #a49d91;
-      --line: #4a443c;
-      --line-soft: #37322b;
-      --link: #7cb0f2;
-      --focus: #7cb0f2;
+      --ink: #efe6da;
+      --ink-muted: #bfb1a1;
+      --ink-subtle: #a99d8e;
+      --line: #3a3027;
+      --line-soft: #2e271f;
+      --surface: #332a20;
+      --surface-hover: #3d3225;
+      --link: #e8822f;
+      --focus: #e8822f;
     }
     :root[data-theme="light"] { color-scheme: light; }
     [data-theme="dark"] body { background: #17130f; }
@@ -697,42 +741,44 @@
     [data-theme="dark"] .topic-box:hover,
     [data-theme="dark"] .copy-all-btn:hover,
     [data-theme="dark"] .combobox-option:hover,
-    [data-theme="dark"] .combobox-option.active { background: #2b384a; }
+    [data-theme="dark"] .combobox-option.active { background: var(--surface-hover); }
     [data-theme="dark"] mark.match,
-    [data-theme="dark"] tbody tr.flash { background: #5e4a16; }
-    /* Force the highlighted text to the bright foreground so a match INSIDE a
-       link (which would otherwise stay link-blue) still clears WCAG AA on the
-       amber highlight: #e9e4dc on #5e4a16 is 6.73:1 (blue was 3.79:1). */
-    [data-theme="dark"] mark.match { color: #e9e4dc; }
+    [data-theme="dark"] tbody tr.flash { background: #7a5a12; }
+    /* White highlighted text so a match inside a link still clears WCAG AA on
+       the amber highlight (#fff on #7a5a12). Matches Daasoham's mark.hl. */
+    [data-theme="dark"] mark.match { color: #fff; }
     [data-theme="dark"] tbody tr.watched { background: #1b241b; }
     [data-theme="dark"] tbody tr.watched a.watch { color: #9cbf9c; }
     [data-theme="dark"] .suggest-link:hover { color: var(--link); }
     [data-theme="dark"] .note { background: #241f16; }
     [data-theme="dark"] .progress-bar > span { background: #5bbf61; }
 
-    /* The theme toggle, pinned top-right. */
+    /* The theme toggle sits in the banner, top-right, Daasoham-style: a
+       translucent white pill on the gradient (same in light and dark, since
+       the banner itself is always the gradient). The h1's padding-right keeps
+       the title clear of it. */
     #theme-toggle {
-      position: fixed;
-      top: 10px;
-      right: 12px;
-      z-index: 30;
+      position: absolute;
+      top: 0;
+      right: 0;
       font: inherit;
       font-size: 13px;
-      padding: 5px 10px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--bg-surface, #f7f7f7);
-      color: var(--ink-muted);
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 8px;
+      /* A dark glass pill rather than Daasoham's translucent-white one: white
+         label on light-glass measures ~4.2:1 on the gradient (under AA), so a
+         darkened glass keeps the same look and clears the contrast bar. */
+      background: rgba(0, 0, 0, 0.25);
+      color: #fff;
       cursor: pointer;
     }
-    [data-theme="dark"] #theme-toggle { background: #262019; border-color: #5a5248; }
-    #theme-toggle:hover { border-color: var(--link); color: var(--link); }
-    /* On a full-width (mobile) screen the long heading runs under the fixed
-       toggle; reserve a right gutter so the title wraps clear of it. On wider
-       screens the centred 900px column leaves the toggle in the margin, so no
-       gutter is needed. */
+    #theme-toggle:hover { background: rgba(0, 0, 0, 0.36); }
     @media (max-width: 480px) {
-      h1 { padding-right: 108px; }
+      header { padding: 16px 14px 14px; }
+      header h1 { font-size: 20px; padding-right: 4.6rem; }
+      header p.subtitle { font-size: 14px; }
+      #theme-toggle { padding: 10px 13px; }
     }
 
     /* Design pass: the per-series utility controls (Reset, catch-up, jump,
@@ -787,23 +833,29 @@
 
 <body>
 
-  <!-- Light/dark toggle. Starts on "Auto" (follows the OS); clicking cycles
-       Auto -> Light -> Dark and remembers the choice. -->
-  <button id="theme-toggle" type="button" aria-label="Theme: follow system"></button>
+  <header>
+    <div class="wrap">
+      <!-- Light/dark toggle. Starts on "Auto" (follows the OS); clicking
+           cycles Auto -> Light -> Dark and remembers the choice. -->
+      <button id="theme-toggle" type="button" aria-label="Theme: follow system"></button>
+      <h1>Sripad K — Sequenced Video Search</h1>
+      <p class="subtitle">Every recording on the Sripad K channel, grouped into watch-in-order sequences — oldest first, not a flat pile of results.</p>
+      <div id="freshness" class="counts"></div>
+    </div>
+  </header>
 
-  <h1>Sripad K — Sequenced Video Search</h1>
-  <p class="hint">
-    Every recording on the channel, grouped into watch-in-order sequences (oldest first) rather than a flat pile of results.
-    Try e.g. <code>sandhyavandana kannada</code>, <code>sandhyavandana english</code>, <code>manimanjari</code>.
-  </p>
-  <p id="freshness" class="hint"></p>
+  <main class="wrap">
 
-  <noscript>
-    <p><strong>This page needs JavaScript.</strong> Without it, browse
-      <a href="output/CATALOG.md">output/CATALOG.md</a> instead.</p>
-  </noscript>
+    <p class="hint">
+      Try e.g. <code>sandhyavandana kannada</code>, <code>sandhyavandana english</code>, <code>manimanjari</code>.
+    </p>
 
-  <label for="q">Search the catalog</label>
+    <noscript>
+      <p><strong>This page needs JavaScript.</strong> Without it, browse
+        <a href="output/CATALOG.md">output/CATALOG.md</a> instead.</p>
+    </noscript>
+
+    <label for="q">Search the catalog</label>
   <div id="q-combobox" class="combobox">
     <input id="q" type="search" placeholder="e.g. sandhyavandana kannada" autocomplete="off"
       aria-describedby="status" autofocus
@@ -830,6 +882,8 @@
     Something look wrong — a video in the wrong series, or a date that's off?
     <a href="https://github.com/balaji4aws/sripad-streams-catalog/issues/new?title=Catalogue+correction&amp;body=Which+video+or+series+looks+wrong%2C+and+what+should+it+be%3F+A+link+to+the+video+helps.">Report a correction</a>.
   </footer>
+
+  </main>
 
   <script src="search.js"></script>
   <script>
@@ -858,7 +912,7 @@
       // the choice, and — while on Auto — keep following the OS if it changes.
       (function () {
         const KEY = 'sripad-theme';
-        const LABELS = { auto: 'Theme: Auto', light: 'Theme: Light', dark: 'Theme: Dark' };
+        const LABELS = { auto: '\u25d0 Auto', light: '\u2600 Light', dark: '\u263e Dark' };
         const osDark = function () {
           return !!(window.matchMedia &&
             window.matchMedia('(prefers-color-scheme: dark)').matches);
